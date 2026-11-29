@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
+import Lenis from 'lenis';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
 import { FooterSection } from './components/FooterSection';
@@ -25,6 +26,18 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const closeInquiry = useCallback(() => setInquiryOpen(false), []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const lenis = new Lenis({
+      anchors: true,
+      autoRaf: true,
+      smoothWheel: true,
+    });
+
+    return () => lenis.destroy();
+  }, []);
 
   const allPhotos = useMemo<PhotoItem[]>(() => {
     const spread1 = COLLAGE_SPREADS[0];
@@ -103,10 +116,6 @@ export default function App() {
         aria-haspopup="dialog"
         className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
       >
-        <span
-          className="contact-us-button__dots"
-          aria-hidden="true"
-        />
         <span className="contact-us-button__text">Contact us</span>
       </button>
 

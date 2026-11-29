@@ -110,50 +110,51 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
       </Reveal>
 
       {/* Edge-to-Edge Full-Width Photo Strip */}
-      <div
-        className="relative w-full overflow-hidden"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={() => setIsPaused(false)}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
+      <Reveal>
         <div
-          ref={trackRef}
-          data-testid="instagram-track"
-          data-active-index={activePhotoIndex}
-          onTransitionEnd={handleTransitionEnd}
-          style={{ '--slide-idx': trackIndex } as CSSProperties}
-          className={`flex flex-nowrap ${
-            animate ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none' : ''
-          } [transform:translateX(calc(var(--slide-idx)*-100%/3))] lg:[transform:translateX(calc(var(--slide-idx)*-20%))]`}
+          className="relative w-full overflow-hidden"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
-          {EXTENDED_PHOTOS.map((photo, idx) => (
-            <div
-              key={`${photo.id}-${idx}`}
-              className="w-1/3 lg:w-1/5 shrink-0 px-[1.5px] bg-[#FFFFFF]"
-            >
-              <button
-                type="button"
-                onClick={() => onSelectPhoto(photo)}
-                aria-label={`View Instagram moment: ${photo.title}`}
-                className="group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[5/4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+          <div
+            ref={trackRef}
+            data-testid="instagram-track"
+            data-active-index={activePhotoIndex}
+            onTransitionEnd={handleTransitionEnd}
+            style={{ '--slide-idx': trackIndex } as CSSProperties}
+            className={`flex flex-nowrap ${
+              animate ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none' : ''
+            } [transform:translateX(calc(var(--slide-idx)*-100%/3))] lg:[transform:translateX(calc(var(--slide-idx)*-20%))]`}
+          >
+            {EXTENDED_PHOTOS.map((photo, idx) => (
+              <div
+                key={`${photo.id}-${idx}`}
+                className="w-1/3 lg:w-1/5 shrink-0 px-[1.5px] bg-[#FFFFFF]"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: photo.objectPosition ?? 'center 25%' }}
-                  className="w-full h-full object-cover transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-90"
-                />
-              </button>
-            </div>
-          ))}
+                <button
+                  type="button"
+                  onClick={() => onSelectPhoto(photo)}
+                  aria-label={`View Instagram moment: ${photo.title}`}
+                  className="group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[5/4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: photo.objectPosition ?? 'center 25%' }}
+                    className="w-full h-full object-cover transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-90"
+                  />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
-
-      </div>
+      </Reveal>
 
       {/* Carousel controls below the photo strip */}
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 mt-3 sm:mt-4">

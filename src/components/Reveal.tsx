@@ -31,7 +31,7 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.14, rootMargin: '0px 0px -48px 0px' }
     );
 
     observer.observe(node);
@@ -42,8 +42,8 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
     <div
       ref={ref}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3.5'
+      className={`transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
       } ${className}`}
     >
       {children}

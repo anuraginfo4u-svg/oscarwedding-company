@@ -15,6 +15,7 @@ The production interface is built to feel refined and image-led without relying 
 - Warm ivory, cream, charcoal, and muted accent colors
 - Subtle reveal, fade, hover, and carousel transitions
 - Reduced-motion support for users who request it
+- Smooth mouse-wheel and in-page navigation, with reduced-motion support
 - Accessible keyboard controls, visible focus states, and a skip-to-content link
 - Mobile navigation, swipe gestures, and touch-friendly controls
 
@@ -41,6 +42,7 @@ The production interface is built to feel refined and image-led without relying 
 - Vite 8
 - Tailwind CSS 4 with the Vite Tailwind plugin
 - Lucide React icons
+- Lenis smooth scrolling
 - CSS media queries and `prefers-reduced-motion`
 
 ## Project Structure
