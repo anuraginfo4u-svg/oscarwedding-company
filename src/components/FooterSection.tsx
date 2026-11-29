@@ -1,0 +1,194 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { Reveal } from './Reveal';
+
+interface FooterSectionProps {
+  onOpenInquiry: () => void;
+}
+
+const FOOTER_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Photography', href: '#stories' },
+  { label: 'Films', href: '#films' },
+  { label: 'Stories', href: '#stories' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
+  return (
+    <footer
+      id="contact"
+      className="bg-[#2B2A28] text-[#FAF9F6] pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 relative overflow-hidden"
+    >
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <img
+          src="/images/footer-background.jpeg"
+          alt=""
+          className="hidden h-full w-full object-cover object-center sm:block"
+        />
+        <img
+          src="/images/footer-background-mobile.png"
+          alt=""
+          className="h-full w-full object-cover object-center sm:hidden"
+        />
+        <div className="absolute inset-0 bg-[#2B2A28]/25 sm:hidden" aria-hidden="true" />
+      </div>
+
+      <Reveal className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-14">
+          {/* Column 1: Oscar Wedding Company Brand */}
+          <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left">
+            <a href="#home" className="inline-block group">
+              <img
+                src="/images/oscar-logo.png"
+                alt="Oscar Wedding Company"
+                className="w-[230px] max-w-full h-auto object-contain brightness-0 invert transition-opacity duration-200 group-hover:opacity-80"
+              />
+            </a>
+          </div>
+
+          {/* Column 2: Vertical Divider + Let's Tell Your Story */}
+          <div className="lg:col-span-4 lg:border-l lg:border-[#FAF9F6]/20 lg:pl-10">
+            <h2 className="whitespace-nowrap text-center font-serif font-light text-[24px] sm:text-[22px] md:text-[28px] lg:text-[32px] leading-[1.08] text-[#FAF9F6]">
+              Let&rsquo;s Tell Your Story.
+            </h2>
+            <p className="mx-auto mt-4 max-w-[290px] text-center font-sans font-normal text-[12.5px] leading-[1.7] text-[#FAF9F6]">
+              We&rsquo;d love to be a part of your celebration.{' '}
+              <button
+                type="button"
+                onClick={onOpenInquiry}
+                className="font-sans font-medium text-[#FAF9F6] underline underline-offset-4 decoration-[#FAF9F6]/50 hover:decoration-[#FAF9F6] transition-colors"
+              >
+                Get in touch
+              </button>{' '}
+              and let&rsquo;s create something timeless together.
+            </p>
+          </div>
+
+          {/* Column 3: Navigation */}
+          <div className="lg:col-span-2 lg:pl-4">
+            <ul className="grid grid-cols-3 justify-items-center gap-x-0 gap-y-1 text-center font-sans font-medium text-[12.5px] text-[#FAF9F6] sm:flex sm:flex-col sm:items-start sm:gap-x-0 sm:gap-y-0 sm:space-y-1.5 sm:text-left">
+              {FOOTER_LINKS.map((item, index) => (
+                <li
+                  key={item.label}
+                  className={`w-full text-center sm:w-auto sm:text-left ${
+                    index >= 3 ? 'border-t border-[#FAF9F6]/35 pt-2 sm:border-t-0 sm:pt-0' : ''
+                  }`}
+                >
+                  {item.label === 'Contact' ? (
+                    <button
+                      type="button"
+                      onClick={onOpenInquiry}
+                      className="py-1 inline-block whitespace-nowrap hover:text-[#FAF9F6] transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <a href={item.href} className="py-1 inline-block whitespace-nowrap hover:text-[#FAF9F6] transition-colors">
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Get In Touch + Social Icons */}
+          <div className="lg:col-span-3">
+            <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mb-4">
+              GET IN TOUCH
+            </p>
+            <div className="space-y-3 font-sans font-normal text-[12.5px] text-[#FAF9F6]">
+              <a
+                href="tel:+919656294242"
+                className="flex items-center gap-3 hover:text-[#FAF9F6] transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
+                <span className="tabular-nums">+91 96562 94242</span>
+              </a>
+              <a
+                href="mailto:hello@oscarweddingcompany.com"
+                className="flex items-center gap-3 hover:text-[#FAF9F6] transition-colors break-all"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
+                <span>hello@oscarweddingcompany.com</span>
+              </a>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
+                <span>Kerala, India</span>
+              </div>
+            </div>
+
+            <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mt-6 mb-3">
+              FOLLOW US
+            </p>
+            <div className="flex items-center gap-3.5">
+              {/* Instagram */}
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Oscar Wedding Company on Instagram"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+
+              {/* YouTube */}
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Oscar Wedding Company on YouTube"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+                </svg>
+              </a>
+
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/919656294242"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Chat with Oscar Wedding Company on WhatsApp"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright & Utility Links */}
+        <div className="border-t border-[#FAF9F6]/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#FAF9F6]">
+          <p>&copy; 2026 Oscar Wedding Company. All Rights Reserved.</p>
+          <div className="flex items-center gap-4">
+            <a href="#stories" className="hover:text-[#FAF9F6] transition-colors">
+              Photography
+            </a>
+            <span aria-hidden="true" className="text-[#FAF9F6]/30">
+              |
+            </span>
+            <a href="#films" className="hover:text-[#FAF9F6] transition-colors">
+              Films
+            </a>
+            <span aria-hidden="true" className="text-[#FAF9F6]/30">
+              |
+            </span>
+            <a href="#stories" className="hover:text-[#FAF9F6] transition-colors">
+              Stories
+            </a>
+          </div>
+        </div>
+      </Reveal>
+    </footer>
+  );
+}

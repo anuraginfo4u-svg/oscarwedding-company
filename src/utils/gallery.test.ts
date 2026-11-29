@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  COLLAGE_SPREADS,
+  GATHERED_IN_LOVE_PHOTOS,
+  HERO_SLIDES,
+  INSTAGRAM_FEED_PHOTOS,
+  LITTLE_THINGS_PHOTOS,
+  computeParallaxOffset,
+  formatSpreadCounter,
+  stepIndex,
+  validateInquiryForm,
+} from './gallery';
+
+test('Hero slider defines exactly 5 distinct wedding slides with complete text content', () => {
+  assert.equal(HERO_SLIDES.length, 5);
+  const uniqueIds = new Set(HERO_SLIDES.map((s) => s.id));
+  assert.equal(uniqueIds.size, 5);
+  for (const slide of HERO_SLIDES) {
+    assert.ok(slide.eyebrow.length > 0);
+    assert.ok(slide.headingLine1.length > 0);
+    assert.ok(slide.headingLine2.length > 0);
+    assert.ok(slide.subtitle.length > 0);
+    assert.ok(slide.photo.src.startsWith('/images/'));
+  }
+});
+
+test('Gathered in Love collection contains exactly 9 couple photographs with names', () => {
+  assert.equal(GATHERED_IN_LOVE_PHOTOS.length, 9);
+  for (const item of GATHERED_IN_LOVE_PHOTOS) {
+    assert.ok(item.title.trim().length > 0);
+  }
+});
+
+test('Collage spreads contain 2 spreads for 01 / 02 pagination', () => {
+  assert.equal(COLLAGE_SPREADS.length, 2);
+});
+
+test('Instagram feed defines at least 8 distinct wedding photographs from local assets', () => {
+  assert.ok(INSTAGRAM_FEED_PHOTOS.length >= 8);
+  const uniqueIds = new Set(INSTAGRAM_FEED_PHOTOS.map((item) => item.id));
+  assert.equal(uniqueIds.size, INSTAGRAM_FEED_PHOTOS.length);
+  for (const item of INSTAGRAM_FEED_PHOTOS) {
+    assert.ok(item.src.startsWith('/images/'));
+    assert.ok(item.alt.trim().length > 0);
+  }
+});
+
+test('The Little Things defines exactly 4 distinct local wedding photographs', () => {
+  assert.equal(LITTLE_THINGS_PHOTOS.length, 4);
+  const uniqueIds = new Set(LITTLE_THINGS_PHOTOS.map((item) => item.id));
+  assert.equal(uniqueIds.size, 4);
+  for (const item of LITTLE_THINGS_PHOTOS) {
+    assert.ok(item.src.startsWith('/images/'));
+    assert.ok(item.alt.trim().length > 0);
+  }
+});
+
+test('formatSpreadCounter formats zero-padded pagination label', () => {
+  assert.equal(formatSpreadCounter(0, 2), '01 / 02');
+  assert.equal(formatSpreadCounter(1, 2), '02 / 02');
+  assert.equal(formatSpreadCounter(2, 2), '01 / 02');
+  assert.equal(formatSpreadCounter(-1, 2), '02 / 02');
+});
+
+test('stepIndex wraps cleanly across bounds', () => {
+  assert.equal(stepIndex(0, 1, 2), 1);
+  assert.equal(stepIndex(1, 1, 2), 0);
+  assert.equal(stepIndex(0, -1, 2), 1);
+  assert.equal(stepIndex(0, -1, 9), 8);
+});
+
+test('computeParallaxOffset interpolates smoothly and clamps across viewport travel', () => {
+  const vh = 900;
+  const banner = 310;
+  const maxShift = banner * 0.16;
+
+  // Entering from bottom of viewport -> clamped at -maxShift
+  assert.ok(Math.abs(computeParallaxOffset(1000, vh, banner) - -maxShift) < 0.001);
+  // Centered in viewport -> 0 offset
+  const midTop = (vh - banner) / 2;
+  assert.ok(Math.abs(computeParallaxOffset(midTop, vh, banner)) < 0.001);
+  // Continuing past sticky lock (0 -> -banner) stays monotonic and smooth
+  const atPin = computeParallaxOffset(0, vh, banner);
+  const atCovered = computeParallaxOffset(-banner, vh, banner);
+  assert.ok(atPin > 0 && atPin < maxShift);
+  assert.ok(Math.abs(atCovered - maxShift) < 0.001);
+});
+
+test('validateInquiryForm rejects empty required fields and accepts valid submissions', () => {
+  const invalid = validateInquiryForm({
+    names: '',
+    email: 'invalid-email',
+    date: '',
+    location: '',
+    message: 'hi',
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.names);
+  assert.ok(invalid.errors.email);
+  assert.ok(invalid.errors.location);
+  assert.ok(invalid.errors.message);
+
+  const valid = validateInquiryForm({
+    names: 'Ananya & Siddharth',
+    email: 'ananya@example.com',
+    date: '2026-12-18',
+    location: 'Kochi, Kerala',
+    message: 'We are celebrating our intimate heritage wedding in Fort Kochi this December.',
+  });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.errors, {});
+});

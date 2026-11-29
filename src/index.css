@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-subheading: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
+
+  --color-ivory: #FAF9F6;
+  --color-cream: #F1ECE7;
+  --color-ink: #2B2A28;
+  --color-ink-muted: #77736D;
+  --color-divider: #E8E2DA;
+  --color-accent: #A8927B;
+  --color-footer: #2B2A28;
+  --color-footer-text: #FAF9F6;
+  --color-footer-muted: #FAF9F6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    background-color: #FAF9F6;
+    color: #2B2A28;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  *,
+  *::before,
+  *::after {
+    font-style: normal !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FAF9F6;
+    color: #2B2A28;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+@utility vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFadeIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-fade {
+    animation: none;
+  }
+}
+
+/*
+From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/mean-bird-62
+MIT License, Copyright (c) Jhey - https://twitter.com/jh3yy/status/1639001228985225228, MuhammadHasann (Muhammad Hasan)
+*/
+.contact-us-button {
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #FAF9F6;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contact-us-button::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  content: "";
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  background-color: #2B2A28;
+  box-shadow:
+    inset 0 0.5px hsl(0 0% 100%),
+    inset 0 -1px 2px hsl(0 0% 0%),
+    0 4px 10px -4px hsla(0 0% 0% / 0.8);
+}
+
+.contact-us-button__dots {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.contact-us-button__dots::before {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 100%;
+  height: 2.5rem;
+  background-color: #D2B877;
+  content: "";
+  transform: rotate(0deg);
+  transform-origin: left;
+  animation: contact-us-border-rotate 1.6s linear infinite;
+  mask: linear-gradient(transparent 0%, white 120%);
+}
+
+.contact-us-button__text {
+  position: relative;
+  z-index: 10;
+  color: #FAF9F6;
+  font-family: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  white-space: nowrap;
+}
+
+@keyframes contact-us-border-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-us-button__dots::before {
+    animation: none;
+  }
+}

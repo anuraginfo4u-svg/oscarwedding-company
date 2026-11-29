@@ -1,0 +1,132 @@
+import { useCallback, useMemo, useState } from 'react';
+import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
+import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
+import { FooterSection } from './components/FooterSection';
+import { GatheredSection } from './components/GatheredSection';
+import { HERO_PHOTO, HeroSection } from './components/HeroSection';
+import { InquiryModal } from './components/InquiryModal';
+import { InstagramSection } from './components/InstagramSection';
+import { LightboxModal } from './components/LightboxModal';
+import { MOMENTS_BRIDE_PHOTO, MomentsInBetweenSection } from './components/MomentsInBetweenSection';
+import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
+import { PinnedInterludeSection } from './components/PinnedInterludeSection';
+import { TheLittleThingsSection } from './components/TheLittleThingsSection';
+import {
+  COLLAGE_SPREADS,
+  GATHERED_IN_LOVE_PHOTOS,
+  HERO_SLIDES,
+  INSTAGRAM_FEED_PHOTOS,
+  stepIndex,
+  type PhotoItem,
+} from './utils/gallery';
+
+export default function App() {
+  const [spreadIndex, setSpreadIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const closeInquiry = useCallback(() => setInquiryOpen(false), []);
+
+  const allPhotos = useMemo<PhotoItem[]>(() => {
+    const spread1 = COLLAGE_SPREADS[0];
+    const seen = new Set<string>();
+    const combined = [
+      HERO_PHOTO,
+      ...HERO_SLIDES.slice(1).map((s) => s.photo),
+      ABOUT_COUPLE_PHOTO,
+      ABOUT_ARCH_PHOTO,
+      ...GATHERED_IN_LOVE_PHOTOS,
+      spread1.overlayLeftBw,
+      spread1.tallLeft,
+      spread1.centerLamp,
+      spread1.rightPortraitBw,
+      MOMENTS_BRIDE_PHOTO,
+      ...INSTAGRAM_FEED_PHOTOS,
+    ];
+    return combined.filter((item) => {
+      if (seen.has(item.src)) return false;
+      seen.add(item.src);
+      return true;
+    });
+  }, []);
+
+  const handleSelectPhoto = (photo: PhotoItem) => {
+    const foundIndex = allPhotos.findIndex((item) => item.id === photo.id || item.src === photo.src);
+    setLightboxIndex(foundIndex >= 0 ? foundIndex : 0);
+  };
+
+  const handleExploreMore = () => {
+    const firstGridIndex = allPhotos.findIndex((item) => item.id === GATHERED_IN_LOVE_PHOTOS[0].id);
+    setLightboxIndex(firstGridIndex >= 0 ? firstGridIndex : 0);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28] flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only fixed left-4 top-4 z-[100] bg-[#2B2A28] px-4 py-3 text-sm text-[#FAF9F6] focus:not-sr-only"
+      >
+        Skip to main content
+      </a>
+      <main id="main-content" className="flex-1">
+        <HeroSection onSelectPhoto={handleSelectPhoto} />
+        <AboutSection onSelectPhoto={handleSelectPhoto} />
+        <GatheredSection
+          onSelectPhoto={handleSelectPhoto}
+          onExploreMore={handleExploreMore}
+        />
+        <div className="relative">
+          <PinnedInterludeSection />
+          <div className="relative z-10 -mt-[240px] sm:-mt-[270px] md:-mt-[310px] lg:-mt-[350px]">
+            <PhotographyFilmsSection
+              spreadIndex={spreadIndex}
+              onPrevSpread={() =>
+                setSpreadIndex((prev) => stepIndex(prev, -1, COLLAGE_SPREADS.length))
+              }
+              onNextSpread={() =>
+                setSpreadIndex((prev) => stepIndex(prev, 1, COLLAGE_SPREADS.length))
+              }
+              onSelectPhoto={handleSelectPhoto}
+            />
+          </div>
+        </div>
+        <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
+        <DocumentCelebrationSection onOpenInquiry={() => setInquiryOpen(true)} />
+        <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />
+        <InstagramSection onSelectPhoto={handleSelectPhoto} />
+      </main>
+
+      <FooterSection onOpenInquiry={() => setInquiryOpen(true)} />
+
+      <button
+        type="button"
+        onClick={() => setInquiryOpen(true)}
+        aria-haspopup="dialog"
+        className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
+      >
+        <span
+          className="contact-us-button__dots"
+          aria-hidden="true"
+        />
+        <span className="contact-us-button__text">Contact us</span>
+      </button>
+
+      <LightboxModal
+        photos={allPhotos}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onPrev={() =>
+          setLightboxIndex((prev) =>
+            prev === null ? null : stepIndex(prev, -1, allPhotos.length)
+          )
+        }
+        onNext={() =>
+          setLightboxIndex((prev) =>
+            prev === null ? null : stepIndex(prev, 1, allPhotos.length)
+          )
+        }
+      />
+
+      <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} />
+    </div>
+  );
+}
