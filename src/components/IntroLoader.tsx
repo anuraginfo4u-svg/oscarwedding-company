@@ -13,13 +13,22 @@ export function IntroLoader() {
     const startedAt = Date.now();
     let exitTimer = 0;
     let hideTimer = 0;
+    let safetyTimer = 0;
+    let hasStartedExiting = false;
 
     document.body.style.overflow = 'hidden';
 
     const hideLoader = () => {
+      if (hasStartedExiting) return;
+      hasStartedExiting = true;
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(safetyTimer);
       setIsExiting(true);
       exitTimer = window.setTimeout(
-        () => setIsVisible(false),
+        () => {
+          document.body.style.overflow = previousOverflow;
+          setIsVisible(false);
+        },
         window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : EXIT_ANIMATION_MS
       );
     };
@@ -40,7 +49,7 @@ export function IntroLoader() {
       window.addEventListener('load', onPageLoad, { once: true });
     }
 
-    const safetyTimer = window.setTimeout(hideLoader, MAXIMUM_DISPLAY_MS);
+    safetyTimer = window.setTimeout(hideLoader, MAXIMUM_DISPLAY_MS);
 
     return () => {
       document.body.style.overflow = previousOverflow;
