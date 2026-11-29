@@ -72,6 +72,161 @@
   animation: heroFadeIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgb(255 255 255 / 0.72), transparent 58%),
+    #f7f4ed;
+  opacity: 1;
+  transition:
+    opacity 900ms cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0s linear 900ms;
+}
+
+.intro-loader--exiting {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-loader__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: intro-loader-arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-loader--exiting .intro-loader__content {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+}
+
+.intro-loader__wordmark {
+  width: 18em;
+  max-width: 85vw;
+  height: auto;
+  overflow: visible;
+}
+
+.intro-loader__oscar-text {
+  fill: transparent;
+  stroke: #2b2a28;
+  stroke-width: 0.65px;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 76px;
+  font-weight: 300;
+  letter-spacing: 9px;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    intro-loader-draw-oscar 3.5s ease-in-out infinite,
+    intro-loader-fill-oscar 3.5s ease-in-out infinite;
+}
+
+.intro-loader__trademark {
+  fill: #2b2a28;
+  opacity: 0;
+  font-family: "Nunito", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  animation: intro-loader-reveal-trademark 3.5s ease-in-out infinite;
+}
+
+.intro-loader__wedding-text {
+  fill: transparent;
+  stroke: #2b2a28;
+  stroke-width: 0.35px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation:
+    intro-loader-draw-wedding 3.5s ease-in-out infinite,
+    intro-loader-fill-wedding 3.5s ease-in-out infinite;
+}
+
+@keyframes intro-loader-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes intro-loader-draw-oscar {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  45%, 75% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes intro-loader-fill-oscar {
+  0%, 35% {
+    fill: transparent;
+  }
+  50%, 75% {
+    fill: #2b2a28;
+  }
+  100% {
+    fill: transparent;
+  }
+}
+
+@keyframes intro-loader-draw-wedding {
+  0%, 15% {
+    stroke-dashoffset: 100;
+  }
+  55%, 75% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes intro-loader-fill-wedding {
+  0%, 45% {
+    fill: transparent;
+  }
+  58%, 75% {
+    fill: #2b2a28;
+  }
+  100% {
+    fill: transparent;
+  }
+}
+
+@keyframes intro-loader-reveal-trademark {
+  0%, 40% {
+    opacity: 0;
+  }
+  52%, 75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -79,6 +234,29 @@
 
   .animate-hero-fade {
     animation: none;
+  }
+
+  .intro-loader,
+  .intro-loader--exiting {
+    transition: none;
+  }
+
+  .intro-loader__content,
+  .intro-loader--exiting .intro-loader__content,
+  .intro-loader__oscar-text,
+  .intro-loader__wedding-text,
+  .intro-loader__trademark {
+    animation: none;
+  }
+
+  .intro-loader__oscar-text,
+  .intro-loader__wedding-text {
+    fill: #2b2a28;
+    stroke-dashoffset: 0;
+  }
+
+  .intro-loader__trademark {
+    opacity: 1;
   }
 }
 

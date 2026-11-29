@@ -5,6 +5,7 @@ import { DocumentCelebrationSection } from './components/DocumentCelebrationSect
 import { FooterSection } from './components/FooterSection';
 import { GatheredSection } from './components/GatheredSection';
 import { HERO_PHOTO, HeroSection } from './components/HeroSection';
+import { IntroLoader } from './components/IntroLoader';
 import { InquiryModal } from './components/InquiryModal';
 import { InstagramSection } from './components/InstagramSection';
 import { LightboxModal } from './components/LightboxModal';
@@ -74,6 +75,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28] flex flex-col">
+      <IntroLoader />
       <a
         href="#main-content"
         className="sr-only fixed left-4 top-4 z-[100] bg-[#2B2A28] px-4 py-3 text-sm text-[#FAF9F6] focus:not-sr-only"

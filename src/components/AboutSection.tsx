@@ -49,7 +49,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
 
             {/* Asymmetric Bottom-Left Couple Photo + Middle Copy */}
             <div className="mt-8 sm:mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-7 lg:gap-8 items-start">
-              <Reveal className="sm:col-span-5" delayMs={80}>
+              <Reveal className="hidden sm:block sm:col-span-5" delayMs={80}>
                 <button
                   type="button"
                   onClick={() => onSelectPhoto(ABOUT_COUPLE_PHOTO)}

@@ -108,7 +108,7 @@ export function PhotographyFilmsSection({
                 />
               </button>
 
-              <p className="mt-5 lg:mt-6 font-sans font-normal text-[14.5px] md:text-[15.5px] leading-[1.58] text-[#2B2A28]/85 w-full max-w-[300px] lg:max-w-none text-center lg:text-left">
+              <p className="mt-5 lg:mt-6 font-sans font-normal text-[14.5px] md:text-[15.5px] leading-[1.58] text-[#2B2A28]/85 w-full max-w-[300px] lg:max-w-none text-justify [text-align-last:left] [hyphens:auto]">
                 {spread.caption}
               </p>
             </div>

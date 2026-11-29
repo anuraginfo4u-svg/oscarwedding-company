@@ -44,8 +44,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-slide-2',
     eyebrow: 'BEFORE THE CEREMONY',
-    headingLine1: 'Grace in',
-    headingLine2: 'the quiet.',
+    headingLine1: 'The quiet before',
+    headingLine2: 'it all begins.',
     subtitle: 'A tender pause before the day unfolds, where every quiet gesture carries its own meaning.',
     photo: {
       id: 'hero-bride-jasmine',
@@ -59,8 +59,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-slide-3',
     eyebrow: 'ROOTED IN TRADITION',
-    headingLine1: 'A story of',
-    headingLine2: 'devotion.',
+    headingLine1: 'Held by tradition',
+    headingLine2: 'and shaped by love.',
     subtitle: 'Honouring the rituals, familiar faces and family stories that make your celebration your own.',
     photo: {
       id: 'hero-devika-arjun',
@@ -73,24 +73,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'hero-slide-4',
-    eyebrow: 'SACRED COURTYARDS',
-    headingLine1: 'Poise in',
-    headingLine2: 'every step.',
-    subtitle: 'Modern love finds its place among storied halls, carved wood and the grace of a shared walk.',
-    photo: {
-      id: 'hero-shruti-rohan',
-      src: '/images/Hero4.web.jpg',
-      alt: 'Couple embracing at the beach with the sea behind them',
-      title: 'Shruti & Rohan',
-      location: 'Alappuzha, Kerala',
-      objectPosition: '46% 22%',
-    },
-  },
-  {
-    id: 'hero-slide-5',
     eyebrow: 'BY THE COASTAL HORIZON',
-    headingLine1: 'Where love',
-    headingLine2: 'meets the sea.',
+    headingLine1: 'A tender pause',
+    headingLine2: 'before the kiss.',
     subtitle: 'Intimate portraits by the water, held in the soft light and calm of the coastal horizon.',
     photo: {
       id: 'hero-meera-daniel',
@@ -99,6 +84,21 @@ export const HERO_SLIDES: HeroSlide[] = [
       title: 'Meera & Daniel',
       location: 'Varkala, Kerala',
       objectPosition: '54% 35%',
+    },
+  },
+  {
+    id: 'hero-slide-5',
+    eyebrow: 'SACRED COURTYARDS',
+    headingLine1: 'Where sea and sky',
+    headingLine2: 'meet your story.',
+    subtitle: 'Modern love finds its place among storied halls, carved wood and the grace of a shared walk.',
+    photo: {
+      id: 'hero-shruti-rohan',
+      src: '/images/Hero4.web.jpg',
+      alt: 'Couple embracing at the beach with the sea behind them',
+      title: 'Shruti & Rohan',
+      location: 'Alappuzha, Kerala',
+      objectPosition: '46% 22%',
     },
   },
 ];
@@ -224,7 +224,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
       objectPosition: 'center 25%',
     },
     caption:
-      'We document weddings with a blend of candid emotion and cinematic storytelling, preserving the people, traditions and moments that make your celebration uniquely yours.',
+      'We document weddings with a blend of candid emotion and cinematic storytelling, preserving the people, traditions, and moments that make your celebration uniquely yours.',
   },
   {
     id: 2,

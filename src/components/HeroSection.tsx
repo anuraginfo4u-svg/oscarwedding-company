@@ -186,19 +186,23 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
 
       {/* Hero Editorial Composition — grounded spacing & centered within shared container */}
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:max-w-[1420px] lg:px-14 pt-2 pb-12 sm:pb-16 md:pb-20 lg:pb-[72px]">
-        <div className="grid grid-cols-1 gap-7 sm:gap-8 lg:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] lg:gap-10 items-center">
+        <div className="grid grid-cols-1 gap-7 sm:gap-8 lg:-translate-x-4 lg:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] lg:gap-10 items-center">
           {/* Left Hero Photograph Carousel + Refined Minimalist Arrows Directly Beneath */}
           <div
-            className="lg:-translate-x-7 lg:translate-y-1"
+            className="sm:pl-12 lg:-translate-x-7 lg:translate-y-1"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
             <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 h-full w-full translate-x-4 translate-y-4 bg-[#F1ECE7]"
+              />
               <button
                 type="button"
                 onClick={() => onSelectPhoto(activeSlide.photo)}
                 aria-label={`View hero wedding photograph: ${activeSlide.photo.title}`}
-                className="relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[443/259] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="relative z-10 block w-full overflow-hidden bg-[#F1ECE7] aspect-[443/259] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === activeSlideIndex;
@@ -237,6 +241,16 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
                 className="pointer-events-none absolute -right-3 -top-3 z-10 h-10 w-16 border-r border-t border-[#2B2A28]/70"
                 aria-hidden="true"
               />
+              <div
+                className="pointer-events-none absolute -left-12 top-1/2 z-20 hidden w-12 -translate-y-1/2 flex-col items-center gap-2 text-[#2B2A28] sm:flex"
+                aria-hidden="true"
+              >
+                <span className="h-12 w-px bg-[#A8927B]/70" />
+                <span className="whitespace-nowrap font-serif text-[10px] tracking-[0.1em] tabular-nums">
+                  {String(activeSlideIndex + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')}
+                </span>
+                <span className="h-12 w-px bg-[#A8927B]/70" />
+              </div>
             </div>
 
             {/* Bespoke Minimalist Line-and-Arrow Controls Flush to Image Edges */}
