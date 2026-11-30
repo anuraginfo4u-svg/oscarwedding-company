@@ -1,4 +1,5 @@
 import { Instagram, MessageCircle, Phone, X } from 'lucide-react';
+import { PHONE_CONTACTS, SOCIAL_LINKS, WHATSAPP_LINK } from '../utils/contact';
 import {
   useCallback,
   useEffect,
@@ -12,9 +13,6 @@ interface InquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const WHATSAPP_URL = 'https://wa.me/919656294242';
-const INSTAGRAM_URL = 'https://www.instagram.com/oscarweddingcompany/';
 
 export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
   const [activeTab, setActiveTab] = useState<'contact' | 'enquire'>('contact');
@@ -74,7 +72,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
       `Budget: ${budget}`,
       `About our celebration: ${celebration}`,
     ].join('\n');
-    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    window.open(`${WHATSAPP_LINK}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -175,22 +173,26 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
 
         {activeTab === 'contact' ? (
           <div id="contact-panel" role="tabpanel" aria-labelledby="contact-tab" className="divide-y divide-[#E8E2DA]">
+            {PHONE_CONTACTS.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                aria-label={`Call Oscar Wedding Company at ${phone.display}`}
+                className="group flex items-center gap-4 py-4 first:pt-1"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
+                  <Phone className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Call Us</span>
+                  <span className="mt-0.5 block font-sans text-[13px] text-[#77736D]">{phone.display}</span>
+                </span>
+              </a>
+            ))}
             <a
-              href="tel:+919656294242"
-              className="group flex items-center gap-4 py-4 first:pt-1"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
-                <Phone className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Call Us</span>
-                <span className="mt-0.5 block font-sans text-[13px] text-[#77736D]">+91 96562 94242</span>
-              </span>
-            </a>
-            <a
-              href={WHATSAPP_URL}
+              href={WHATSAPP_LINK}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group flex items-center gap-4 py-4"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
@@ -202,9 +204,9 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               </span>
             </a>
             <a
-              href={INSTAGRAM_URL}
+              href={SOCIAL_LINKS.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group flex items-center gap-4 py-4 last:pb-1"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">

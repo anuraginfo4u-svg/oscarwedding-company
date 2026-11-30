@@ -1,4 +1,11 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { AtSign, Facebook, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  EMAIL_ADDRESS,
+  EMAIL_LINK,
+  PHONE_CONTACTS,
+  SOCIAL_LINKS,
+  WHATSAPP_LINK,
+} from '../utils/contact';
 import { Reveal } from './Reveal';
 
 interface FooterSectionProps {
@@ -99,19 +106,23 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
               GET IN TOUCH
             </p>
             <div className="space-y-3 font-sans font-normal text-[12.5px] text-[#FAF9F6]">
+              {PHONE_CONTACTS.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  aria-label={`Call Oscar Wedding Company at ${phone.display}`}
+                  className="flex items-center gap-3 hover:text-[#FAF9F6] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
+                  <span className="tabular-nums">{phone.display}</span>
+                </a>
+              ))}
               <a
-                href="tel:+919656294242"
-                className="flex items-center gap-3 hover:text-[#FAF9F6] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
-                <span className="tabular-nums">+91 96562 94242</span>
-              </a>
-              <a
-                href="mailto:hello@oscarweddingcompany.com"
+                href={EMAIL_LINK}
                 className="flex items-center gap-3 hover:text-[#FAF9F6] transition-colors break-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
-                <span>hello@oscarweddingcompany.com</span>
+                <span>{EMAIL_ADDRESS}</span>
               </a>
               <div className="flex items-center gap-3">
                 <MapPin className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
@@ -122,12 +133,12 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
             <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mt-6 mb-3">
               FOLLOW US
             </p>
-            <div className="flex items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-3.5">
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/oscarweddingcompany/"
+                href={SOCIAL_LINKS.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Oscar Wedding Company on Instagram"
                 className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
               >
@@ -140,9 +151,9 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
               {/* YouTube */}
               <a
-                href="https://www.youtube.com/@oscarweddingcompany"
+                href={SOCIAL_LINKS.youtube}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Oscar Wedding Company on YouTube"
                 className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
               >
@@ -151,11 +162,44 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
                 </svg>
               </a>
 
+              {/* Facebook */}
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Oscar Wedding Company on Facebook"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <Facebook className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+              </a>
+
+              {/* Threads */}
+              <a
+                href={SOCIAL_LINKS.threads}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Oscar Wedding Company on Threads"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <AtSign className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
+              </a>
+
+              {/* Pinterest */}
+              <a
+                href={SOCIAL_LINKS.pinterest}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Oscar Wedding Company on Pinterest"
+                className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
+              >
+                <span className="font-serif text-[17px] font-semibold" aria-hidden="true">P</span>
+              </a>
+
               {/* WhatsApp */}
               <a
-                href="https://wa.me/919656294242"
+                href={WHATSAPP_LINK}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Chat with Oscar Wedding Company on WhatsApp"
                 className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
               >

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import { INSTAGRAM_FEED_PHOTOS, type PhotoItem } from '../utils/gallery';
+import { SOCIAL_LINKS } from '../utils/contact';
 import { Reveal } from './Reveal';
 
 interface InstagramSectionProps {
@@ -231,9 +232,9 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
         </div>
 
         <a
-          href="https://www.instagram.com/oscarweddingcompany/"
+          href={SOCIAL_LINKS.instagram}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group mx-auto mt-5 flex w-full max-w-[420px] flex-col items-center gap-3.5 text-[#2B2A28] transition-colors hover:text-[#A8927B] sm:mt-6"
         >
           <svg

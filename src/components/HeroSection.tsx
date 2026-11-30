@@ -70,7 +70,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
   };
 
   return (
-    <section id="home" className="bg-[#FAF9F6] text-[#2B2A28]">
+    <section id="home" className="min-h-[100dvh] bg-[#FAF9F6] text-[#2B2A28] md:min-h-0">
       {/* Header Navigation — aligned to shared container */}
       <header className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-5 md:pt-8 md:pb-7">
         {/* Desktop Navigation */}
@@ -186,7 +186,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
 
       {/* Hero Editorial Composition — grounded spacing & centered within shared container */}
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:max-w-[1420px] lg:px-14 pt-2 pb-12 sm:pb-16 md:pb-20 lg:pb-[72px]">
-        <div className="grid grid-cols-1 gap-7 sm:gap-8 lg:-translate-x-4 lg:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] lg:gap-10 items-center">
+        <div className="grid grid-cols-1 gap-9 sm:gap-8 lg:-translate-x-4 lg:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] lg:gap-10 items-center">
           {/* Left Hero Photograph Carousel + Refined Minimalist Arrows Directly Beneath */}
           <div
             className="sm:pl-12 lg:-translate-x-7 lg:translate-y-1"
@@ -202,7 +202,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
                 type="button"
                 onClick={() => onSelectPhoto(activeSlide.photo)}
                 aria-label={`View hero wedding photograph: ${activeSlide.photo.title}`}
-                className="relative z-10 block w-full overflow-hidden bg-[#F1ECE7] aspect-[443/259] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="relative z-10 block w-full overflow-hidden bg-[#F1ECE7] aspect-[16/10] sm:aspect-[443/259] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === activeSlideIndex;

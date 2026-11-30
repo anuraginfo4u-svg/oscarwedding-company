@@ -73,7 +73,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                   href="#stories"
                   className="group inline-flex items-center gap-3.5 min-h-[44px] text-[11.5px] font-sans font-normal text-[#2B2A28] border-b border-[#A8927B]/70 pb-1.5 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
                 >
-                  <span>Explore Our Work</span>
+                  <span>Meet Oscar Team</span>
                   <svg
                     width="15"
                     height="10"

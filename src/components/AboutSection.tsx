@@ -8,18 +8,18 @@ interface AboutSectionProps {
 
 export const ABOUT_COUPLE_PHOTO: PhotoItem = {
   id: 'about-couple',
-  src: '/images/01%20insta_.jpg',
-  alt: 'Bride in a bright sari holding a pink lotus bouquet beside the groom at a lotus pond',
-  title: 'Lotus Field Romance',
+  src: '/images/aboutsmallimg.png',
+  alt: 'Groom gently adjusts the bride’s earring beneath a traditional tiled roof',
+  title: 'A Quiet Moment',
   location: 'Kerala, India',
   objectPosition: 'center center',
 };
 
 export const ABOUT_ARCH_PHOTO: PhotoItem = {
-  id: 'about-architecture',
-  src: '/images/03%20insta_.jpg',
-  alt: 'Bride offering a lotus flower to the groom seated beside a lotus pond',
-  title: 'A Shared Moment',
+  id: 'about-ritual',
+  src: '/images/aboutimg.png',
+  alt: 'A hand decorates the bride’s foot during a wedding ritual, surrounded by flowers and traditional fabrics',
+  title: 'A Wedding Ritual',
   location: 'Kerala, India',
   objectPosition: 'center center',
 };
@@ -41,9 +41,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
               </div>
 
               <h2 className="font-silk font-extralight uppercase not-italic text-[#2B2A28] text-[30px] sm:text-[40px] lg:text-[42px] xl:text-[44px] leading-[1.08] tracking-[0.01em]">
-                FRAMING MODERN
-                <br />
-                LOVE IN TIMELESS WAYS
+                PHOTOGRAPHING LOVE, AS IT UNFOLDS
               </h2>
             </Reveal>
 
@@ -53,7 +51,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectPhoto(ABOUT_COUPLE_PHOTO)}
-                  aria-label="View couple portrait from About Oscar"
+                  aria-label="View wedding photograph from About Oscar"
                   className="mx-auto block w-full max-w-[260px] overflow-hidden bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:mx-0 sm:max-w-none"
                 >
                   <img
@@ -69,16 +67,15 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
 
               <Reveal className="sm:col-span-7 space-y-4 font-sans font-normal text-[13.5px] leading-[1.74] text-[#2B2A28]/90" delayMs={140}>
                 <p>
-                  Based in Kerala, Oscar is a wedding photography and film studio passionate about
-                  documenting celebrations with a contemporary eye and a deep respect for tradition.
+                  Based in Kerala, Oscar is a wedding photography and film studio drawn to the beauty
+                  of genuine connection, thoughtful artistry and stories that deserve to be remembered.
+                  We document celebrations with an instinct for the moments that matter, finding
+                  beauty in the grand, the intimate and the unexpected.
                 </p>
                 <p>
-                  We create honest, emotional and artful visual stories — blending the beauty of
-                  culture with a modern storytelling approach.
-                </p>
-                <p>
-                  From intimate gatherings to grand weddings, we capture the moments, people and
-                  emotions that make each celebration truly unique.
+                  From the anticipation of getting ready to the last embrace of the evening, our
+                  approach is to let every story unfold naturally — preserving not just how it looked,
+                  but how it felt to be there.
                 </p>
                 <div className="pt-1">
                   <a
@@ -93,7 +90,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Right 5 Columns: Tall Architectural Photograph aligned to shared container edge */}
+          {/* Right 5 Columns: Tall Wedding Photograph aligned to shared container edge */}
           <Reveal className="lg:col-span-5" delayMs={120}>
             <button
               type="button"
