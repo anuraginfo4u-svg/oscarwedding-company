@@ -26,10 +26,25 @@ export function MomentsInBetweenSection({
   const [prefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const embedSrc =
-    `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}` +
-    `?autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&si=s1j8seA8mQb106pA` +
-    `&controls=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&showinfo=0&enablejsapi=1&cc_load_policy=0`;
+  const playerParams = new URLSearchParams({
+    autoplay: prefersReducedMotion ? '0' : '1',
+    mute: '1',
+    loop: '1',
+    playlist: YOUTUBE_VIDEO_ID,
+    controls: '0',
+    rel: '0',
+    modestbranding: '1',
+    iv_load_policy: '3',
+    disablekb: '1',
+    fs: '0',
+    playsinline: '1',
+    enablejsapi: '1',
+    cc_load_policy: '0',
+  });
+  if (typeof window !== 'undefined') {
+    playerParams.set('origin', window.location.origin);
+  }
+  const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?${playerParams.toString()}`;
 
   const sendPlayerCommand = (func: 'mute' | 'unMute') => {
     videoRef.current?.contentWindow?.postMessage(
@@ -93,7 +108,7 @@ export function MomentsInBetweenSection({
                   onLoad={() => setIsPlayerReady(true)}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
+                  referrerPolicy="origin"
                   tabIndex={-1}
                   className="pointer-events-none absolute inset-0 w-full h-full border-0 scale-[1.02]"
                 />
