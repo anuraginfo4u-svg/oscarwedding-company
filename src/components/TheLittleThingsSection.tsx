@@ -57,15 +57,15 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
 
             {/* Center Editorial Statement */}
             <div className="order-first lg:order-none col-span-2 lg:col-span-1 lg:self-center text-center px-2 sm:px-8 lg:px-6 xl:px-8 mb-3 sm:mb-5 lg:mb-0">
-              <p className="text-[10px] md:text-[10.5px] font-sans font-medium uppercase tracking-[0.22em] text-[#2B2A28]/85">
-                THE LITTLE THINGS
-              </p>
-
-              <p
+              <h2
                 id="little-things-heading"
-                className="mt-6 sm:mt-7 font-sans font-normal text-[14.5px] sm:text-[15px] lg:text-[14.5px] xl:text-[15px] leading-[1.9] text-[#77736D] max-w-[390px] mx-auto"
+                className="text-[10px] md:text-[10.5px] font-sans font-semibold uppercase tracking-[0.22em] text-[#2B2A28]/85"
               >
-                A hand held a little tighter. Laughter across the room. The pause before a promise. These are the details we look for, and the memories we want you to keep.
+                MORE THAN A MEMORY
+              </h2>
+
+              <p className="mt-6 sm:mt-7 font-sans font-normal text-[14.5px] sm:text-[15px] lg:text-[14.5px] xl:text-[15px] leading-[1.8] text-[#77736D] max-w-[390px] mx-auto">
+                The beauty of a wedding is found not only in what unfolds, but in what you feel. In the people around you, the moments you never planned, and the memories that become part of your story.
               </p>
 
               <div className="mt-5 sm:mt-6 lg:mt-5">

@@ -21,16 +21,16 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
       className="bg-[#2B2A28] text-[#FAF9F6] pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 relative overflow-hidden"
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
-        <img
-          src="/images/footer-background.jpeg"
-          alt=""
-          className="hidden h-full w-full object-cover object-center sm:block"
-        />
-        <img
-          src="/images/footer-background-mobile.png"
-          alt=""
-          className="h-full w-full object-cover object-center sm:hidden"
-        />
+        <picture className="block h-full w-full">
+          <source media="(max-width: 639px)" srcSet="/images/footer-background-mobile.png" />
+          <img
+            src="/images/footer-background.jpeg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-[#2B2A28]/25 sm:hidden" aria-hidden="true" />
       </div>
 
@@ -125,7 +125,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
             <div className="flex items-center gap-3.5">
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/oscarweddingcompany/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Oscar Wedding Company on Instagram"
@@ -140,7 +140,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
               {/* YouTube */}
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@oscarweddingcompany"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Oscar Wedding Company on YouTube"

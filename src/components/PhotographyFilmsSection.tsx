@@ -24,7 +24,7 @@ export function PhotographyFilmsSection({
   return (
     <section
       id="films"
-      className="relative z-10 bg-[#FAF9F6] text-[#2B2A28] py-14 sm:py-20 md:py-24 lg:py-28"
+      className="relative z-10 bg-[#FAF9F6] text-[#2B2A28] pt-14 pb-8 sm:py-20 md:py-24 lg:pt-28 lg:pb-8"
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Centered Eyebrow & Two-Line Heading Above Collage */}
@@ -37,9 +37,9 @@ export function PhotographyFilmsSection({
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
           </div>
 
-          <h2 className="font-serif font-light uppercase text-[25px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.04em] text-[#2B2A28]">
-            <span className="block">CAPTURING YOUR STORY THROUGH</span>
-            <span className="block">PHOTOGRAPHY &amp; FILMS</span>
+          <h2 className="font-silk font-extralight uppercase not-italic text-[25px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.04em] text-[#2B2A28]">
+            <span className="block">THE WAY WE CAPTURE</span>
+            <span className="block">YOUR WEDDING</span>
           </h2>
         </Reveal>
 
@@ -192,6 +192,7 @@ export function PhotographyFilmsSection({
             </svg>
           </button>
         </div>
+        <div className="mt-8 h-px w-full bg-[#2B2A28]/25" aria-hidden="true" />
       </div>
     </section>
   );

@@ -40,7 +40,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
                 <span className="w-12 h-px bg-[#A8927B]/70" aria-hidden="true" />
               </div>
 
-              <h2 className="font-serif font-light uppercase text-[#2B2A28] text-[30px] sm:text-[40px] lg:text-[42px] xl:text-[44px] leading-[1.08] tracking-[0.01em]">
+              <h2 className="font-silk font-extralight uppercase not-italic text-[#2B2A28] text-[30px] sm:text-[40px] lg:text-[42px] xl:text-[44px] leading-[1.08] tracking-[0.01em]">
                 FRAMING MODERN
                 <br />
                 LOVE IN TIMELESS WAYS

@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import type { PhotoItem } from '../utils/gallery';
 import { Reveal } from './Reveal';
 
@@ -7,26 +9,49 @@ interface MomentsInBetweenSectionProps {
 
 export const MOMENTS_BRIDE_PHOTO: PhotoItem = {
   id: 'moments-bride',
-  src: '/images/oscar-brand-portrait.png',
-  alt: 'Bride smiling peacefully in profile as fresh jasmine flowers are pinned into her hair',
+  src: '/images/HD%20(13).jpg',
+  alt: 'Bride and groom sharing a quiet moment as flowers are arranged in her hair',
   title: 'The Unseen Moments',
   location: 'Kerala, India',
   objectPosition: 'center 30%',
 };
 
 const YOUTUBE_VIDEO_ID = 'Vr-WvoInbu4';
-const YOUTUBE_EMBED_SRC =
-  `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}` +
-  `?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}` +
-  `&controls=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&showinfo=0`;
-
 export function MomentsInBetweenSection({
   onSelectPhoto: _onSelectPhoto,
 }: MomentsInBetweenSectionProps) {
+  const videoRef = useRef<HTMLIFrameElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlayerReady, setIsPlayerReady] = useState(false);
+  const [prefersReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const embedSrc =
+    `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}` +
+    `?autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&si=s1j8seA8mQb106pA` +
+    `&controls=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&showinfo=0&enablejsapi=1&cc_load_policy=0`;
+
+  const sendPlayerCommand = (func: 'mute' | 'unMute') => {
+    videoRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      'https://www.youtube.com',
+    );
+  };
+
+  const handleMuteToggle = () => {
+    if (isMuted) {
+      sendPlayerCommand('unMute');
+      setIsMuted(false);
+    } else {
+      sendPlayerCommand('mute');
+      setIsMuted(true);
+    }
+  };
+
   return (
     <section
       id="blog"
-      className="relative bg-[#FAF9F6] text-[#2B2A28] pt-14 pb-10 md:pt-20 md:pb-14 overflow-hidden"
+      className="relative bg-[#FAF9F6] text-[#2B2A28] pt-0 pb-10 sm:pt-14 md:pt-20 md:pb-14 lg:pt-0 overflow-hidden"
     >
       {/* Lower ivory band slicing behind the lower third of the centered video */}
       <div
@@ -40,8 +65,7 @@ export function MomentsInBetweenSection({
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
             OSCAR WEDDING COMPANY
           </p>
-          <div className="w-8 h-px bg-[#E8E2DA] mx-auto my-4" aria-hidden="true" />
-          <h2 className="font-serif font-light uppercase text-[30px] sm:text-[42px] lg:text-[50px] leading-[1.08] tracking-[0.02em] text-[#2B2A28]">
+          <h2 className="font-silk font-extralight uppercase not-italic text-[30px] sm:text-[42px] lg:text-[50px] leading-[1.08] tracking-[0.02em] text-[#2B2A28]">
             THE MOMENTS IN BETWEEN.
           </h2>
         </Reveal>
@@ -62,14 +86,31 @@ export function MomentsInBetweenSection({
             <div className="w-full max-w-[740px] mx-auto">
               <div className="relative w-full aspect-video overflow-hidden bg-[#F1ECE7]">
                 <iframe
-                  src={YOUTUBE_EMBED_SRC}
+                  ref={videoRef}
+                  src={embedSrc}
                   title="The Moments in Between — Oscar Wedding Company Film"
                   loading="lazy"
-                  allow="autoplay; encrypted-media; picture-in-picture"
+                  onLoad={() => setIsPlayerReady(true)}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
                   tabIndex={-1}
                   className="pointer-events-none absolute inset-0 w-full h-full border-0 scale-[1.02]"
                 />
+                <button
+                  type="button"
+                  onClick={handleMuteToggle}
+                  disabled={!isPlayerReady}
+                  aria-label={isMuted ? 'Turn video sound on' : 'Mute video'}
+                  aria-pressed={!isMuted}
+                  className="pointer-events-auto absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF9F6]/95 text-[#2B2A28] shadow-sm backdrop-blur-sm disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isMuted ? (
+                    <VolumeX size={17} aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={17} aria-hidden="true" />
+                  )}
+                </button>
               </div>
             </div>
 

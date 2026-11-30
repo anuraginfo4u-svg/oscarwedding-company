@@ -38,7 +38,7 @@ export function DocumentCelebrationSection({
 
           <h2
             id="celebration-heading"
-            className="font-serif font-light text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-0.01em] text-[#2B2A28]"
+            className="font-silk font-extralight not-italic text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-0.01em] text-[#2B2A28]"
           >
             Let&rsquo;s Document
             <br />

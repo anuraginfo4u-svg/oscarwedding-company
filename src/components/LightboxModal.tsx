@@ -1,5 +1,10 @@
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { useEffect, useRef, type TouchEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type TouchEvent,
+} from 'react';
 import type { PhotoItem } from '../utils/gallery';
 
 interface LightboxModalProps {
@@ -18,23 +23,40 @@ export function LightboxModal({
   onNext,
 }: LightboxModalProps) {
   const touchStartX = useRef<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  const onPrevRef = useRef(onPrev);
+  const onNextRef = useRef(onNext);
+  const isOpen = activeIndex !== null;
+
+  onCloseRef.current = onClose;
+  onPrevRef.current = onPrev;
+  onNextRef.current = onNext;
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) {
+      returnFocusRef.current?.focus();
+      return;
+    }
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-      if (event.key === 'ArrowLeft') onPrev();
-      if (event.key === 'ArrowRight') onNext();
+      if (event.key === 'Escape') onCloseRef.current();
+      if (event.key === 'ArrowLeft') onPrevRef.current();
+      if (event.key === 'ArrowRight') onNextRef.current();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeIndex, onClose, onPrev, onNext]);
+  }, [isOpen]);
 
   if (activeIndex === null || !photos[activeIndex]) {
     return null;
@@ -60,13 +82,38 @@ export function LightboxModal({
     touchStartX.current = null;
   };
 
+  const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])',
+    );
+    if (!focusableElements?.length) {
+      event.preventDefault();
+      dialogRef.current?.focus();
+      return;
+    }
+
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === dialogRef.current)) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Photograph: ${photo.title}`}
+      tabIndex={-1}
       className="fixed inset-0 z-50 bg-[#2B2A28]/95 text-[#FAF9F6] flex flex-col justify-between p-5 sm:p-8 animate-hero-fade"
       onClick={onClose}
+      onKeyDown={handleDialogKeyDown}
     >
       {/* Top Bar */}
       <div
@@ -77,6 +124,7 @@ export function LightboxModal({
           OSCAR WEDDING COMPANY
         </div>
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close photograph viewer"

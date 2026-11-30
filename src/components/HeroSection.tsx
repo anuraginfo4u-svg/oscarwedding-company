@@ -320,7 +320,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
             <p className="mb-4 font-sans text-[9px] font-medium uppercase tracking-[0.16em] text-[#77736D]">
               {activeSlide.eyebrow}
             </p>
-            <h1 className="mb-4 font-serif text-[36px] font-light leading-[1.08] tracking-[-0.01em] text-[#2B2A28] not-italic sm:text-[40px] lg:text-[46px]">
+            <h1 className="mb-4 font-silk text-[36px] font-extralight leading-[1.08] tracking-[-0.01em] text-[#2B2A28] not-italic sm:text-[40px] lg:text-[46px]">
               <span className="block">{activeSlide.headingLine1}</span>
               <span className="block">{activeSlide.headingLine2}</span>
             </h1>

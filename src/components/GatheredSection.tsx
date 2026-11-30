@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GATHERED_IN_LOVE_PHOTOS, type PhotoItem } from '../utils/gallery';
 import { Reveal } from './Reveal';
 
@@ -8,6 +9,35 @@ interface GatheredSectionProps {
 }
 
 export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectionProps) {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [galleryRevealed, setGalleryRevealed] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (galleryRevealed) return;
+    const node = galleryRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setGalleryRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setGalleryRevealed(true);
+          observer.unobserve(node);
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [galleryRevealed]);
+
   return (
     <section
       id="stories"
@@ -20,7 +50,7 @@ export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectio
             OSCAR WEDDING COMPANY
           </p>
           <div className="w-8 h-px bg-[#E8E2DA] mx-auto mt-4 mb-1" aria-hidden="true" />
-          <h2 className="font-serif font-normal text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-[#2B2A28]">
+          <h2 className="font-silk font-extralight not-italic text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-[#2B2A28]">
             Gathered in Love
           </h2>
           <p className="mt-3.5 font-sans font-normal text-[13px] md:text-[14px] text-[#77736D] leading-relaxed">
@@ -30,15 +60,21 @@ export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectio
 
         {/* Portrait-Oriented Couple Gallery Grid (2-up mobile, 3x3 tablet/desktop) */}
         <Reveal delayMs={80}>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-6 md:gap-y-9">
+          <div
+            ref={galleryRef}
+            className={`gathered-shutter-gallery grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-6 md:gap-y-9 ${
+              galleryRevealed ? 'is-revealed' : ''
+            }`}
+          >
             {GATHERED_IN_LOVE_PHOTOS.map((photo, index) => (
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => onSelectPhoto(photo)}
                 aria-label={`View photograph: ${photo.title}`}
+                style={{ '--gathered-delay': `${index * 90}ms` } as CSSProperties}
                 className={[
-                  'group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]',
+                  'gathered-shutter-card group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]',
                   'md:mt-0',
                   index === 1 ? 'mt-10 sm:mt-0' : '',
                   index === 2 ? '-mt-2 sm:mt-0' : '',
@@ -48,7 +84,7 @@ export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectio
                   index >= 6 ? 'mt-6 sm:mt-0' : '',
                 ].join(' ')}
               >
-                <div className="relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
+                <div className="gathered-shutter-photo relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
                   <img
                     src={photo.src}
                     alt={photo.alt}

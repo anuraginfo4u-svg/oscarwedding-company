@@ -30,6 +30,7 @@ test('Gathered in Love collection contains exactly 9 couple photographs with nam
   for (const item of GATHERED_IN_LOVE_PHOTOS) {
     assert.ok(item.title.trim().length > 0);
   }
+  assert.equal(new Set(GATHERED_IN_LOVE_PHOTOS.map((item) => item.src)).size, 9);
 });
 
 test('Collage spreads contain 2 spreads for 01 / 02 pagination', () => {
@@ -44,6 +45,7 @@ test('Instagram feed defines at least 8 distinct wedding photographs from local 
     assert.ok(item.src.startsWith('/images/'));
     assert.ok(item.alt.trim().length > 0);
   }
+  assert.equal(new Set(INSTAGRAM_FEED_PHOTOS.map((item) => item.src)).size, INSTAGRAM_FEED_PHOTOS.length);
 });
 
 test('The Little Things defines exactly 4 distinct local wedding photographs', () => {
@@ -54,6 +56,7 @@ test('The Little Things defines exactly 4 distinct local wedding photographs', (
     assert.ok(item.src.startsWith('/images/'));
     assert.ok(item.alt.trim().length > 0);
   }
+  assert.equal(new Set(LITTLE_THINGS_PHOTOS.map((item) => item.src)).size, LITTLE_THINGS_PHOTOS.length);
 });
 
 test('formatSpreadCounter formats zero-padded pagination label', () => {

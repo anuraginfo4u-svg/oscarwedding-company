@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
 import { FooterSection } from './components/FooterSection';
+import { CursorFollower } from './components/CursorFollower';
 import { GatheredSection } from './components/GatheredSection';
 import { HERO_PHOTO, HeroSection } from './components/HeroSection';
 import { IntroLoader } from './components/IntroLoader';
@@ -41,7 +42,6 @@ export default function App() {
   }, []);
 
   const allPhotos = useMemo<PhotoItem[]>(() => {
-    const spread1 = COLLAGE_SPREADS[0];
     const seen = new Set<string>();
     const combined = [
       HERO_PHOTO,
@@ -49,10 +49,12 @@ export default function App() {
       ABOUT_COUPLE_PHOTO,
       ABOUT_ARCH_PHOTO,
       ...GATHERED_IN_LOVE_PHOTOS,
-      spread1.overlayLeftBw,
-      spread1.tallLeft,
-      spread1.centerLamp,
-      spread1.rightPortraitBw,
+      ...COLLAGE_SPREADS.flatMap((spread) => [
+        spread.overlayLeftBw,
+        spread.tallLeft,
+        spread.centerLamp,
+        spread.rightPortraitBw,
+      ]),
       MOMENTS_BRIDE_PHOTO,
       ...INSTAGRAM_FEED_PHOTOS,
     ];
@@ -75,6 +77,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28] flex flex-col">
+      <CursorFollower />
       <IntroLoader />
       <a
         href="#main-content"

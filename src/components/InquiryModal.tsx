@@ -1,5 +1,12 @@
 import { Instagram, MessageCircle, Phone, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -7,6 +14,7 @@ interface InquiryModalProps {
 }
 
 const WHATSAPP_URL = 'https://wa.me/919656294242';
+const INSTAGRAM_URL = 'https://www.instagram.com/oscarweddingcompany/';
 
 export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
   const [activeTab, setActiveTab] = useState<'contact' | 'enquire'>('contact');
@@ -15,6 +23,9 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
   const [celebration, setCelebration] = useState('');
   const [isClosing, setIsClosing] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const handleClose = useCallback(() => {
     if (closeTimer.current) return;
@@ -33,6 +44,9 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
     setActiveTab('contact');
     setIsClosing(false);
     closeTimer.current = null;
@@ -44,6 +58,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      returnFocusRef.current?.focus();
       window.removeEventListener('keydown', handleKeyDown);
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
@@ -62,8 +77,31 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
     window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
+  const handleDialogKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)',
+    );
+    if (!focusableElements?.length) {
+      event.preventDefault();
+      dialogRef.current?.focus();
+      return;
+    }
+
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === dialogRef.current)) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-modal-title"
@@ -71,6 +109,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
         isClosing ? 'opacity-0' : 'opacity-100 animate-hero-fade'
       }`}
       onClick={handleClose}
+      onKeyDown={handleDialogKeyDown}
     >
       <div
         className={`relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto border border-[#E8E2DA] bg-[#FFFFFF] p-6 font-sans text-[#2B2A28] transition-transform duration-200 sm:max-h-[90vh] sm:p-10 ${
@@ -91,6 +130,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             </h2>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={handleClose}
             aria-label="Close contact dialog"
@@ -162,7 +202,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               </span>
             </a>
             <a
-              href="https://instagram.com"
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
               className="group flex items-center gap-4 py-4 last:pb-1"

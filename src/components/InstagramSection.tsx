@@ -19,11 +19,19 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
   const activePhotoIndex = ((trackIndex % TOTAL_PHOTOS) + TOTAL_PHOTOS) % TOTAL_PHOTOS;
 
   const handleNext = useCallback(() => {
-    setAnimate(true);
-    setTrackIndex((prev) => (prev >= TOTAL_PHOTOS ? TOTAL_PHOTOS : prev + 1));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setAnimate(!reduceMotion);
+    setTrackIndex((prev) =>
+      reduceMotion ? (prev + 1) % TOTAL_PHOTOS : prev >= TOTAL_PHOTOS ? TOTAL_PHOTOS : prev + 1,
+    );
   }, []);
 
   const handlePrev = useCallback(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAnimate(false);
+      setTrackIndex((prev) => (prev - 1 + TOTAL_PHOTOS) % TOTAL_PHOTOS);
+      return;
+    }
     if (trackIndex <= 0) {
       setAnimate(false);
       setTrackIndex(TOTAL_PHOTOS);
@@ -40,7 +48,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
   }, [trackIndex]);
 
   const handleSelectDot = (index: number) => {
-    setAnimate(true);
+    setAnimate(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     setTrackIndex(index);
   };
 
@@ -99,7 +107,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
 
         <h2
           id="instagram-heading"
-          className="font-serif font-light text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] tracking-[-0.01em] text-[#2B2A28]"
+          className="font-silk font-extralight not-italic text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] tracking-[-0.01em] text-[#2B2A28]"
         >
           Follow Our Journey on Instagram
         </h2>
@@ -223,7 +231,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
         </div>
 
         <a
-          href="https://instagram.com"
+          href="https://www.instagram.com/oscarweddingcompany/"
           target="_blank"
           rel="noreferrer"
           className="group mx-auto mt-5 flex w-full max-w-[420px] flex-col items-center gap-3.5 text-[#2B2A28] transition-colors hover:text-[#A8927B] sm:mt-6"
