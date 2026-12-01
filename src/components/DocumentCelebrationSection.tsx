@@ -15,7 +15,7 @@ export function DocumentCelebrationSection({
     >
       {/* Desktop Right-Bleed Sunlit Couple Photography + Soft Left Ivory Fade */}
       <div
-        className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 lg:w-[68%] xl:w-[64%]"
+        className="hidden xl:block pointer-events-none absolute inset-y-0 right-0 xl:w-[64%]"
         aria-hidden="true"
       >
         <img
@@ -28,8 +28,8 @@ export function DocumentCelebrationSection({
       </div>
 
       {/* Left-Aligned Editorial Content inside Shared Site Container */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 pb-8 sm:pt-20 sm:pb-12 lg:py-28 xl:py-32">
-        <Reveal className="max-w-[440px] lg:-ml-12">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 pb-8 sm:pt-20 sm:pb-12 lg:py-20 xl:py-32">
+        <Reveal className="max-w-[440px] xl:-ml-12">
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]/85">
             YOUR STORY STARTS HERE
           </p>
@@ -79,7 +79,7 @@ export function DocumentCelebrationSection({
       </div>
 
       {/* Mobile & Tablet Stacked Full-Bleed Couple Photography */}
-      <div className="relative lg:hidden w-full">
+      <div className="relative xl:hidden w-full">
         <img
           src="/images/HD%20(13).jpg"
           alt="Bride with fresh jasmine flowers leaning softly against groom in warm golden sunlight"

@@ -37,7 +37,7 @@ export function PhotographyFilmsSection({
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
           </div>
 
-          <h2 className="font-silk font-extralight uppercase not-italic text-[25px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.04em] text-[#2B2A28]">
+          <h2 className="font-silk font-extralight uppercase not-italic text-[23px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.02em] text-[#2B2A28]">
             <span className="block">THE WAY WE CAPTURE</span>
             <span className="block">YOUR WEDDING</span>
           </h2>

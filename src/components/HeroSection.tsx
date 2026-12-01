@@ -70,7 +70,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
   };
 
   return (
-    <section id="home" className="min-h-[100dvh] bg-[#FAF9F6] text-[#2B2A28] md:min-h-0">
+    <section id="home" className="bg-[#FAF9F6] text-[#2B2A28]">
       {/* Header Navigation — aligned to shared container */}
       <header className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-6 pb-5 md:pt-8 md:pb-7">
         {/* Desktop Navigation */}
@@ -186,7 +186,7 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
 
       {/* Hero Editorial Composition — grounded spacing & centered within shared container */}
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:max-w-[1420px] lg:px-14 pt-2 pb-12 sm:pb-16 md:pb-20 lg:pb-[72px]">
-        <div className="grid grid-cols-1 gap-9 sm:gap-8 lg:-translate-x-4 lg:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] lg:gap-10 items-center">
+        <div className="grid grid-cols-1 gap-9 sm:gap-8 lg:-translate-x-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10 xl:grid-cols-[minmax(0,8.5fr)_minmax(0,3.5fr)] items-center">
           {/* Left Hero Photograph Carousel + Refined Minimalist Arrows Directly Beneath */}
           <div
             className="sm:pl-12 lg:-translate-x-7 lg:translate-y-1"

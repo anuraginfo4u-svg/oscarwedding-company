@@ -16,7 +16,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         <Reveal>
-          <div className="grid grid-cols-2 lg:grid-cols-[18.2%_18.2%_27.2%_18.2%_18.2%] gap-x-3.5 gap-y-5 sm:gap-x-5 lg:gap-x-3.5 lg:gap-y-0 items-start">
+          <div className="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1.5fr_1fr_1fr] gap-x-3.5 gap-y-5 sm:gap-x-5 lg:gap-x-3.5 lg:gap-y-0 items-start">
             {/* Far Left Tall Portrait */}
             <div className="lg:mt-0">
               <button

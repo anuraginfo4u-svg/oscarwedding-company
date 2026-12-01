@@ -380,6 +380,12 @@ MIT License, Copyright (c) Jhey - https://twitter.com/jh3yy/status/1639001228985
   background-color: #403D39;
 }
 
+@media (max-width: 1023px) {
+  .contact-us-button {
+    display: none;
+  }
+}
+
 .contact-us-button__text {
   position: relative;
   color: #FAF9F6;

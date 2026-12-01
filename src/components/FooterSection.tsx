@@ -42,9 +42,9 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
       </div>
 
       <Reveal className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-14">
           {/* Column 1: Oscar Wedding Company Brand */}
-          <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left">
+          <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left lg:-translate-y-6">
             <a href="#home" className="inline-block group">
               <img
                 src="/images/oscar-logo.png"
@@ -54,13 +54,14 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
             </a>
           </div>
 
-          {/* Column 2: Vertical Divider + Let's Tell Your Story */}
+          {/* Column 2: Vertical Divider + Brand Message */}
           <div className="lg:col-span-4 lg:border-l lg:border-[#FAF9F6]/20 lg:pl-10">
-            <h2 className="whitespace-nowrap text-center font-serif font-light text-[24px] sm:text-[22px] md:text-[28px] lg:text-[32px] leading-[1.08] text-[#FAF9F6]">
-              Let&rsquo;s Tell Your Story.
+            <h2 className="whitespace-normal text-center font-sans font-normal not-italic text-[24px] sm:text-[22px] md:text-[28px] xl:text-[32px] leading-[1.08] text-[#FAF9F6]">
+              NOTHING BEAUTIFUL IS LOST.
             </h2>
             <p className="mx-auto mt-4 max-w-[290px] text-center font-sans font-normal text-[12.5px] leading-[1.7] text-[#FAF9F6]">
-              We&rsquo;d love to be a part of your celebration.{' '}
+              The days may pass, but some moments stay with us forever. We capture them in
+              photographs, so you can return to how it felt, whenever you wish.{' '}
               <button
                 type="button"
                 onClick={onOpenInquiry}
@@ -68,7 +69,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
               >
                 Get in touch
               </button>{' '}
-              and let&rsquo;s create something timeless together.
+              and let&rsquo;s make those moments last.
             </p>
           </div>
 
@@ -100,7 +101,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
             </ul>
           </div>
 
-          {/* Column 4: Get In Touch + Social Icons */}
+          {/* Column 4: Get In Touch */}
           <div className="lg:col-span-3">
             <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mb-4">
               GET IN TOUCH
@@ -129,11 +130,13 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
                 <span>Kerala, India</span>
               </div>
             </div>
+          </div>
 
-            <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mt-6 mb-3">
+          <div className="md:col-span-2 lg:col-span-12 flex flex-col items-center text-center">
+            <p className="mb-3 text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6]">
               FOLLOW US
             </p>
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="mx-auto flex w-fit flex-nowrap items-center justify-center gap-5.5 sm:gap-4.5">
               {/* Instagram */}
               <a
                 href={SOCIAL_LINKS.instagram}

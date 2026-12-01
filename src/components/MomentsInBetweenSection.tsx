@@ -87,14 +87,14 @@ export function MomentsInBetweenSection({
 
         {/* Symmetric 3-Zone Editorial Layout — Media Perfectly Centered */}
         <Reveal delayMs={80}>
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,660px)_1fr] xl:grid-cols-[1fr_minmax(0,740px)_1fr] items-center gap-6 lg:gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-[1fr_minmax(0,740px)_1fr] items-center gap-6">
             {/* Left Short Paragraph + Thin Line */}
-            <div className="flex flex-col justify-center items-center lg:items-start text-center lg:text-left lg:pb-24">
-              <p className="font-sans font-normal text-[13px] leading-[1.72] text-[#2B2A28]/90 max-w-[340px] lg:max-w-[186px]">
+            <div className="flex flex-col justify-center items-center xl:items-start text-center xl:text-left xl:pb-24 xl:translate-y-6">
+              <p className="font-sans font-normal text-[13px] leading-[1.72] text-[#2B2A28]/90 max-w-[340px] xl:max-w-[186px]">
                 Beyond the ceremonies and grand celebrations, it&rsquo;s the quieter moments that often
                 stay with you forever.
               </p>
-              <div className="w-10 h-px bg-[#E8E2DA] mt-5 lg:mt-6" aria-hidden="true" />
+              <div className="w-10 h-px bg-[#E8E2DA] mt-5 xl:mt-6" aria-hidden="true" />
             </div>
 
             {/* Perfectly Centered Responsive Cinematic YouTube Video */}
@@ -130,8 +130,8 @@ export function MomentsInBetweenSection({
             </div>
 
             {/* Right Vertical Label */}
-            <div className="flex justify-center lg:justify-end items-center lg:pr-3 lg:pb-24">
-              <span className="lg:vertical-label text-[10px] md:text-[10.5px] font-subheading font-medium uppercase tracking-[0.28em] text-[#2B2A28] whitespace-nowrap select-none">
+            <div className="flex justify-center xl:justify-end items-center xl:pr-3 xl:pb-24">
+              <span className="xl:vertical-label text-[10px] md:text-[10.5px] font-subheading font-medium uppercase tracking-[0.28em] text-[#2B2A28] whitespace-nowrap select-none">
                 THE UNSEEN MOMENTS
               </span>
             </div>

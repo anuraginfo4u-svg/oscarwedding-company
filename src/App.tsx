@@ -27,7 +27,19 @@ export default function App() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [showFloatingContact, setShowFloatingContact] = useState(true);
   const closeInquiry = useCallback(() => setInquiryOpen(false), []);
+
+  useEffect(() => {
+    const footer = document.getElementById('contact');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowFloatingContact(!entry.isIntersecting);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -115,14 +127,16 @@ export default function App() {
 
       <FooterSection onOpenInquiry={() => setInquiryOpen(true)} />
 
-      <button
-        type="button"
-        onClick={() => setInquiryOpen(true)}
-        aria-haspopup="dialog"
-        className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
-      >
-        <span className="contact-us-button__text">Contact us</span>
-      </button>
+      {showFloatingContact && (
+        <button
+          type="button"
+          onClick={() => setInquiryOpen(true)}
+          aria-haspopup="dialog"
+          className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
+        >
+          <span className="contact-us-button__text">Contact us</span>
+        </button>
+      )}
 
       <LightboxModal
         photos={allPhotos}
