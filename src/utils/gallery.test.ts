@@ -14,6 +14,16 @@ import {
 
 test('Hero slider defines exactly 5 distinct wedding slides with complete text content', () => {
   assert.equal(HERO_SLIDES.length, 5);
+  assert.deepEqual(
+    HERO_SLIDES.map((slide) => slide.photo.src),
+    [
+      '/images/newonoe1img.png',
+      '/images/newhero2.png',
+      '/images/0.jpg',
+      '/images/newhero4.png',
+      '/images/5.png',
+    ],
+  );
   const uniqueIds = new Set(HERO_SLIDES.map((s) => s.id));
   assert.equal(uniqueIds.size, 5);
   for (const slide of HERO_SLIDES) {
@@ -22,6 +32,8 @@ test('Hero slider defines exactly 5 distinct wedding slides with complete text c
     assert.ok(slide.headingLine2.length > 0);
     assert.ok(slide.subtitle.length > 0);
     assert.ok(slide.photo.src.startsWith('/images/'));
+    assert.ok(slide.photo.alt.trim().length > 0);
+    assert.ok(slide.photo.title.trim().length > 0);
   }
 });
 
@@ -35,6 +47,32 @@ test('Gathered in Love collection contains exactly 9 couple photographs with nam
 
 test('Collage spreads contain 2 spreads for 01 / 02 pagination', () => {
   assert.equal(COLLAGE_SPREADS.length, 2);
+});
+
+test('Only the first collage spread uses the new approach photographs', () => {
+  assert.deepEqual(
+    [
+      COLLAGE_SPREADS[0].overlayLeftBw.src,
+      COLLAGE_SPREADS[0].tallLeft.src,
+      COLLAGE_SPREADS[0].centerLamp.src,
+      COLLAGE_SPREADS[0].rightPortraitBw.src,
+    ],
+    ['/images/a1.png', '/images/a2.png', '/images/a3.png', '/images/a4.png'],
+  );
+  assert.deepEqual(
+    [
+      COLLAGE_SPREADS[1].overlayLeftBw.src,
+      COLLAGE_SPREADS[1].tallLeft.src,
+      COLLAGE_SPREADS[1].centerLamp.src,
+      COLLAGE_SPREADS[1].rightPortraitBw.src,
+    ],
+    [
+      '/images/Hero5.web.jpg',
+      '/images/about-architecture.png',
+      '/images/Hero2.web.jpg',
+      '/images/01%20insta_.jpg',
+    ],
+  );
 });
 
 test('Instagram feed defines at least 8 distinct wedding photographs from local assets', () => {
