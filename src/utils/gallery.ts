@@ -192,7 +192,44 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
   {
     id: 1,
     overlayLeftBw: {
-      id: 'spread-1-whispered-vows',
+      id: 'spread-1-bougainvillea',
+      src: '/images/a5.png',
+      alt: 'Bride in purple beneath vivid bougainvillea blossoms',
+      title: 'Bougainvillea',
+      location: 'Kerala, India',
+      objectPosition: 'center center',
+    },
+    tallLeft: {
+      id: 'spread-1-bride',
+      src: '/images/a62.png',
+      alt: 'Bride in a pale pink gown seated with a bouquet',
+      title: 'The Bride',
+      location: 'Kerala, India',
+      objectPosition: 'center center',
+    },
+    centerLamp: {
+      id: 'spread-1-love-story',
+      src: '/images/a7.png',
+      alt: 'Couple reading together on a picnic blanket in a green meadow',
+      title: 'Love Story',
+      location: 'Kerala, India',
+      objectPosition: 'center center',
+    },
+    rightPortraitBw: {
+      id: 'spread-1-soulmates',
+      src: '/images/a8.png',
+      alt: 'Bride and groom touching foreheads in a close portrait',
+      title: 'Soulmates',
+      location: 'Kerala, India',
+      objectPosition: 'center center',
+    },
+    caption:
+      'From vivid blossoms and a bridal portrait to quiet picnics and close embraces, every frame preserves a distinct part of your love story.',
+  },
+  {
+    id: 2,
+    overlayLeftBw: {
+      id: 'spread-2-whispered-vows',
       src: '/images/a1.png',
       alt: 'Open book and small white flowers beside a wedding dress, with the words Whispered Vows',
       title: 'Whispered Vows',
@@ -200,7 +237,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
       objectPosition: 'center center',
     },
     tallLeft: {
-      id: 'spread-1-holding-hands',
+      id: 'spread-2-holding-hands',
       src: '/images/a2.png',
       alt: 'Close-up of a bride holding a white rose bouquet while the couple hold hands',
       title: 'Holding Hands',
@@ -208,7 +245,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
       objectPosition: 'center center',
     },
     centerLamp: {
-      id: 'spread-1-traditional',
+      id: 'spread-2-traditional',
       src: '/images/a3.png',
       alt: 'Bride and groom in traditional wedding attire holding hands outside a heritage home',
       title: 'A Traditional Beginning',
@@ -216,7 +253,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
       objectPosition: 'center center',
     },
     rightPortraitBw: {
-      id: 'spread-1-amore',
+      id: 'spread-2-amore',
       src: '/images/a4.png',
       alt: 'Veiled bride holding a bouquet beneath trees, with the word Amore above her',
       title: 'Amore',
@@ -225,43 +262,6 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
     },
     caption:
       'From whispered vows and intertwined hands to time-honoured traditions and a bride beneath the trees, we preserve the details and tenderness that make your story your own.',
-  },
-  {
-    id: 2,
-    overlayLeftBw: {
-      id: 'spread-2-bw-couple',
-      src: '/images/Hero5.web.jpg',
-      alt: 'Bride and groom sharing a close moment during a wedding ritual',
-      title: 'Quiet Laughter',
-      location: 'Fort Kochi, Kerala',
-      objectPosition: 'center 25%',
-    },
-    tallLeft: {
-      id: 'spread-2-arch',
-      src: '/images/about-architecture.png',
-      alt: 'Warm afternoon light and tree shadows across traditional Kerala heritage courtyard walls',
-      title: 'Courtyard Light',
-      location: 'Thrissur, Kerala',
-      objectPosition: 'center center',
-    },
-    centerLamp: {
-      id: 'spread-2-pillars',
-      src: '/images/Hero2.web.jpg',
-      alt: 'Bride and groom holding hands beneath a traditional Kerala temple roof',
-      title: 'Timeless Architecture',
-      location: 'Alappuzha, Kerala',
-      objectPosition: 'center 25%',
-    },
-    rightPortraitBw: {
-      id: 'spread-2-saree',
-      src: '/images/01%20insta_.jpg',
-      alt: 'Bride holding a pink lotus bouquet beside the groom at a lotus pond',
-      title: 'Heirloom Grace',
-      location: 'Palakkad, Kerala',
-      objectPosition: 'center 22%',
-    },
-    caption:
-      'From sunlit heritage courtyards to late-evening celebrations, every frame is crafted with patience, natural light, and an enduring respect for your story.',
   },
 ];
 
@@ -351,37 +351,45 @@ export const INSTAGRAM_FEED_PHOTOS: PhotoItem[] = [
 export const LITTLE_THINGS_PHOTOS: [PhotoItem, PhotoItem, PhotoItem, PhotoItem] = [
   {
     id: 'little-1',
-    src: '/images/HD%20%20(1).jpg',
-    alt: 'Couple sharing a quiet moment together in a sunlit green field',
-    title: 'Golden Hour Walk',
+    src: '/images/M1.png',
+    alt: 'Newlyweds embracing outdoors beneath a leafy garden canopy',
+    title: 'A Garden Embrace',
     location: 'Kochi, Kerala',
-    objectPosition: 'center 32%',
+    objectPosition: 'center center',
   },
   {
     id: 'little-2',
-    src: '/images/Hero3.web.jpg',
-    alt: 'Couple sharing a relaxed moment together in a flowered meadow',
-    title: 'Shared Laughter',
+    src: '/images/M2.png',
+    alt: 'Bride smiling as the groom leans close beside her in a garden',
+    title: 'Close to You',
     location: 'Kerala, India',
-    objectPosition: 'center 25%',
+    objectPosition: 'center center',
   },
   {
     id: 'little-3',
-    src: '/images/collage-lamp.png',
-    alt: 'Traditional Kerala brass oil lamp adorned with fresh jasmine garlands',
-    title: 'Sacred Details',
+    src: '/images/M3.png',
+    alt: 'Groom kissing the bride as they share a joyful embrace',
+    title: 'A Joyful Embrace',
     location: 'Guruvayur, Kerala',
     objectPosition: 'center center',
   },
   {
     id: 'little-4',
-    src: '/images/01%20insta_.jpg',
-    alt: 'Bride holding a pink lotus bouquet beside the groom at a lotus pond',
-    title: 'Unplanned Moments',
+    src: '/images/M4.png',
+    alt: 'Bride holding a flower while the groom kisses her cheek among pink blossoms',
+    title: 'Among the Blossoms',
     location: 'Fort Kochi, Kerala',
-    objectPosition: 'center 24%',
+    objectPosition: 'center center',
   },
 ];
+
+export const LITTLE_THINGS_CENTER_PHOTO: PhotoItem = {
+  id: 'little-center-kiss',
+  src: '/images/kissend.png',
+  alt: 'Couple sharing a kiss in a close portrait with Endless Horizon lettering',
+  title: 'Endless Horizon',
+  location: 'Kerala, India',
+};
 
 export function formatSpreadCounter(index: number, total: number): string {
   const safeTotal = Math.max(1, total);

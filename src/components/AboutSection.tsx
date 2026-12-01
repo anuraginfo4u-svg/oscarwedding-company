@@ -8,18 +8,18 @@ interface AboutSectionProps {
 
 export const ABOUT_COUPLE_PHOTO: PhotoItem = {
   id: 'about-couple',
-  src: '/images/aboutsmallimg.png',
-  alt: 'Groom gently adjusts the bride’s earring beneath a traditional tiled roof',
-  title: 'A Quiet Moment',
+  src: '/images/newabout1.png',
+  alt: 'Bride holding a pink and white rose bouquet close to her face',
+  title: 'A Bridal Portrait',
   location: 'Kerala, India',
   objectPosition: 'center center',
 };
 
 export const ABOUT_ARCH_PHOTO: PhotoItem = {
   id: 'about-ritual',
-  src: '/images/aboutimg.png',
-  alt: 'A hand decorates the bride’s foot during a wedding ritual, surrounded by flowers and traditional fabrics',
-  title: 'A Wedding Ritual',
+  src: '/images/about1.png',
+  alt: 'Bride and groom standing together beneath a pink floral wedding arch',
+  title: 'Beneath the Flower Arch',
   location: 'Kerala, India',
   objectPosition: 'center center',
 };
@@ -60,7 +60,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
                     loading="lazy"
                     decoding="async"
                     style={{ objectPosition: ABOUT_COUPLE_PHOTO.objectPosition }}
-                    className="w-full aspect-[184/206] object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
+                    className="w-full aspect-[4/5] object-contain transition-transform duration-700 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
                   />
                 </button>
               </Reveal>
@@ -82,7 +82,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
                     href="#films"
                     className="inline-flex items-center gap-5 min-h-[44px] text-[10.5px] font-sans font-medium uppercase tracking-[0.22em] text-[#2B2A28] border-b border-[#2B2A28]/60 pb-2 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors"
                   >
-                    <span>OUR APPROACH</span>
+                    <span>OUR PERSPECTIVE</span>
                     <ArrowRight className="w-4 h-4 stroke-[1.25]" />
                   </a>
                 </div>
@@ -95,7 +95,7 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
             <button
               type="button"
               onClick={() => onSelectPhoto(ABOUT_ARCH_PHOTO)}
-              aria-label="View architectural sunlight photograph"
+              aria-label={`View photograph: ${ABOUT_ARCH_PHOTO.title}`}
               className="block w-full overflow-hidden bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
               <img

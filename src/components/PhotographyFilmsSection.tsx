@@ -19,7 +19,6 @@ export function PhotographyFilmsSection({
   onSelectPhoto,
 }: PhotographyFilmsSectionProps) {
   const spread = COLLAGE_SPREADS[spreadIndex] ?? COLLAGE_SPREADS[0];
-  const isSecondSpread = spreadIndex === 1;
 
   return (
     <section
@@ -32,14 +31,13 @@ export function PhotographyFilmsSection({
           <div className="flex items-center justify-center gap-4 mb-4">
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
             <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
-              OUR APPROACH
+              OUR PERSPECTIVE
             </p>
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
           </div>
 
           <h2 className="font-silk font-extralight uppercase not-italic text-[23px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.02em] text-[#2B2A28]">
-            <span className="block">THE WAY WE CAPTURE</span>
-            <span className="block">YOUR WEDDING</span>
+            <span className="block">THE ART OF PRESERVING MOMENTS</span>
           </h2>
         </Reveal>
 
@@ -82,9 +80,7 @@ export function PhotographyFilmsSection({
                     loading="lazy"
                     decoding="async"
                     style={{ objectPosition: spread.overlayLeftBw.objectPosition ?? 'center center' }}
-                    className={`w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02] ${
-                      isSecondSpread ? 'grayscale contrast-105' : ''
-                    }`}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
                   />
                 </button>
               </div>
@@ -127,9 +123,7 @@ export function PhotographyFilmsSection({
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: spread.rightPortraitBw.objectPosition ?? 'center 25%' }}
-                  className={`w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02] ${
-                    isSecondSpread ? 'grayscale contrast-105' : ''
-                  }`}
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
                 />
               </button>
             </div>

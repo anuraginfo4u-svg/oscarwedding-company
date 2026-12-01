@@ -13,12 +13,14 @@ import { LightboxModal } from './components/LightboxModal';
 import { MOMENTS_BRIDE_PHOTO, MomentsInBetweenSection } from './components/MomentsInBetweenSection';
 import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
+import { Reveal } from './components/Reveal';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
 import {
   COLLAGE_SPREADS,
   GATHERED_IN_LOVE_PHOTOS,
   HERO_SLIDES,
   INSTAGRAM_FEED_PHOTOS,
+  LITTLE_THINGS_CENTER_PHOTO,
   stepIndex,
   type PhotoItem,
 } from './utils/gallery';
@@ -68,6 +70,7 @@ export default function App() {
         spread.rightPortraitBw,
       ]),
       MOMENTS_BRIDE_PHOTO,
+      LITTLE_THINGS_CENTER_PHOTO,
       ...INSTAGRAM_FEED_PHOTOS,
     ];
     return combined.filter((item) => {
@@ -122,7 +125,27 @@ export default function App() {
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
         <DocumentCelebrationSection onOpenInquiry={() => setInquiryOpen(true)} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />
-        <InstagramSection onSelectPhoto={handleSelectPhoto} />
+        <div className="relative z-20">
+          <div className="absolute left-1/2 top-0 z-20 hidden w-[200px] -translate-x-1/2 -translate-y-1/2 sm:block md:w-[240px]">
+            <Reveal>
+              <button
+                type="button"
+                onClick={() => handleSelectPhoto(LITTLE_THINGS_CENTER_PHOTO)}
+                aria-label={`View photograph: ${LITTLE_THINGS_CENTER_PHOTO.title}`}
+                className="group block w-full overflow-hidden bg-[#F1ECE7] aspect-[3/4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              >
+                <img
+                  src={LITTLE_THINGS_CENTER_PHOTO.src}
+                  alt={LITTLE_THINGS_CENTER_PHOTO.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover grayscale transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                />
+              </button>
+            </Reveal>
+          </div>
+          <InstagramSection onSelectPhoto={handleSelectPhoto} />
+        </div>
       </main>
 
       <FooterSection onOpenInquiry={() => setInquiryOpen(true)} />

@@ -31,7 +31,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: leftOuter.objectPosition ?? 'center 30%' }}
-                  className="w-full h-full object-cover grayscale-[90%] contrast-[0.96] transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                 />
               </button>
             </div>
@@ -128,7 +128,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: rightOuter.objectPosition ?? 'center 24%' }}
-                  className="w-full h-full object-cover grayscale-[90%] contrast-[0.96] transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                 />
               </button>
             </div>

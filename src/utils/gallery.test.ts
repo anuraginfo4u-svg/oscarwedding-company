@@ -5,6 +5,7 @@ import {
   GATHERED_IN_LOVE_PHOTOS,
   HERO_SLIDES,
   INSTAGRAM_FEED_PHOTOS,
+  LITTLE_THINGS_CENTER_PHOTO,
   LITTLE_THINGS_PHOTOS,
   computeParallaxOffset,
   formatSpreadCounter,
@@ -49,7 +50,7 @@ test('Collage spreads contain 2 spreads for 01 / 02 pagination', () => {
   assert.equal(COLLAGE_SPREADS.length, 2);
 });
 
-test('Only the first collage spread uses the new approach photographs', () => {
+test('Each collage spread uses its assigned local photographs', () => {
   assert.deepEqual(
     [
       COLLAGE_SPREADS[0].overlayLeftBw.src,
@@ -57,7 +58,7 @@ test('Only the first collage spread uses the new approach photographs', () => {
       COLLAGE_SPREADS[0].centerLamp.src,
       COLLAGE_SPREADS[0].rightPortraitBw.src,
     ],
-    ['/images/a1.png', '/images/a2.png', '/images/a3.png', '/images/a4.png'],
+    ['/images/a5.png', '/images/a62.png', '/images/a7.png', '/images/a8.png'],
   );
   assert.deepEqual(
     [
@@ -67,10 +68,10 @@ test('Only the first collage spread uses the new approach photographs', () => {
       COLLAGE_SPREADS[1].rightPortraitBw.src,
     ],
     [
-      '/images/Hero5.web.jpg',
-      '/images/about-architecture.png',
-      '/images/Hero2.web.jpg',
-      '/images/01%20insta_.jpg',
+      '/images/a1.png',
+      '/images/a2.png',
+      '/images/a3.png',
+      '/images/a4.png',
     ],
   );
 });
@@ -88,6 +89,11 @@ test('Instagram feed defines at least 8 distinct wedding photographs from local 
 
 test('The Little Things defines exactly 4 distinct local wedding photographs', () => {
   assert.equal(LITTLE_THINGS_PHOTOS.length, 4);
+  assert.deepEqual(
+    LITTLE_THINGS_PHOTOS.map((item) => item.src),
+    ['/images/M1.png', '/images/M2.png', '/images/M3.png', '/images/M4.png']
+  );
+  assert.equal(LITTLE_THINGS_CENTER_PHOTO.src, '/images/kissend.png');
   const uniqueIds = new Set(LITTLE_THINGS_PHOTOS.map((item) => item.id));
   assert.equal(uniqueIds.size, 4);
   for (const item of LITTLE_THINGS_PHOTOS) {
