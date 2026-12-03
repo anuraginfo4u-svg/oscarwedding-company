@@ -29,8 +29,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-slide-1',
     eyebrow: 'A MOMENT TO REMEMBER',
-    headingLine1: 'Hand in hand,',
-    headingLine2: 'heart to heart.',
+    headingLine1: 'Love, in a',
+    headingLine2: 'quiet embrace.',
     subtitle: 'A stolen kiss beneath the garden branches captures the warmth and closeness at the heart of their day.',
     photo: {
       id: 'hero-garden-kiss',
