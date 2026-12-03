@@ -4,6 +4,7 @@ import { HERO_SLIDES, stepIndex, type PhotoItem } from '../utils/gallery';
 
 interface HeroSectionProps {
   onSelectPhoto: (photo: PhotoItem) => void;
+  onOpenInquiry: () => void;
 }
 
 const LEFT_NAV = [
@@ -20,7 +21,7 @@ const RIGHT_NAV = [
 export const HERO_PHOTO: PhotoItem = HERO_SLIDES[0].photo;
 const HERO_AUTOPLAY_INTERVAL_MS = 7000;
 
-export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
+export function HeroSection({ onSelectPhoto, onOpenInquiry }: HeroSectionProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -328,6 +329,22 @@ export function HeroSection({ onSelectPhoto }: HeroSectionProps) {
               {activeSlide.subtitle}
             </p>
             <div className="mt-5 h-px w-16 bg-[#A8927B]" aria-hidden="true" />
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href="#stories"
+                className="inline-flex min-h-9 items-center border border-[#A8927B]/40 px-3 py-2 text-[9px] font-sans font-semibold uppercase tracking-[0.16em] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              >
+                Explore our stories
+              </a>
+              <button
+                type="button"
+                onClick={onOpenInquiry}
+                aria-haspopup="dialog"
+                className="inline-flex min-h-9 items-center border border-[#A8927B]/40 px-3 py-2 text-[9px] font-sans font-semibold uppercase tracking-[0.16em] text-[#77736D] transition-colors hover:border-[#A8927B] hover:bg-[#F1ECE7] hover:text-[#2B2A28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              >
+                Enquire now
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { Instagram } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
@@ -15,6 +16,7 @@ import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
 import { Reveal } from './components/Reveal';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
+import { SOCIAL_LINKS, WHATSAPP_LINK } from './utils/contact';
 import {
   COLLAGE_SPREADS,
   GATHERED_IN_LOVE_PHOTOS,
@@ -101,7 +103,10 @@ export default function App() {
         Skip to main content
       </a>
       <main id="main-content" className="flex-1">
-        <HeroSection onSelectPhoto={handleSelectPhoto} />
+        <HeroSection
+          onSelectPhoto={handleSelectPhoto}
+          onOpenInquiry={() => setInquiryOpen(true)}
+        />
         <AboutSection onSelectPhoto={handleSelectPhoto} />
         <GatheredSection
           onSelectPhoto={handleSelectPhoto}
@@ -151,13 +156,45 @@ export default function App() {
       <FooterSection onOpenInquiry={() => setInquiryOpen(true)} />
 
       {showFloatingContact && (
+        <nav
+          aria-label="Quick contact links"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] right-4 z-40 flex w-[109.15625px] items-center justify-center gap-2 sm:right-7"
+        >
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Oscar Wedding Company on WhatsApp"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+          >
+            <img
+              src="/icons/whatsapp.png"
+              alt=""
+              width="32"
+              height="32"
+              className="h-5 w-5 object-contain"
+            />
+          </a>
+          <a
+            href={SOCIAL_LINKS.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Oscar Wedding Company on Instagram"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+          >
+            <Instagram className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
+          </a>
+        </nav>
+      )}
+
+      {showFloatingContact && (
         <button
           type="button"
           onClick={() => setInquiryOpen(true)}
           aria-haspopup="dialog"
-          className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
+          className="contact-us-button fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-40 w-[109.15625px] justify-center px-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:right-7"
         >
-          <span className="contact-us-button__text">Contact us</span>
+          <span className="contact-us-button__text">Enquire Now</span>
         </button>
       )}
 

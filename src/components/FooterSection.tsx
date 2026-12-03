@@ -127,7 +127,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
               </a>
               <div className="flex items-center gap-3">
                 <MapPin className="w-3.5 h-3.5 text-[#FAF9F6]/80 shrink-0 stroke-[1.5]" />
-                <span>Kerala, India</span>
+                 <span>Kochi&nbsp; • &nbsp;Coimbatore&nbsp; • &nbsp;Bengaluru, India</span>
               </div>
             </div>
           </div>
@@ -206,9 +206,13 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
                 aria-label="Chat with Oscar Wedding Company on WhatsApp"
                 className="w-10 h-10 rounded-full border border-[#FAF9F6]/30 flex items-center justify-center text-[#FAF9F6] hover:border-[#FAF9F6] hover:bg-[#FAF9F6]/10 transition-colors"
               >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
+                <img
+                  src="/icons/whatsapp.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  className="h-3.5 w-3.5 object-contain brightness-0 invert"
+                />
               </a>
             </div>
           </div>

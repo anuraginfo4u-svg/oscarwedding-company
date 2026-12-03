@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle, Phone, X } from 'lucide-react';
+import { Instagram, Phone, X } from 'lucide-react';
 import { PHONE_CONTACTS, SOCIAL_LINKS, WHATSAPP_LINK } from '../utils/contact';
 import {
   useCallback,
@@ -196,7 +196,18 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               className="group flex items-center gap-4 py-4"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
-                <MessageCircle className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 bg-current"
+                  style={{
+                    maskImage: 'url("/icons/whatsapp.png")',
+                    maskRepeat: 'no-repeat',
+                    maskSize: 'contain',
+                    WebkitMaskImage: 'url("/icons/whatsapp.png")',
+                    WebkitMaskRepeat: 'no-repeat',
+                    WebkitMaskSize: 'contain',
+                  }}
+                />
               </span>
               <span>
                 <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">WhatsApp</span>
@@ -275,7 +286,13 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                 type="submit"
                 className="mt-2 inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 bg-[#2B2A28] px-5 text-[12px] font-sans font-medium tracking-[0.04em] text-[#FAF9F6] transition-colors hover:bg-[#2B2A28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
-                <MessageCircle className="h-4 w-4 shrink-0 stroke-[1.5]" aria-hidden="true" />
+                <img
+                  src="/icons/whatsapp.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  className="h-4 w-4 shrink-0 object-contain brightness-0 invert"
+                />
                 Continue on WhatsApp
               </button>
             </form>

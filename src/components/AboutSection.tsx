@@ -67,10 +67,11 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
 
               <Reveal className="sm:col-span-7 space-y-4 font-sans font-normal text-[13.5px] leading-[1.74] text-[#2B2A28]/90" delayMs={140}>
                 <p>
-                  Based in Kerala, Oscar is a wedding photography and film studio drawn to the beauty
-                  of genuine connection, thoughtful artistry and stories that deserve to be remembered.
-                  We document celebrations with an instinct for the moments that matter, finding
-                  beauty in the grand, the intimate and the unexpected.
+                  Across Kochi, Coimbatore, Bengaluru and beyond, Oscar is a Wedding Photography
+                  &amp; Cinematic Film Studio drawn to the beauty of genuine connection, thoughtful
+                  artistry and stories that deserve to be remembered. We document celebrations with
+                  an instinct for the moments that matter, finding beauty in the grand, the intimate
+                  and the unexpected.
                 </p>
                 <p>
                   From the anticipation of getting ready to the last embrace of the evening, our
