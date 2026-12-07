@@ -12,7 +12,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
     <section
       id="little-things"
       aria-labelledby="little-things-heading"
-      className="bg-[#F1ECE7] text-[#2B2A28] py-14 sm:py-20 md:py-24 lg:py-24"
+      className="bg-[#F1ECE7] text-[#2B2A28] py-14 sm:pb-36 sm:pt-20 md:pb-40 md:pt-24"
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         <Reveal>

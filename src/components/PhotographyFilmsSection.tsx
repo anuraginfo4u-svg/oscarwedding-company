@@ -23,12 +23,12 @@ export function PhotographyFilmsSection({
   return (
     <section
       id="films"
-      className="relative z-10 bg-[#FAF9F6] text-[#2B2A28] pt-14 pb-8 sm:py-20 md:py-24 lg:pt-28 lg:pb-8"
+      className="relative z-10 bg-[#FAF9F6] text-[#2B2A28] pt-10 pb-8 sm:pt-11 sm:pb-20 md:pt-12 md:pb-24 lg:pt-13 lg:pb-8"
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Centered Eyebrow & Two-Line Heading Above Collage */}
-        <Reveal className="text-center max-w-[780px] mx-auto mb-9 sm:mb-10 lg:mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
+        <Reveal className="text-center max-w-[780px] mx-auto mb-5 sm:mb-6 lg:mb-7">
+          <div className="flex items-center justify-center gap-4 mb-2">
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
             <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
               OUR PERSPECTIVE
@@ -36,7 +36,7 @@ export function PhotographyFilmsSection({
             <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
           </div>
 
-          <h2 className="font-silk font-extralight uppercase not-italic text-[23px] sm:text-[34px] lg:text-[40px] leading-[1.15] tracking-[0.02em] text-[#2B2A28]">
+          <h2 className="font-silk font-extralight uppercase not-italic text-[22px] sm:text-[30px] lg:text-[36px] leading-[1.05] tracking-[0.02em] text-[#2B2A28]">
             <span className="block">THE ART OF PRESERVING MOMENTS</span>
           </h2>
         </Reveal>

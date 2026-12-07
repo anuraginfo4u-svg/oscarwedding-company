@@ -20,6 +20,13 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
     if (!node) return;
 
     const images = Array.from(node.querySelectorAll<HTMLImageElement>('img[data-lazy-src]'));
+    const parallaxFrames = Array.from(
+      node.querySelectorAll<HTMLDivElement>('[data-parallax-frame]'),
+    );
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let observer: IntersectionObserver | undefined;
+    let rafId = 0;
+
     const loadImage = (image: HTMLImageElement) => {
       const src = image.dataset.lazySrc;
       if (!src) return;
@@ -29,23 +36,58 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
 
     if (typeof IntersectionObserver === 'undefined') {
       images.forEach(loadImage);
-      return;
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              loadImage(entry.target as HTMLImageElement);
+              observer?.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '320px 0px', threshold: 0.01 },
+      );
+
+      images.forEach((image) => observer?.observe(image));
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            loadImage(entry.target as HTMLImageElement);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '320px 0px', threshold: 0.01 },
-    );
+    const updateParallax = () => {
+      rafId = 0;
+      const viewportCenter = window.innerHeight / 2;
+      parallaxFrames.forEach((frame) => {
+        const card = frame.parentElement;
+        if (!card) return;
 
-    images.forEach((image) => observer.observe(image));
-    return () => observer.disconnect();
+        const rect = card.getBoundingClientRect();
+        const denominator = viewportCenter + rect.height / 2;
+        const progress =
+          denominator > 0
+            ? (rect.top + rect.height / 2 - viewportCenter) / denominator
+            : 0;
+        const clampedProgress = Math.max(-1, Math.min(1, progress));
+        const offset = prefersReducedMotion ? 0 : -clampedProgress * 40;
+        frame.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+      });
+    };
+
+    const scheduleParallaxUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateParallax);
+    };
+
+    updateParallax();
+    if (!prefersReducedMotion) {
+      window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true });
+      window.addEventListener('resize', scheduleParallaxUpdate, { passive: true });
+    }
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', scheduleParallaxUpdate);
+      window.removeEventListener('resize', scheduleParallaxUpdate);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -97,14 +139,19 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
               ].join(' ')}
             >
               <div className="relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
-                <img
-                  data-lazy-src={story.cover.src}
-                  alt={story.cover.alt}
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                />
+                <div
+                  data-parallax-frame
+                  className="absolute inset-x-0 -inset-y-[16%] will-change-transform"
+                >
+                  <img
+                    data-lazy-src={story.cover.src}
+                    alt={story.cover.alt}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                  />
+                </div>
                 <span className="pointer-events-none hidden sm:block absolute inset-x-2.5 sm:inset-x-4 bottom-2.5 sm:bottom-4 text-center font-tenor font-normal uppercase text-[13px] sm:text-[16px] md:text-[17.5px] tracking-[0.02em] text-[#FAF9F6] leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                   {story.name}
                 </span>

@@ -51,12 +51,12 @@ export function PinnedInterludeSection() {
       ref={sectionRef}
       id="interlude"
       aria-label="Cinematic wedding moment"
-      className="relative w-full h-[440px] sm:h-[500px] md:h-[580px] lg:h-[660px]"
+      className="relative w-full h-[200px] sm:h-[230px] md:h-[270px] lg:h-[310px]"
     >
       <div
         ref={bannerRef}
         data-testid="interlude-sticky-frame"
-        className="sticky top-0 z-0 w-full h-[200px] sm:h-[230px] md:h-[270px] lg:h-[310px] overflow-hidden bg-[#FAF9F6]"
+        className="relative w-full h-full overflow-hidden bg-[#FAF9F6]"
       >
         <img
           ref={imgRef}

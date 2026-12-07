@@ -56,8 +56,9 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
           {/* Column 2: Vertical Divider + Brand Message */}
           <div className="lg:col-span-4 lg:border-l lg:border-[#FAF9F6]/20 lg:pl-10">
-            <h2 className="whitespace-normal text-center font-sans font-normal not-italic text-[24px] sm:text-[22px] md:text-[28px] xl:text-[32px] leading-[1.08] text-[#FAF9F6]">
-              NOTHING BEAUTIFUL IS LOST.
+            <h2 className="whitespace-normal text-center font-tenor font-normal not-italic text-[20px] leading-[1.08] text-[#FAF9F6] md:text-[20px] lg:text-[clamp(18px,1.5vw,24px)]">
+              <span className="block whitespace-nowrap">LET OSCAR BE PART</span>
+              <span className="block whitespace-nowrap">OF YOUR STORY.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-[290px] text-center font-sans font-normal text-[12.5px] leading-[1.7] text-[#FAF9F6]">
               The days may pass, but some moments stay with us forever. We capture them in

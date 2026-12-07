@@ -2,8 +2,9 @@ import Lenis from 'lenis';
 import { Instagram } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
-import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
 import { FooterSection } from './components/FooterSection';
+import { FinalEnquirySection } from './components/FinalEnquirySection';
+import { FeaturedWeddingFilmSection } from './components/FeaturedWeddingFilmSection';
 import { CursorFollower } from './components/CursorFollower';
 import { CoupleStoryPage } from './components/CoupleStoryPage';
 import { GatheredSection } from './components/GatheredSection';
@@ -208,9 +209,31 @@ export default function App() {
           onSelectCouple={openCoupleStory}
           onExploreMore={handleExploreMore}
         />
+        <FeaturedWeddingFilmSection />
+        <section
+          aria-labelledby="wedding-stories-intro-title"
+          className="bg-[#FAF9F6] px-6 py-9 text-center sm:py-11"
+        >
+          <h2
+            id="wedding-stories-intro-title"
+            className="font-silk text-[24px] leading-tight text-[#2B2A28] sm:text-[27px]"
+          >
+            Stories shaped by the moments between
+          </h2>
+          <p className="mx-auto mt-3 max-w-[760px] font-sans text-[13px] leading-relaxed text-[#77736D] sm:text-[14px]">
+            From heartfelt traditions to unguarded laughter, discover celebrations remembered
+            with honesty and care.
+          </p>
+          <a
+            href="#stories"
+            className="mt-5 inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#A8927B] px-7 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF9F6] transition-colors hover:bg-[#2B2A28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+          >
+            Explore wedding stories
+          </a>
+        </section>
         <div className="relative">
           <PinnedInterludeSection />
-          <div className="relative z-10 -mt-[240px] sm:-mt-[270px] md:-mt-[310px] lg:-mt-[350px]">
+          <div className="relative z-10">
             <PhotographyFilmsSection
               spreadIndex={spreadIndex}
               onPrevSpread={() =>
@@ -224,10 +247,9 @@ export default function App() {
           </div>
         </div>
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
-        <DocumentCelebrationSection onOpenInquiry={() => setInquiryOpen(true)} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />
         <div className="relative z-20">
-          <div className="absolute left-1/2 top-0 z-20 hidden w-[200px] -translate-x-1/2 -translate-y-1/2 sm:block md:w-[240px]">
+          <div className="absolute left-1/2 top-0 z-20 hidden w-[200px] -translate-x-1/2 -translate-y-1/2 sm:block md:w-[220px]">
             <Reveal>
               <button
                 type="button"
@@ -245,8 +267,9 @@ export default function App() {
               </button>
             </Reveal>
           </div>
-          <InstagramSection onSelectPhoto={handleSelectPhoto} />
+          <FinalEnquirySection onOpenInquiry={() => setInquiryOpen(true)} />
         </div>
+        <InstagramSection onSelectPhoto={handleSelectPhoto} />
       </main>
 
       <FooterSection onOpenInquiry={() => setInquiryOpen(true)} />

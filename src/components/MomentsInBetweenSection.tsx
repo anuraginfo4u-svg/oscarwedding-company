@@ -76,11 +76,11 @@ export function MomentsInBetweenSection({
 
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Centered Header */}
-        <Reveal className="text-center max-w-[780px] mx-auto mb-8 sm:mb-10 md:mb-12">
+        <Reveal className="text-center max-w-[780px] mx-auto mb-5 sm:mb-6 md:mb-7">
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
             OSCAR WEDDING COMPANY
           </p>
-          <h2 className="font-silk font-extralight uppercase not-italic text-[30px] sm:text-[42px] lg:text-[50px] leading-[1.08] tracking-[0.02em] text-[#2B2A28]">
+          <h2 className="mt-2 font-silk font-extralight uppercase not-italic text-[28px] leading-[1.05] tracking-[0.02em] text-[#2B2A28] sm:mt-0 sm:text-[38px] lg:text-[44px]">
             THE MOMENTS IN BETWEEN.
           </h2>
         </Reveal>

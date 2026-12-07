@@ -94,7 +94,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
     <section
       id="instagram"
       aria-labelledby="instagram-heading"
-      className="bg-[#FFFFFF] text-[#2B2A28] py-14 sm:pt-[154px] sm:pb-20 md:pt-[182px] md:pb-24"
+      className="bg-[#FFFFFF] text-[#2B2A28] py-14 sm:py-20 md:py-24"
     >
       {/* Minimal Editorial Heading Above Strip */}
       <Reveal className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 text-center mb-8 sm:mb-10 md:mb-12">
