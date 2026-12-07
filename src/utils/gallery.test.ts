@@ -1,5 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  COUPLE_STORIES,
+  getCoupleStoryFromPath,
+} from './coupleStories';
 import {
   COLLAGE_SPREADS,
   GATHERED_IN_LOVE_PHOTOS,
@@ -44,6 +51,55 @@ test('Gathered in Love collection contains exactly 9 couple photographs with nam
     assert.ok(item.title.trim().length > 0);
   }
   assert.equal(new Set(GATHERED_IN_LOVE_PHOTOS.map((item) => item.src)).size, 9);
+});
+
+test('Couple stories include every photograph from each existing folder exactly once', () => {
+  const couplesRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../public/Couplesimg');
+  const folders = readdirSync(couplesRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.equal(COUPLE_STORIES.length, 9);
+  assert.deepEqual(COUPLE_STORIES.map((story) => story.name).sort(), folders);
+
+  const listFiles = (directory: string, prefix = ''): string[] =>
+    readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+      const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+      return entry.isDirectory()
+        ? listFiles(resolve(directory, entry.name), relativePath)
+        : [relativePath];
+    });
+
+  let photoCount = 0;
+  for (const story of COUPLE_STORIES) {
+    const actualFiles = listFiles(resolve(couplesRoot, story.name)).sort();
+    const storyFiles = [story.cover.file, ...story.photos.map((photo) => photo.file)].sort();
+    assert.deepEqual(storyFiles, actualFiles, story.name);
+    assert.equal(new Set(storyFiles).size, storyFiles.length, story.name);
+    const coverPath = [story.name, ...story.cover.file.split('/')]
+      .map(encodeURI)
+      .join('/');
+    assert.equal(story.cover.src, `/Couplesimg/${coverPath}`);
+    photoCount += storyFiles.length;
+  }
+  assert.equal(photoCount, 155);
+});
+
+test('Couple story feature captions are complete and unique to each couple', () => {
+  for (const story of COUPLE_STORIES) {
+    assert.ok(story.featureTitle.trim().length > 0, story.name);
+    assert.ok(story.featureSubtitle.trim().length > 0, story.name);
+    assert.ok(story.featureDescription.trim().length > 0, story.name);
+  }
+  assert.equal(new Set(COUPLE_STORIES.map((story) => story.featureTitle)).size, COUPLE_STORIES.length);
+  assert.equal(new Set(COUPLE_STORIES.map((story) => story.featureSubtitle)).size, COUPLE_STORIES.length);
+  assert.equal(new Set(COUPLE_STORIES.map((story) => story.featureDescription)).size, COUPLE_STORIES.length);
+});
+
+test('Couple story paths resolve only known story slugs', () => {
+  assert.equal(getCoupleStoryFromPath('/stories/albin-thara')?.name, 'Albin & Thara');
+  assert.equal(getCoupleStoryFromPath('/stories/albin-thara/')?.name, 'Albin & Thara');
+  assert.equal(getCoupleStoryFromPath('/stories/not-a-couple'), undefined);
 });
 
 test('Collage spreads contain 2 spreads for 01 / 02 pagination', () => {

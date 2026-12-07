@@ -318,14 +318,14 @@ export function HeroSection({ onSelectPhoto, onOpenInquiry }: HeroSectionProps) 
             className="lg:pl-2 lg:pb-10 flex flex-col justify-center animate-hero-fade"
             data-testid="hero-slide-text"
           >
-            <p className="mb-4 font-sans text-[9px] font-medium uppercase tracking-[0.16em] text-[#77736D]">
+            <p className="mb-4 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#77736D]">
               {activeSlide.eyebrow}
             </p>
-            <h1 className="mb-4 font-silk text-[36px] font-extralight leading-[1.08] tracking-[-0.01em] text-[#2B2A28] not-italic sm:text-[40px] lg:text-[46px]">
+            <h1 className="mb-4 font-silk text-[38px] font-extralight leading-[1.1] tracking-[-0.015em] text-[#2B2A28] not-italic sm:text-[42px] lg:text-[48px]">
               <span className="block">{activeSlide.headingLine1}</span>
               <span className="block">{activeSlide.headingLine2}</span>
             </h1>
-            <p className="max-w-[390px] font-sans text-[12px] font-normal leading-[1.7] text-[#77736D] sm:text-[13px]">
+            <p className="max-w-[390px] font-sans text-[13px] font-normal leading-[1.75] text-[#77736D] sm:text-[14px]">
               {activeSlide.subtitle}
             </p>
             <div className="mt-5 h-px w-16 bg-[#A8927B]" aria-hidden="true" />

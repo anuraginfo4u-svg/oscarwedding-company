@@ -1,10 +1,11 @@
 import Lenis from 'lenis';
 import { Instagram } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { DocumentCelebrationSection } from './components/DocumentCelebrationSection';
 import { FooterSection } from './components/FooterSection';
 import { CursorFollower } from './components/CursorFollower';
+import { CoupleStoryPage } from './components/CoupleStoryPage';
 import { GatheredSection } from './components/GatheredSection';
 import { HERO_PHOTO, HeroSection } from './components/HeroSection';
 import { IntroLoader } from './components/IntroLoader';
@@ -16,6 +17,7 @@ import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
 import { Reveal } from './components/Reveal';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
+import { COUPLE_STORIES, getCoupleStoryFromPath } from './utils/coupleStories';
 import { SOCIAL_LINKS, WHATSAPP_LINK } from './utils/contact';
 import {
   COLLAGE_SPREADS,
@@ -30,9 +32,95 @@ import {
 export default function App() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [activeStory, setActiveStory] = useState(() =>
+    getCoupleStoryFromPath(window.location.pathname),
+  );
+  const storyScrollPosition = useRef<{ x: number; y: number } | null>(null);
+  const shouldScrollToStories = useRef(false);
+  const shouldPlayIntro = useRef(!activeStory);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [showFloatingContact, setShowFloatingContact] = useState(true);
   const closeInquiry = useCallback(() => setInquiryOpen(false), []);
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  const openCoupleStory = useCallback((story: (typeof COUPLE_STORIES)[number]) => {
+    storyScrollPosition.current = { x: window.scrollX, y: window.scrollY };
+    shouldPlayIntro.current = false;
+    window.history.pushState(
+      { fromStories: true, storyScrollPosition: storyScrollPosition.current },
+      '',
+      `/stories/${story.slug}`,
+    );
+    setActiveStory(story);
+  }, []);
+
+  const backToStories = useCallback(() => {
+    window.history.replaceState(
+      { storyScrollPosition: storyScrollPosition.current },
+      '',
+      '/#stories',
+    );
+    shouldScrollToStories.current = storyScrollPosition.current === null;
+    setActiveStory(undefined);
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const story = getCoupleStoryFromPath(window.location.pathname);
+      const savedPosition = window.history.state?.storyScrollPosition as
+        | { x: number; y: number }
+        | null
+        | undefined;
+      if (savedPosition) {
+        storyScrollPosition.current = savedPosition;
+      }
+      if (!story && storyScrollPosition.current === null && window.location.hash === '#stories') {
+        shouldScrollToStories.current = true;
+      }
+      setActiveStory(story);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (activeStory) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    if (storyScrollPosition.current !== null) {
+      const scrollPosition = storyScrollPosition.current;
+      storyScrollPosition.current = null;
+      shouldScrollToStories.current = false;
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ left: scrollPosition.x, top: scrollPosition.y, behavior: 'auto' });
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ left: scrollPosition.x, top: scrollPosition.y, behavior: 'auto' });
+        });
+      });
+    } else if (shouldScrollToStories.current) {
+      shouldScrollToStories.current = false;
+      document.getElementById('stories')?.scrollIntoView({ behavior: 'auto' });
+    }
+  }, [activeStory]);
+
+  useEffect(() => {
+    if (!activeStory) return;
+    const previousTitle = document.title;
+    document.title = `${activeStory.name} | Oscar Wedding Company`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [activeStory]);
 
   useEffect(() => {
     const footer = document.getElementById('contact');
@@ -88,14 +176,22 @@ export default function App() {
   };
 
   const handleExploreMore = () => {
-    const firstGridIndex = allPhotos.findIndex((item) => item.id === GATHERED_IN_LOVE_PHOTOS[0].id);
-    setLightboxIndex(firstGridIndex >= 0 ? firstGridIndex : 0);
+    openCoupleStory(COUPLE_STORIES[0]);
   };
+
+  if (activeStory) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+        <CursorFollower />
+        <CoupleStoryPage story={activeStory} onBack={backToStories} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28] flex flex-col">
       <CursorFollower />
-      <IntroLoader />
+      {shouldPlayIntro.current && <IntroLoader />}
       <a
         href="#main-content"
         className="sr-only fixed left-4 top-4 z-[100] bg-[#2B2A28] px-4 py-3 text-sm text-[#FAF9F6] focus:not-sr-only"
@@ -109,7 +205,7 @@ export default function App() {
         />
         <AboutSection onSelectPhoto={handleSelectPhoto} />
         <GatheredSection
-          onSelectPhoto={handleSelectPhoto}
+          onSelectCouple={openCoupleStory}
           onExploreMore={handleExploreMore}
         />
         <div className="relative">

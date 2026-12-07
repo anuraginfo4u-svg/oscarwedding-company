@@ -1,42 +1,52 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { GATHERED_IN_LOVE_PHOTOS, type PhotoItem } from '../utils/gallery';
+import { useEffect, useRef } from 'react';
+import { COUPLE_STORIES, type CoupleStory } from '../utils/coupleStories';
 import { Reveal } from './Reveal';
 
+const mainPageStories = [...COUPLE_STORIES];
+[mainPageStories[0], mainPageStories[6]] = [mainPageStories[6], mainPageStories[0]];
+[mainPageStories[1], mainPageStories[7]] = [mainPageStories[7], mainPageStories[1]];
+
 interface GatheredSectionProps {
-  onSelectPhoto: (photo: PhotoItem) => void;
+  onSelectCouple: (story: CoupleStory) => void;
   onExploreMore: () => void;
 }
 
-export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectionProps) {
+export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSectionProps) {
   const galleryRef = useRef<HTMLDivElement>(null);
-  const [galleryRevealed, setGalleryRevealed] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false,
-  );
 
   useEffect(() => {
-    if (galleryRevealed) return;
     const node = galleryRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setGalleryRevealed(true);
+    if (!node) return;
+
+    const images = Array.from(node.querySelectorAll<HTMLImageElement>('img[data-lazy-src]'));
+    const loadImage = (image: HTMLImageElement) => {
+      const src = image.dataset.lazySrc;
+      if (!src) return;
+      image.src = src;
+      image.removeAttribute('data-lazy-src');
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      images.forEach(loadImage);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setGalleryRevealed(true);
-          observer.unobserve(node);
-        }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadImage(entry.target as HTMLImageElement);
+            observer.unobserve(entry.target);
+          }
+        });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+      { rootMargin: '320px 0px', threshold: 0.01 },
     );
 
-    observer.observe(node);
+    images.forEach((image) => observer.observe(image));
     return () => observer.disconnect();
-  }, [galleryRevealed]);
+  }, []);
 
   return (
     <section
@@ -59,51 +69,52 @@ export function GatheredSection({ onSelectPhoto, onExploreMore }: GatheredSectio
         </Reveal>
 
         {/* Portrait-Oriented Couple Gallery Grid (2-up mobile, 3x3 tablet/desktop) */}
-        <Reveal delayMs={80}>
-          <div
-            ref={galleryRef}
-            className={`gathered-shutter-gallery grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-6 md:gap-y-9 ${
-              galleryRevealed ? 'is-revealed' : ''
-            }`}
-          >
-            {GATHERED_IN_LOVE_PHOTOS.map((photo, index) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => onSelectPhoto(photo)}
-                aria-label={`View photograph: ${photo.title}`}
-                style={{ '--gathered-delay': `${index * 90}ms` } as CSSProperties}
-                className={[
-                  'gathered-shutter-card group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]',
-                  'md:mt-0',
-                  index === 1 ? 'mt-10 sm:mt-0' : '',
-                  index === 2 ? '-mt-2 sm:mt-0' : '',
-                  index === 3 ? 'mt-12 sm:mt-0' : '',
-                  index === 4 ? '-mt-4 sm:mt-0' : '',
-                  index === 5 ? 'mt-8 sm:mt-0' : '',
-                  index >= 6 ? 'mt-6 sm:mt-0' : '',
-                ].join(' ')}
-              >
-                <div className="gathered-shutter-photo relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: photo.objectPosition ?? '50% 20%' }}
-                    className="w-full h-full object-cover opacity-100 [@media(hover:hover)]:opacity-[0.88] [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100 transition-[opacity,transform] duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                  />
-                  <span className="pointer-events-none hidden sm:block absolute inset-x-2.5 sm:inset-x-4 bottom-2.5 sm:bottom-4 text-center font-sans font-medium uppercase text-[13px] sm:text-[16px] md:text-[17.5px] tracking-[0.02em] text-[#FAF9F6] leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
-                    {photo.title}
-                  </span>
-                </div>
-                <span className="block sm:hidden min-h-[44px] pt-3 px-2 text-[12px] font-sans font-medium uppercase tracking-[0.08em] text-[#2B2A28]">
-                  {photo.title}
+        <div
+          ref={galleryRef}
+          className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-6 md:gap-y-9"
+        >
+          {mainPageStories.map((story, index) => (
+            <a
+              key={story.slug}
+              href={`/stories/${story.slug}`}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                  return;
+                }
+                event.preventDefault();
+                onSelectCouple(story);
+              }}
+              aria-label={`View ${story.name}'s wedding story`}
+              className={[
+                'group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]',
+                'md:mt-0',
+                index === 1 ? 'mt-10 sm:mt-0' : '',
+                index === 2 ? '-mt-2 sm:mt-0' : '',
+                index === 3 ? 'mt-12 sm:mt-0' : '',
+                index === 4 ? '-mt-4 sm:mt-0' : '',
+                index === 5 ? 'mt-8 sm:mt-0' : '',
+                index >= 6 ? 'mt-6 sm:mt-0' : '',
+              ].join(' ')}
+            >
+              <div className="relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
+                <img
+                  data-lazy-src={story.cover.src}
+                  alt={story.cover.alt}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                />
+                <span className="pointer-events-none hidden sm:block absolute inset-x-2.5 sm:inset-x-4 bottom-2.5 sm:bottom-4 text-center font-tenor font-normal uppercase text-[13px] sm:text-[16px] md:text-[17.5px] tracking-[0.02em] text-[#FAF9F6] leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
+                  {story.name}
                 </span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
+              </div>
+              <span className="block sm:hidden min-h-[44px] pt-3 px-2 text-[12px] font-tenor font-normal uppercase tracking-[0.08em] text-[#2B2A28]">
+                {story.name}
+              </span>
+            </a>
+          ))}
+        </div>
 
         {/* Centered CTA Link */}
         <div className="mt-8 sm:mt-10 lg:mt-12 text-center">
