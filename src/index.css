@@ -370,3 +370,206 @@ MIT License, Copyright (c) Jhey - https://twitter.com/jh3yy/status/1639001228985
     transition: none;
   }
 }
+
+.photography-films-section {
+  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  background-color: #FFFFFF;
+  color: #2B2A28;
+}
+
+.photography-films-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.photography-films-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.photography-films-visual {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: center;
+  min-width: 0;
+}
+
+.photography-films-vertical-label {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  width: max-content;
+  color: #2B2A28;
+  font-family: var(--font-silk);
+  font-size: clamp(1.6rem, 2.1vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  -webkit-text-stroke: 0.15px currentColor;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+}
+
+.photography-films-photo-button {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #E8DED0;
+}
+
+.photography-films-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.photography-films-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-block: 1rem;
+}
+
+.photography-films-quote {
+  display: block;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  color: #2B2A28;
+  font-family: var(--font-serif);
+  font-size: 136px;
+  line-height: 0.72;
+}
+
+.photography-films-heading {
+  max-width: 620px;
+  color: #2B2A28;
+  font-family: var(--font-silk);
+  font-size: clamp(2rem, 3vw, 3.55rem);
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.photography-films-description {
+  max-width: 620px;
+  margin-top: 1.5rem;
+  color: #4D4841;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+.photography-films-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.photography-films-section-label {
+  color: #6F685F;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.photography-films-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.photography-films-counter {
+  margin-right: 0.75rem;
+  color: #2B2A28;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.photography-films-arrow {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(43 42 40 / 0.45);
+  border-radius: 50%;
+  color: #2B2A28;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.photography-films-arrow:hover {
+  border-color: #2B2A28;
+  background-color: #2B2A28;
+  color: #F1EADF;
+}
+
+.photography-films-progress {
+  width: 100%;
+  height: 1px;
+  margin-top: 1rem;
+  background-color: rgb(43 42 40 / 0.25);
+}
+
+.photography-films-progress-fill {
+  height: 100%;
+  background-color: #2B2A28;
+  transition: width 500ms ease-out;
+}
+
+@media (max-width: 767px) {
+  .photography-films-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+
+  .photography-films-visual {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photography-films-vertical-label {
+    display: none;
+  }
+
+  .photography-films-photo-button {
+    grid-column: 1;
+  }
+
+  .photography-films-content {
+    padding-block: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photography-films-arrow,
+  .photography-films-progress-fill {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .featured-wedding-film-frame {
+    max-width: 820px;
+    justify-self: end;
+  }
+}

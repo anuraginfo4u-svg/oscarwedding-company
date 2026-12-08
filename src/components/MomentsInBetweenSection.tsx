@@ -66,7 +66,7 @@ export function MomentsInBetweenSection({
   return (
     <section
       id="blog"
-      className="relative bg-[#FAF9F6] text-[#2B2A28] pt-0 pb-10 sm:pt-14 md:pt-20 md:pb-14 lg:pt-0 overflow-hidden"
+      className="relative bg-[#FAF9F6] text-[#2B2A28] pt-0 pb-10 sm:pt-14 md:pt-20 md:pb-14 lg:pt-6 overflow-hidden"
     >
       {/* Lower ivory band slicing behind the lower third of the centered video */}
       <div

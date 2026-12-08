@@ -48,12 +48,12 @@ export function FeaturedWeddingFilmSection() {
         aria-labelledby="featured-wedding-film-title"
       >
         <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-[4vw]">
-          <div className="grid grid-cols-1 lg:grid-cols-[58.2%_37%] justify-between items-center gap-9 sm:gap-11 lg:gap-0">
+          <div className="grid grid-cols-1 lg:grid-cols-[53%_42%] justify-between items-center gap-9 sm:gap-11 lg:gap-0">
             <button
               type="button"
               onClick={openFilm}
               aria-label="Play the featured Oscar Wedding Company film"
-              className="group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              className="featured-wedding-film-frame group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
               <video
                 src={`${FEATURED_FILM}#t=61`}

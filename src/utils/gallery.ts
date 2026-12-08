@@ -105,6 +105,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export interface CollageSpread {
   id: number;
+  heading: string;
   overlayLeftBw: PhotoItem;
   tallLeft: PhotoItem;
   centerLamp: PhotoItem;
@@ -191,6 +192,7 @@ export const GATHERED_IN_LOVE_PHOTOS: PhotoItem[] = [
 export const COLLAGE_SPREADS: CollageSpread[] = [
   {
     id: 1,
+    heading: 'THE ART OF PRESERVING MOMENTS',
     overlayLeftBw: {
       id: 'spread-1-bougainvillea',
       src: '/images/a5.png',
@@ -228,6 +230,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
   },
   {
     id: 2,
+    heading: 'A STORY IN EVERY DETAIL',
     overlayLeftBw: {
       id: 'spread-2-whispered-vows',
       src: '/images/a1.png',
@@ -261,7 +264,7 @@ export const COLLAGE_SPREADS: CollageSpread[] = [
       objectPosition: 'center center',
     },
     caption:
-      'From whispered vows and intertwined hands to time-honoured traditions and a bride beneath the trees, we preserve the details and tenderness that make your story your own.',
+      'Quiet promises, entwined hands and time-honoured rituals reveal the heart of this celebration. We hold onto the tender details that can so easily pass in a moment.',
   },
 ];
 

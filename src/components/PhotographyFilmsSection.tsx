@@ -3,7 +3,6 @@ import {
   formatSpreadCounter,
   type PhotoItem,
 } from '../utils/gallery';
-import { Reveal } from './Reveal';
 
 interface PhotographyFilmsSectionProps {
   spreadIndex: number;
@@ -19,174 +18,139 @@ export function PhotographyFilmsSection({
   onSelectPhoto,
 }: PhotographyFilmsSectionProps) {
   const spread = COLLAGE_SPREADS[spreadIndex] ?? COLLAGE_SPREADS[0];
+  const progress = ((spreadIndex + 1) / COLLAGE_SPREADS.length) * 100;
 
   return (
     <section
       id="films"
-      className="relative z-10 bg-[#FAF9F6] text-[#2B2A28] pt-10 pb-8 sm:pt-11 sm:pb-20 md:pt-12 md:pb-24 lg:pt-13 lg:pb-8"
+      aria-labelledby="photography-films-title"
+      className="photography-films-section"
     >
-      <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-        {/* Centered Eyebrow & Two-Line Heading Above Collage */}
-        <Reveal className="text-center max-w-[780px] mx-auto mb-5 sm:mb-6 lg:mb-7">
-          <div className="flex items-center justify-center gap-4 mb-2">
-            <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
-            <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
-              OUR PERSPECTIVE
-            </p>
-            <span className="w-10 h-px bg-[#E8E2DA]" aria-hidden="true" />
+      <div className="photography-films-container">
+        <div
+          key={spread.id}
+          className="photography-films-layout animate-hero-fade"
+        >
+          <div className="photography-films-visual">
+            <span className="photography-films-vertical-label">
+              LOVE WE GET
+            </span>
+            <button
+              type="button"
+              onClick={() => onSelectPhoto(spread.tallLeft)}
+              aria-label={`View photograph: ${spread.tallLeft.title}`}
+              className="photography-films-photo-button group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+            >
+              <img
+                src={spread.tallLeft.src}
+                alt={spread.tallLeft.alt}
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: spread.tallLeft.objectPosition ?? 'center center' }}
+                className="photography-films-photo transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+              />
+            </button>
           </div>
 
-          <h2 className="font-silk font-extralight uppercase not-italic text-[22px] sm:text-[30px] lg:text-[36px] leading-[1.05] tracking-[0.02em] text-[#2B2A28]">
-            <span className="block">THE ART OF PRESERVING MOMENTS</span>
-          </h2>
-        </Reveal>
+          <div className="photography-films-content">
+            <span
+              aria-hidden="true"
+              className="photography-films-quote"
+            >
+              “
+            </span>
 
-        {/* Asymmetric Reference Editorial Collage */}
-        <Reveal delayMs={80}>
-          <div
-            key={spread.id}
-            className="grid grid-cols-1 lg:grid-cols-[47.5%_19.5%_26.5%] lg:justify-between gap-8 sm:gap-10 lg:gap-0 items-start animate-hero-fade"
-          >
-            {/* Left Overlapping Collage Pair */}
-            <div className="relative">
-              <div className="relative flex justify-end">
-                {/* Tall Main Golden-Light Couple Portrait */}
+            <h2
+              id="photography-films-title"
+              className="photography-films-heading"
+            >
+              {spread.heading}
+            </h2>
+
+            <p className="photography-films-description">
+              {spread.caption}
+            </p>
+
+            <div className="photography-films-meta-row">
+              <p className="photography-films-section-label">
+                OUR PERSPECTIVE
+              </p>
+
+              <div className="photography-films-controls">
+                <span
+                  data-testid="collage-counter"
+                  aria-live="polite"
+                  className="photography-films-counter"
+                >
+                  {formatSpreadCounter(spreadIndex, COLLAGE_SPREADS.length)}
+                </span>
+
                 <button
                   type="button"
-                  onClick={() => onSelectPhoto(spread.tallLeft)}
-                  aria-label={`View photograph: ${spread.tallLeft.title}`}
-                  className="block w-[62%] sm:w-[60%] lg:w-[60%] overflow-hidden bg-[#F1ECE7] aspect-[409/622] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                  onClick={onPrevSpread}
+                  aria-label="Previous photography spread"
+                  className="photography-films-arrow group focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#A8927B]"
                 >
-                  <img
-                    src={spread.tallLeft.src}
-                    alt={spread.tallLeft.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: spread.tallLeft.objectPosition ?? 'center center' }}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
-                  />
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:-translate-x-0.5"
+                  >
+                    <path
+                      d="M14.75 9H3.25M3.25 9l4.25-4.25M3.25 9l4.25 4.25"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
 
-                {/* Overlapping Far-Left Monochrome Architectural Frame */}
                 <button
                   type="button"
-                  onClick={() => onSelectPhoto(spread.overlayLeftBw)}
-                  aria-label={`View photograph: ${spread.overlayLeftBw.title}`}
-                  className="block w-[48%] sm:w-[46%] lg:w-[46.2%] absolute left-0 top-[17.5%] z-10 border-[3px] border-[#FAF9F6] bg-[#FAF9F6] overflow-hidden aspect-[315/380] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+                  onClick={onNextSpread}
+                  aria-label="Next photography spread"
+                  className="photography-films-arrow group focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#A8927B]"
                 >
-                  <img
-                    src={spread.overlayLeftBw.src}
-                    alt={spread.overlayLeftBw.alt}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: spread.overlayLeftBw.objectPosition ?? 'center center' }}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
-                  />
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                  >
+                    <path
+                      d="M3.25 9h11.5M14.75 9 10.5 4.75M14.75 9 10.5 13.25"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </div>
             </div>
 
-            {/* Center-Right Narrow Lamp Column + Aligned Description */}
-            <div className="lg:pt-[48px] flex flex-col items-center lg:items-start">
-              <button
-                type="button"
-                onClick={() => onSelectPhoto(spread.centerLamp)}
-                aria-label={`View photograph: ${spread.centerLamp.title}`}
-                className="block w-[56%] sm:w-[44%] lg:w-full overflow-hidden bg-[#F1ECE7] aspect-[275/360] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
-              >
-                <img
-                  src={spread.centerLamp.src}
-                  alt={spread.centerLamp.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: spread.centerLamp.objectPosition ?? 'center center' }}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
-                />
-              </button>
-
-              <p className="mt-5 lg:mt-6 font-sans font-normal text-[14.5px] md:text-[15.5px] leading-[1.58] text-[#2B2A28]/85 w-full max-w-[300px] lg:max-w-none text-justify [text-align-last:left] [hyphens:auto]">
-                {spread.caption}
-              </p>
-            </div>
-
-            {/* Far-Right Large Monochrome Couple Portrait */}
-            <div className="lg:pt-[4px]">
-              <button
-                type="button"
-                onClick={() => onSelectPhoto(spread.rightPortraitBw)}
-                aria-label={`View photograph: ${spread.rightPortraitBw.title}`}
-                className="block w-full max-w-[290px] sm:max-w-[360px] mx-auto lg:max-w-none overflow-hidden bg-[#F1ECE7] aspect-[4/4.8] lg:aspect-[378/550] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
-              >
-                <img
-                  src={spread.rightPortraitBw.src}
-                  alt={spread.rightPortraitBw.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: spread.rightPortraitBw.objectPosition ?? 'center 25%' }}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
-                />
-              </button>
+            <div
+              role="progressbar"
+              aria-label="Photography slide progress"
+              aria-valuemin={1}
+              aria-valuemax={COLLAGE_SPREADS.length}
+              aria-valuenow={spreadIndex + 1}
+              className="photography-films-progress"
+            >
+              <div
+                className="photography-films-progress-fill"
+                style={{ width: `${progress}%` }}
+              />
             </div>
           </div>
-        </Reveal>
-
-        {/* Centered Editorial Pagination Controls Beneath Collage */}
-        <div className="mt-8 lg:mt-6 flex items-center justify-center gap-4 text-[12px] font-sans font-normal tracking-[0.22em] text-[#2B2A28] tabular-nums">
-          <button
-            type="button"
-            onClick={onPrevSpread}
-            aria-label="Previous photography spread"
-            className="group inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#A8927B] hover:text-[#2B2A28] transition-colors focus-visible:outline-2 focus-visible:outline-[#A8927B]"
-          >
-            <svg
-              width="22"
-              height="10"
-              viewBox="0 0 22 10"
-              fill="none"
-              aria-hidden="true"
-              className="transition-transform duration-300 ease-out group-hover:-translate-x-0.5"
-            >
-              <line x1="21" y1="5" x2="1.5" y2="5" stroke="currentColor" strokeWidth="1" />
-              <path
-                d="M5.5 1L1.25 5L5.5 9"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-
-          <span data-testid="collage-counter" aria-live="polite">
-            {formatSpreadCounter(spreadIndex, COLLAGE_SPREADS.length)}
-          </span>
-
-          <button
-            type="button"
-            onClick={onNextSpread}
-            aria-label="Next photography spread"
-            className="group inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-[#A8927B] hover:text-[#2B2A28] transition-colors focus-visible:outline-2 focus-visible:outline-[#A8927B]"
-          >
-            <svg
-              width="22"
-              height="10"
-              viewBox="0 0 22 10"
-              fill="none"
-              aria-hidden="true"
-              className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-            >
-              <line x1="1" y1="5" x2="20.5" y2="5" stroke="currentColor" strokeWidth="1" />
-              <path
-                d="M16.5 1L20.75 5L16.5 9"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
         </div>
-        <div className="mt-8 h-px w-full bg-[#2B2A28]/25" aria-hidden="true" />
+
       </div>
     </section>
   );

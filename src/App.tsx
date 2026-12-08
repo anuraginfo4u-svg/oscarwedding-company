@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { Instagram } from 'lucide-react';
+import { ArrowRight, Instagram } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { FooterSection } from './components/FooterSection';
@@ -226,26 +226,23 @@ export default function App() {
           </p>
           <a
             href="#stories"
-            className="mt-5 inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#A8927B] px-7 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#FAF9F6] transition-colors hover:bg-[#2B2A28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+            className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#A8927B]/50 px-5 py-3 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
           >
             Explore wedding stories
+            <ArrowRight className="h-4 w-4 stroke-[1.25]" aria-hidden="true" />
           </a>
         </section>
-        <div className="relative">
-          <PinnedInterludeSection />
-          <div className="relative z-10">
-            <PhotographyFilmsSection
-              spreadIndex={spreadIndex}
-              onPrevSpread={() =>
-                setSpreadIndex((prev) => stepIndex(prev, -1, COLLAGE_SPREADS.length))
-              }
-              onNextSpread={() =>
-                setSpreadIndex((prev) => stepIndex(prev, 1, COLLAGE_SPREADS.length))
-              }
-              onSelectPhoto={handleSelectPhoto}
-            />
-          </div>
-        </div>
+        <PinnedInterludeSection />
+        <PhotographyFilmsSection
+          spreadIndex={spreadIndex}
+          onPrevSpread={() =>
+            setSpreadIndex((prev) => stepIndex(prev, -1, COLLAGE_SPREADS.length))
+          }
+          onNextSpread={() =>
+            setSpreadIndex((prev) => stepIndex(prev, 1, COLLAGE_SPREADS.length))
+          }
+          onSelectPhoto={handleSelectPhoto}
+        />
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />
         <div className="relative z-20">
