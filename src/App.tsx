@@ -1,22 +1,18 @@
 import Lenis from 'lenis';
 import { ArrowRight, Instagram } from 'lucide-react';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABOUT_ARCH_PHOTO, ABOUT_COUPLE_PHOTO, AboutSection } from './components/AboutSection';
 import { FooterSection } from './components/FooterSection';
 import { FinalEnquirySection } from './components/FinalEnquirySection';
 import { FeaturedWeddingFilmSection } from './components/FeaturedWeddingFilmSection';
 import { CursorFollower } from './components/CursorFollower';
-import { CoupleStoryPage } from './components/CoupleStoryPage';
 import { GatheredSection } from './components/GatheredSection';
 import { HERO_PHOTO, HeroSection } from './components/HeroSection';
 import { IntroLoader } from './components/IntroLoader';
-import { InquiryModal } from './components/InquiryModal';
 import { InstagramSection } from './components/InstagramSection';
-import { LightboxModal } from './components/LightboxModal';
 import { MOMENTS_BRIDE_PHOTO, MomentsInBetweenSection } from './components/MomentsInBetweenSection';
 import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
-import { Reveal } from './components/Reveal';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
 import { COUPLE_STORIES, getCoupleStoryFromPath } from './utils/coupleStories';
 import { SOCIAL_LINKS, WHATSAPP_LINK } from './utils/contact';
@@ -25,10 +21,19 @@ import {
   GATHERED_IN_LOVE_PHOTOS,
   HERO_SLIDES,
   INSTAGRAM_FEED_PHOTOS,
-  LITTLE_THINGS_CENTER_PHOTO,
   stepIndex,
   type PhotoItem,
 } from './utils/gallery';
+
+const CoupleStoryPage = lazy(() =>
+  import('./components/CoupleStoryPage').then((module) => ({ default: module.CoupleStoryPage })),
+);
+const InquiryModal = lazy(() =>
+  import('./components/InquiryModal').then((module) => ({ default: module.InquiryModal })),
+);
+const LightboxModal = lazy(() =>
+  import('./components/LightboxModal').then((module) => ({ default: module.LightboxModal })),
+);
 
 export default function App() {
   const [spreadIndex, setSpreadIndex] = useState(0);
@@ -135,7 +140,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
 
     const lenis = new Lenis({
       anchors: true,
@@ -161,7 +171,6 @@ export default function App() {
         spread.rightPortraitBw,
       ]),
       MOMENTS_BRIDE_PHOTO,
-      LITTLE_THINGS_CENTER_PHOTO,
       ...INSTAGRAM_FEED_PHOTOS,
     ];
     return combined.filter((item) => {
@@ -184,7 +193,9 @@ export default function App() {
     return (
       <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
         <CursorFollower />
-        <CoupleStoryPage story={activeStory} onBack={backToStories} />
+        <Suspense fallback={null}>
+          <CoupleStoryPage story={activeStory} onBack={backToStories} />
+        </Suspense>
       </div>
     );
   }
@@ -200,10 +211,7 @@ export default function App() {
         Skip to main content
       </a>
       <main id="main-content" className="flex-1">
-        <HeroSection
-          onSelectPhoto={handleSelectPhoto}
-          onOpenInquiry={() => setInquiryOpen(true)}
-        />
+        <HeroSection />
         <AboutSection onSelectPhoto={handleSelectPhoto} />
         <GatheredSection
           onSelectCouple={openCoupleStory}
@@ -245,27 +253,7 @@ export default function App() {
         />
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />
-        <div className="relative z-20">
-          <div className="absolute left-1/2 top-0 z-20 hidden w-[200px] -translate-x-1/2 -translate-y-1/2 sm:block md:w-[220px]">
-            <Reveal>
-              <button
-                type="button"
-                onClick={() => handleSelectPhoto(LITTLE_THINGS_CENTER_PHOTO)}
-                aria-label={`View photograph: ${LITTLE_THINGS_CENTER_PHOTO.title}`}
-                className="group block w-full overflow-hidden bg-[#F1ECE7] aspect-[3/4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
-              >
-                <img
-                  src={LITTLE_THINGS_CENTER_PHOTO.src}
-                  alt={LITTLE_THINGS_CENTER_PHOTO.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover grayscale transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
-                />
-              </button>
-            </Reveal>
-          </div>
-          <FinalEnquirySection onOpenInquiry={() => setInquiryOpen(true)} />
-        </div>
+        <FinalEnquirySection onOpenInquiry={() => setInquiryOpen(true)} />
         <InstagramSection onSelectPhoto={handleSelectPhoto} />
       </main>
 
@@ -314,23 +302,31 @@ export default function App() {
         </button>
       )}
 
-      <LightboxModal
-        photos={allPhotos}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onPrev={() =>
-          setLightboxIndex((prev) =>
-            prev === null ? null : stepIndex(prev, -1, allPhotos.length)
-          )
-        }
-        onNext={() =>
-          setLightboxIndex((prev) =>
-            prev === null ? null : stepIndex(prev, 1, allPhotos.length)
-          )
-        }
-      />
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            photos={allPhotos}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onPrev={() =>
+              setLightboxIndex((prev) =>
+                prev === null ? null : stepIndex(prev, -1, allPhotos.length)
+              )
+            }
+            onNext={() =>
+              setLightboxIndex((prev) =>
+                prev === null ? null : stepIndex(prev, 1, allPhotos.length)
+              )
+            }
+          />
+        </Suspense>
+      )}
 
-      <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} />
+      {inquiryOpen && (
+        <Suspense fallback={null}>
+          <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} />
+        </Suspense>
+      )}
     </div>
   );
 }

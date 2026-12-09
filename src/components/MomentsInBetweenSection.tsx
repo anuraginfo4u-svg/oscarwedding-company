@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { ExternalLink, Volume2, VolumeX } from 'lucide-react';
 import type { PhotoItem } from '../utils/gallery';
 import { Reveal } from './Reveal';
 
@@ -31,12 +31,12 @@ export function MomentsInBetweenSection({
     mute: '1',
     loop: '1',
     playlist: YOUTUBE_VIDEO_ID,
-    controls: '0',
+    controls: '1',
     rel: '0',
     modestbranding: '1',
     iv_load_policy: '3',
-    disablekb: '1',
-    fs: '0',
+    disablekb: '0',
+    fs: '1',
     playsinline: '1',
     enablejsapi: '1',
     cc_load_policy: '0',
@@ -60,6 +60,12 @@ export function MomentsInBetweenSection({
     } else {
       sendPlayerCommand('mute');
       setIsMuted(true);
+    }
+  };
+
+  const handleOpenYouTube = () => {
+    if (window.confirm('Would you like to open this film on YouTube?')) {
+      window.open(`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -106,12 +112,19 @@ export function MomentsInBetweenSection({
                   title="The Moments in Between — Oscar Wedding Company Film"
                   loading="lazy"
                   onLoad={() => setIsPlayerReady(true)}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   referrerPolicy="origin"
-                  tabIndex={-1}
-                  className="pointer-events-none absolute inset-0 w-full h-full border-0 scale-[1.02]"
+                  className="absolute inset-0 w-full h-full border-0 scale-[1.02]"
                 />
+                <button
+                  type="button"
+                  onClick={handleOpenYouTube}
+                  className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#FAF9F6]/95 px-3 py-2 text-xs text-[#2B2A28] shadow-sm backdrop-blur-sm"
+                >
+                  <ExternalLink size={14} aria-hidden="true" />
+                  Watch on YouTube
+                </button>
                 <button
                   type="button"
                   onClick={handleMuteToggle}

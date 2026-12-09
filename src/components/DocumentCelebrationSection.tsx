@@ -1,4 +1,5 @@
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface DocumentCelebrationSectionProps {
   onOpenInquiry: () => void;
@@ -18,11 +19,12 @@ export function DocumentCelebrationSection({
         className="hidden xl:block pointer-events-none absolute inset-y-0 right-0 xl:w-[64%]"
         aria-hidden="true"
       >
-        <img
+        <ResponsiveImage
           src="/images/HD%20(13).jpg"
           alt=""
           loading="lazy"
           decoding="async"
+          sizes="(max-width: 1279px) 100vw, 64vw"
           className="w-full h-full object-cover object-[center_bottom]"
         />
       </div>
@@ -80,11 +82,12 @@ export function DocumentCelebrationSection({
 
       {/* Mobile & Tablet Stacked Full-Bleed Couple Photography */}
       <div className="relative xl:hidden w-full">
-        <img
+        <ResponsiveImage
           src="/images/HD%20(13).jpg"
           alt="Bride with fresh jasmine flowers leaning softly against groom in warm golden sunlight"
           loading="lazy"
           decoding="async"
+          sizes="(max-width: 639px) 100vw, 90vw"
           className="block w-full aspect-[16/11] sm:aspect-[1189/809] object-cover object-[56%_bottom]"
         />
       </div>

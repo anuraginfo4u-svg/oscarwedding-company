@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { PhotoItem } from '../utils/gallery';
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface AboutSectionProps {
   onSelectPhoto: (photo: PhotoItem) => void;
@@ -26,7 +27,7 @@ export const ABOUT_ARCH_PHOTO: PhotoItem = {
 
 export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
   return (
-    <section id="about" className="bg-[#F1ECE7] text-[#2B2A28] py-14 sm:py-20 md:py-24 lg:py-28">
+    <section id="about" className="bg-[#F7F5F2] text-[#2B2A28] py-14 sm:py-20 md:py-24 lg:py-28">
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           {/* Left 7 Columns: Headline + Asymmetric Bottom Couple & Copy */}
@@ -52,13 +53,14 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
                   type="button"
                   onClick={() => onSelectPhoto(ABOUT_COUPLE_PHOTO)}
                   aria-label="View wedding photograph from About Oscar"
-                  className="mx-auto block w-full max-w-[260px] overflow-hidden bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:mx-0 sm:max-w-none"
+                  className="mx-auto block w-full max-w-[260px] overflow-hidden bg-[#F7F5F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] sm:mx-0 sm:max-w-none"
                 >
-                  <img
+                  <ResponsiveImage
                     src={ABOUT_COUPLE_PHOTO.src}
                     alt={ABOUT_COUPLE_PHOTO.alt}
                     loading="lazy"
                     decoding="async"
+                    sizes="(max-width: 640px) 100vw, 42vw"
                     style={{ objectPosition: ABOUT_COUPLE_PHOTO.objectPosition }}
                     className="w-full aspect-[4/5] object-contain transition-transform duration-700 ease-out [@media(hover:hover)]:hover:scale-[1.02]"
                   />
@@ -97,13 +99,14 @@ export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
               type="button"
               onClick={() => onSelectPhoto(ABOUT_ARCH_PHOTO)}
               aria-label={`View photograph: ${ABOUT_ARCH_PHOTO.title}`}
-              className="block w-full overflow-hidden bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              className="block w-full overflow-hidden bg-[#F7F5F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
-              <img
+              <ResponsiveImage
                 src={ABOUT_ARCH_PHOTO.src}
                 alt={ABOUT_ARCH_PHOTO.alt}
                 loading="lazy"
                 decoding="async"
+                sizes="(max-width: 640px) 100vw, 42vw"
                 style={{ objectPosition: ABOUT_ARCH_PHOTO.objectPosition }}
                 className="w-full aspect-[5/4] sm:aspect-[262/319] object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:hover:scale-[1.015]"
               />

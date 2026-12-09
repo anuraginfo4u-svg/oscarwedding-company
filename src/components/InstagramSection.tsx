@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Touc
 import { INSTAGRAM_FEED_PHOTOS, type PhotoItem } from '../utils/gallery';
 import { SOCIAL_LINKS } from '../utils/contact';
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface InstagramSectionProps {
   onSelectPhoto: (photo: PhotoItem) => void;
@@ -94,7 +95,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
     <section
       id="instagram"
       aria-labelledby="instagram-heading"
-      className="bg-[#FFFFFF] text-[#2B2A28] py-14 sm:py-20 md:py-24"
+      className="bg-[#FFFFFF] text-[#2B2A28] py-10 sm:py-12 md:py-14"
     >
       {/* Minimal Editorial Heading Above Strip */}
       <Reveal className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 text-center mb-8 sm:mb-10 md:mb-12">
@@ -142,19 +143,20 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
             {EXTENDED_PHOTOS.map((photo, idx) => (
               <div
                 key={`${photo.id}-${idx}`}
-                className="w-1/3 lg:w-1/5 shrink-0 px-[1.5px] bg-[#FFFFFF]"
+                className="w-1/3 lg:w-1/5 shrink-0"
               >
                 <button
                   type="button"
                   onClick={() => onSelectPhoto(photo)}
                   aria-label={`View Instagram moment: ${photo.title}`}
-                  className="group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[5/4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+                  className="group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[4/5] md:aspect-[5/4] lg:aspect-[4/5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
                 >
-                  <img
+                  <ResponsiveImage
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"
+                    sizes="(max-width: 1023px) 33vw, 20vw"
                     style={{ objectPosition: photo.objectPosition ?? 'center 25%' }}
                     className="w-full h-full object-cover transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-90"
                   />

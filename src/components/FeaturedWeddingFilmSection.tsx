@@ -1,17 +1,20 @@
 import { Play, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { ResponsiveImage } from './ResponsiveImage';
 
-const FEATURED_FILM = '/videos/IMG_20261206_202340_925.mp4';
+const FEATURED_FILM = '/videos/featured-wedding-film.mp4';
+const FEATURED_FILM_POSTER = '/images/featured-wedding-film-poster.webp';
 
 export function FeaturedWeddingFilmSection() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasVideoError, setHasVideoError] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const openFilm = () => {
     returnFocusRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setHasVideoError(false);
     setIsOpen(true);
   };
 
@@ -32,8 +35,6 @@ export function FeaturedWeddingFilmSection() {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    videoRef.current?.play().catch(() => undefined);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
@@ -55,14 +56,15 @@ export function FeaturedWeddingFilmSection() {
               aria-label="Play the featured Oscar Wedding Company film"
               className="featured-wedding-film-frame group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
-              <video
-                src={`${FEATURED_FILM}#t=61`}
-                muted
-                loop
-                playsInline
-                preload="metadata"
+              <ResponsiveImage
+                src={FEATURED_FILM_POSTER}
+                alt=""
                 aria-hidden="true"
-                tabIndex={-1}
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="540"
+                sizes="(max-width: 1023px) 100vw, 43vw"
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <span className="pointer-events-none absolute inset-0 bg-[#2B2A28]/10 transition-colors duration-500 [@media(hover:hover)]:group-hover:bg-[#2B2A28]/20" />
@@ -116,16 +118,22 @@ export function FeaturedWeddingFilmSection() {
           </button>
           <div className="w-full max-w-[1100px] overflow-hidden bg-black">
             <video
-              ref={videoRef}
               src={FEATURED_FILM}
+              poster={FEATURED_FILM_POSTER}
               controls
               autoPlay
               playsInline
-              preload="auto"
+              preload="none"
+              onError={() => setHasVideoError(true)}
               className="block max-h-[82vh] w-full object-contain"
             >
               Your browser does not support embedded video.
             </video>
+            {hasVideoError && (
+              <p role="alert" className="px-4 py-3 text-center font-sans text-sm text-[#FAF9F6]">
+                This film could not be loaded. Please try again later.
+              </p>
+            )}
           </div>
         </div>
       )}

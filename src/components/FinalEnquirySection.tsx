@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface FinalEnquirySectionProps {
   onOpenInquiry: () => void;
@@ -9,17 +10,18 @@ export function FinalEnquirySection({ onOpenInquiry }: FinalEnquirySectionProps)
   return (
     <section
       aria-labelledby="final-enquiry-heading"
-      className="bg-[#FAF9F6] pt-12 pb-10 text-[#2B2A28] sm:pb-12 sm:pt-36 md:pb-16 md:pt-38"
+      className="bg-[#FAF9F6] pt-6 pb-4 text-[#2B2A28] sm:pb-6 sm:pt-20 md:pb-8 md:pt-22"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-8">
+      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:max-w-none lg:px-[4vw]">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-8 -translate-y-3 sm:gap-10 sm:-translate-y-4 lg:-translate-x-[clamp(0px,calc(20vw_-_240px),90px)] lg:grid-cols-[1.25fr_0.95fr_0.8fr] lg:gap-10">
-            <img
+          <div className="grid grid-cols-1 items-center gap-8 -translate-y-3 sm:gap-10 sm:-translate-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)_minmax(0,1fr)] lg:gap-10">
+            <ResponsiveImage
               src="/Couplesimg/image%20copy.png"
               alt="Bride and groom sharing a quiet moment behind rain-streaked glass"
               loading="lazy"
               decoding="async"
-              className="mx-auto block aspect-[3/2] w-full max-w-[540px] object-cover object-[center_42%]"
+              sizes="(max-width: 639px) 100vw, 42vw"
+              className="mx-auto block aspect-[3/2] w-full max-w-[540px] object-cover object-[center_42%] lg:max-w-[600px]"
             />
 
             <div className="mx-auto w-full max-w-[380px] py-2 text-center">
@@ -48,12 +50,13 @@ export function FinalEnquirySection({ onOpenInquiry }: FinalEnquirySectionProps)
               </button>
             </div>
 
-            <img
+            <ResponsiveImage
               src="/Couplesimg/image.png"
               alt="Veiled bride holding a bouquet of pale roses beneath green leaves"
               loading="lazy"
               decoding="async"
-              className="mx-auto block aspect-[2/3] w-full max-w-[320px] object-cover object-center"
+              sizes="(max-width: 639px) 100vw, 32vw"
+              className="mx-auto block aspect-[2/3] w-full max-w-[320px] object-cover object-center lg:max-w-[460px]"
             />
           </div>
         </Reveal>

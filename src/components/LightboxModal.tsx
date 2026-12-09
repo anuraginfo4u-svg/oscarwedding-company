@@ -6,6 +6,7 @@ import {
   type TouchEvent,
 } from 'react';
 import type { PhotoItem } from '../utils/gallery';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface LightboxModalProps {
   photos: PhotoItem[];
@@ -142,11 +143,12 @@ export function LightboxModal({
         onTouchEnd={handleTouchEnd}
       >
         <div className="max-w-[1040px] max-h-[72vh] sm:max-h-[75vh] w-full flex items-center justify-center">
-          <img
+          <ResponsiveImage
             key={photo.id}
             src={photo.src}
             alt={photo.alt}
             decoding="async"
+            sizes="(max-width: 640px) 90vw, 1040px"
             className="max-w-full max-h-[72vh] sm:max-h-[75vh] w-auto h-auto object-contain animate-hero-fade"
           />
         </div>

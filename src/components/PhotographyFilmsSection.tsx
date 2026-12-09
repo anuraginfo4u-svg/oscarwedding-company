@@ -3,6 +3,7 @@ import {
   formatSpreadCounter,
   type PhotoItem,
 } from '../utils/gallery';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface PhotographyFilmsSectionProps {
   spreadIndex: number;
@@ -41,13 +42,14 @@ export function PhotographyFilmsSection({
               aria-label={`View photograph: ${spread.tallLeft.title}`}
               className="photography-films-photo-button group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
-              <img
+              <ResponsiveImage
                 src={spread.tallLeft.src}
                 alt={spread.tallLeft.alt}
                 loading="lazy"
                 decoding="async"
+                sizes="(max-width: 767px) 100vw, 40vw"
                 style={{ objectPosition: spread.tallLeft.objectPosition ?? 'center center' }}
-                className="photography-films-photo transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                className="photography-films-photo grayscale transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
               />
             </button>
           </div>

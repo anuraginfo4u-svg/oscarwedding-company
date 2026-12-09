@@ -7,6 +7,8 @@ import {
   WHATSAPP_LINK,
 } from '../utils/contact';
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
+import { getMediaDimensions, getResponsiveImageSrcSet } from '../utils/responsiveImages';
 
 interface FooterSectionProps {
   onOpenInquiry: () => void;
@@ -29,12 +31,25 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <picture className="block h-full w-full">
+          <source
+            media="(max-width: 639px)"
+            type="image/webp"
+            srcSet={getResponsiveImageSrcSet('/images/footer-background-mobile.png')}
+            sizes="100vw"
+          />
           <source media="(max-width: 639px)" srcSet="/images/footer-background-mobile.png" />
+          <source
+            type="image/webp"
+            srcSet={getResponsiveImageSrcSet('/images/footer-background.jpeg')}
+            sizes="100vw"
+          />
           <img
             src="/images/footer-background.jpeg"
             alt=""
             loading="lazy"
             decoding="async"
+            width={getMediaDimensions('/images/footer-background.jpeg')?.width}
+            height={getMediaDimensions('/images/footer-background.jpeg')?.height}
             className="h-full w-full object-cover object-center"
           />
         </picture>
@@ -46,9 +61,10 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
           {/* Column 1: Oscar Wedding Company Brand */}
           <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left lg:-translate-y-6">
             <a href="#home" className="inline-block group">
-              <img
+              <ResponsiveImage
                 src="/images/oscar-logo.png"
                 alt="Oscar Wedding Company"
+                sizes="230px"
                 className="w-[230px] max-w-full h-auto object-contain brightness-0 invert transition-opacity duration-200 group-hover:opacity-80"
               />
             </a>

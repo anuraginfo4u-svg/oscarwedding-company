@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import type { CouplePhoto, CoupleStory } from '../utils/coupleStories';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface CoupleStoryPageProps {
   story: CoupleStory;
@@ -23,11 +24,12 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
           key={photo.file}
           className="w-full overflow-hidden bg-[#F1ECE7]"
         >
-          <img
+          <ResponsiveImage
             src={photo.src}
             alt={photo.alt}
             loading="lazy"
             decoding="async"
+            sizes="(max-width: 767px) 50vw, 33vw"
             className="block h-auto w-full"
           />
         </figure>
@@ -73,11 +75,12 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
           >
             {story.photos.map((photo) => (
               <figure key={photo.file} className="mb-4 break-inside-avoid bg-[#F1ECE7] sm:mb-6">
-                <img
+                <ResponsiveImage
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
                   decoding="async"
+                  sizes="(max-width: 639px) 100vw, 50vw"
                   className="block h-auto w-full"
                 />
               </figure>
@@ -91,12 +94,13 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
             <div className="col-span-2 md:col-span-1">
               <figure className="mb-10 mt-6 sm:mt-8 md:mb-12 md:mt-10">
                 <div className="ml-[18%] aspect-[4/5] w-[62%] max-w-[270px] overflow-hidden bg-[#F1ECE7]">
-                  <img
+                  <ResponsiveImage
                     src={story.cover.src}
                     alt={story.cover.alt}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
+                    sizes="(max-width: 767px) 62vw, 270px"
                     className="block h-full w-full object-cover"
                   />
                 </div>

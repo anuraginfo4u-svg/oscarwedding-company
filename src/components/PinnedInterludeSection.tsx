@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { computeParallaxOffset } from '../utils/gallery';
+import { ResponsiveImage } from './ResponsiveImage';
 
 export function PinnedInterludeSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -58,11 +59,14 @@ export function PinnedInterludeSection() {
         data-testid="interlude-sticky-frame"
         className="relative w-full h-full overflow-hidden bg-[#FAF9F6]"
       >
-        <img
+        <ResponsiveImage
           ref={imgRef}
           src="/images/HD%20%20(1).jpg"
           alt="Bride with fresh jasmine flowers leaning softly against groom in warm golden sunlight"
+          loading="lazy"
+          fetchPriority="low"
           decoding="async"
+          sizes="100vw"
           className="relative -top-[24%] block w-full h-[148%] object-cover object-[center_41%] will-change-transform"
         />
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center">

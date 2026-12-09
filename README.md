@@ -132,7 +132,9 @@ Website photography and brand assets are stored in `public/images/`. Components 
 
 Shared image data and descriptive alt text are maintained in `src/utils/gallery.ts`. Other sections also define local `PhotoItem` values when the image belongs to a specific component.
 
-Below-the-fold gallery images use lazy loading and asynchronous decoding. The first hero slide is prioritized for loading as the primary visible image.
+Photography is delivered as responsive WebP candidates at widths matched to the source, with the original image retained as a fallback. Image dimensions are generated from the source library and attached to rendered images to reserve their layout space. Below-the-fold galleries use native lazy loading and asynchronous decoding; the active hero image is prioritized and the next slide is prepared only when selected. The featured film is represented by a frame extracted from the film itself until a visitor opens it, and the YouTube embed is lazy-loaded.
+
+`npm run dev` and `npm run build` refresh the local image-dimension manifest and ensure the featured film has a browser-friendly H.264 rendition and a lightweight WebP poster. The H.264 copy preserves the original 1080p/60fps video and audio while reducing its bitrate; the original video is retained. Production builds generate responsive WebP variants for the website and couple galleries while preserving original photographs as format fallbacks. Run `npm run optimize:video:force` to regenerate the video derivatives after changing the source film.
 
 The design uses Google Fonts for Cormorant Garamond, Bodoni Moda, and Nunito. Fonts are loaded through `index.html` and mapped to Tailwind theme variables in `src/index.css`.
 

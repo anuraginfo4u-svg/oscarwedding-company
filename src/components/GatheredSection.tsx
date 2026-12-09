@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { COUPLE_STORIES, type CoupleStory } from '../utils/coupleStories';
 import { Reveal } from './Reveal';
+import { ResponsiveImage } from './ResponsiveImage';
 
 const mainPageStories = [...COUPLE_STORIES];
 [mainPageStories[0], mainPageStories[6]] = [mainPageStories[6], mainPageStories[0]];
@@ -19,38 +20,11 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
     const node = galleryRef.current;
     if (!node) return;
 
-    const images = Array.from(node.querySelectorAll<HTMLImageElement>('img[data-lazy-src]'));
     const parallaxFrames = Array.from(
       node.querySelectorAll<HTMLDivElement>('[data-parallax-frame]'),
     );
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let observer: IntersectionObserver | undefined;
     let rafId = 0;
-
-    const loadImage = (image: HTMLImageElement) => {
-      const src = image.dataset.lazySrc;
-      if (!src) return;
-      image.src = src;
-      image.removeAttribute('data-lazy-src');
-    };
-
-    if (typeof IntersectionObserver === 'undefined') {
-      images.forEach(loadImage);
-    } else {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              loadImage(entry.target as HTMLImageElement);
-              observer?.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: '320px 0px', threshold: 0.01 },
-      );
-
-      images.forEach((image) => observer?.observe(image));
-    }
 
     const updateParallax = () => {
       rafId = 0;
@@ -83,7 +57,6 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
     }
 
     return () => {
-      observer?.disconnect();
       window.removeEventListener('scroll', scheduleParallaxUpdate);
       window.removeEventListener('resize', scheduleParallaxUpdate);
       if (rafId !== 0) window.cancelAnimationFrame(rafId);
@@ -143,12 +116,13 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
                   data-parallax-frame
                   className="absolute inset-x-0 -inset-y-[16%] will-change-transform"
                 >
-                  <img
-                    data-lazy-src={story.cover.src}
+                  <ResponsiveImage
+                    src={story.cover.src}
                     alt={story.cover.alt}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
+                    sizes="(max-width: 767px) 50vw, 33vw"
                     className="w-full h-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
                   />
                 </div>
