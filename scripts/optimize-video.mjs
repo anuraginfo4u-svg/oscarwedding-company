@@ -21,6 +21,18 @@ async function exists(filePath) {
   }
 }
 
+async function isGitLfsPointer(filePath) {
+  const handle = await fs.open(filePath, 'r');
+  try {
+    const buffer = Buffer.alloc(200);
+    const {bytesRead} = await handle.read(buffer, 0, buffer.length, 0);
+    return buffer.subarray(0, bytesRead).toString('utf8')
+      .startsWith('version https://git-lfs.github.com/spec/v1');
+  } finally {
+    await handle.close();
+  }
+}
+
 async function runFfmpeg(args) {
   await new Promise((resolve, reject) => {
     const process = spawn(ffmpegPath, args, { stdio: 'inherit' });
@@ -33,17 +45,32 @@ async function runFfmpeg(args) {
 }
 
 const sourceStat = await fs.stat(sourcePath);
+const sourceIsGitLfsPointer = await isGitLfsPointer(sourcePath);
 const outputStats = await Promise.all([optimizedPath, posterPath].map(async (filePath) => {
   if (!(await exists(filePath))) return undefined;
   return fs.stat(filePath);
 }));
 const force = process.argv.includes('--force');
+const outputMissing = outputStats.some((stat) => !stat);
 const needsOptimization =
-  force ||
-  outputStats.some((stat) => !stat || sourceStat.mtimeMs > stat.mtimeMs);
+  !sourceIsGitLfsPointer &&
+  (
+    force ||
+    outputMissing ||
+    outputStats.some((stat) => stat && sourceStat.mtimeMs > stat.mtimeMs)
+  );
 
 if (!needsOptimization) {
-  console.info('[video-optimizer] H.264 film and WebP poster are up to date.');
+  if (sourceIsGitLfsPointer && outputMissing) {
+    throw new Error(
+      'The source video is a Git-LFS pointer and the optimized film/poster are missing.',
+    );
+  }
+  console.info(
+    sourceIsGitLfsPointer
+      ? '[video-optimizer] Git-LFS source pointer detected; using committed H.264 film and poster.'
+      : '[video-optimizer] H.264 film and WebP poster are up to date.',
+  );
 } else {
   await runFfmpeg([
     '-hide_banner',
