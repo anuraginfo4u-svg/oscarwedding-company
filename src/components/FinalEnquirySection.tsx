@@ -14,7 +14,7 @@ export function FinalEnquirySection({ onOpenInquiry }: FinalEnquirySectionProps)
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:max-w-none lg:px-[4vw]">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-8 -translate-y-3 sm:gap-10 sm:-translate-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)_minmax(0,1fr)] lg:gap-10">
+          <div className="grid grid-cols-1 items-center gap-8 -translate-y-3 sm:gap-10 sm:-translate-y-4 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,380px)_minmax(0,1fr)] min-[900px]:gap-10">
             <ResponsiveImage
               src="/Couplesimg/image%20copy.png"
               alt="Bride and groom sharing a quiet moment behind rain-streaked glass"

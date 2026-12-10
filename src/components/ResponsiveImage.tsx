@@ -28,7 +28,15 @@ export const ResponsiveImage = forwardRef<HTMLImageElement, ResponsiveImageProps
 
     return (
       <picture className="contents">
-        {srcSet && <source ref={sourceRef} type="image/webp" srcSet={srcSet} sizes={sizes} />}
+        {srcSet && (
+          <source
+            ref={sourceRef}
+            type="image/webp"
+            srcSet={srcSet}
+            sizes={sizes}
+            className="hidden"
+          />
+        )}
         <img
           {...props}
           ref={forwardedRef}
