@@ -46,6 +46,7 @@ export function HeroSection() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [displayedSlideIndex, setDisplayedSlideIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const heroFrameRef = useRef<HTMLDivElement>(null);
   const activePhoto = HERO_PHOTOS[activeSlideIndex] ?? HERO_PHOTOS[0];
   const activeCaption = HERO_CAPTIONS[activeSlideIndex] ?? HERO_CAPTIONS[0];
 
@@ -83,6 +84,55 @@ export function HeroSection() {
     return () => window.clearInterval(intervalId);
   }, []);
 
+  useEffect(() => {
+    const frame = heroFrameRef.current;
+    if (!frame) return;
+
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+    const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+
+    const updateParallax = () => {
+      rafId = 0;
+      if (!desktopMedia.matches) {
+        frame.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+      if (reducedMotionMedia.matches) {
+        frame.style.transform = 'translate3d(0, 0, 0)';
+        return;
+      }
+
+      const progress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+      const offset = progress * 110;
+      frame.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    };
+
+    const scheduleParallaxUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(updateParallax);
+    };
+
+    const resetParallax = () => {
+      if (!desktopMedia.matches) frame.style.transform = 'translate3d(0, 0, 0)';
+      scheduleParallaxUpdate();
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true });
+    window.addEventListener('resize', scheduleParallaxUpdate, { passive: true });
+    desktopMedia.addEventListener('change', resetParallax);
+    reducedMotionMedia.addEventListener('change', resetParallax);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleParallaxUpdate);
+      window.removeEventListener('resize', scheduleParallaxUpdate);
+      desktopMedia.removeEventListener('change', resetParallax);
+      reducedMotionMedia.removeEventListener('change', resetParallax);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const handlePrevSlide = () => {
     setActiveSlideIndex((prev) => stepIndex(prev, -1, HERO_PHOTOS.length));
   };
@@ -114,7 +164,7 @@ export function HeroSection() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="absolute inset-0">
+      <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 origin-center will-change-transform">
         <ResponsiveImage
           key={displayedPhoto.id}
           src={displayedPhoto.src}
@@ -246,14 +296,14 @@ export function HeroSection() {
               </>
             )}
           </h1>
-          <p className={`mt-6 hidden max-w-2xl font-sans text-[9px] font-medium tracking-[0.12em] text-white sm:mt-7 sm:block sm:text-[11px] sm:tracking-[0.18em] ${
+          <p className={`mt-6 hidden max-w-2xl font-sans text-[9px] font-medium tracking-[0.12em] text-white sm:mt-7 sm:block sm:text-[11px] sm:tracking-[0.18em] lg:-mt-6 ${
             activeSlideIndex === 0 ? 'uppercase tracking-[0.2em] sm:tracking-[0.28em]' : 'leading-relaxed'
           }`}>
             {activeCaption.subtitle}
           </p>
           <a
             href="#stories"
-            className="mt-8 hidden min-h-12 items-center justify-center border border-white/80 px-6 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:px-9 sm:text-[11px] sm:tracking-[0.24em]"
+            className="mt-8 hidden min-h-12 items-center justify-center border border-white/80 px-6 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:px-9 sm:text-[11px] sm:tracking-[0.24em] lg:hidden"
           >
             Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
           </a>
@@ -278,7 +328,7 @@ export function HeroSection() {
         type="button"
         onClick={handlePrevSlide}
         aria-label="Previous hero slide"
-        className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] left-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:left-8"
+        className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] left-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:hidden"
       >
         <svg className="h-[12px] w-12 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d="M35 7H2M2 7l6-6M2 7l6 6" stroke="currentColor" strokeWidth="1.2" />
@@ -288,7 +338,7 @@ export function HeroSection() {
         type="button"
         onClick={handleNextSlide}
         aria-label="Next hero slide"
-        className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] right-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:right-8"
+        className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] right-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:hidden"
       >
         <svg className="h-[12px] w-12 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d="M1 7h33M34 7l-6-6m6 6-6 6" stroke="currentColor" strokeWidth="1.2" />
@@ -296,7 +346,48 @@ export function HeroSection() {
       </button>
 
       <div
-        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2"
+        className="absolute bottom-6 left-[6.5vw] z-20 hidden w-[200px] flex-col items-center text-white lg:flex"
+      >
+        <a
+          href="#stories"
+          className="pointer-events-auto mb-4 inline-flex min-h-10 w-[200px] items-center justify-center whitespace-nowrap border border-white/80 px-6 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
+        </a>
+
+        <div
+          className="flex items-center gap-3"
+          role="group"
+          aria-label="Hero slide navigation"
+        >
+          <button
+            type="button"
+            onClick={handlePrevSlide}
+            aria-label="Previous hero slide"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <svg className="h-4 w-6" viewBox="0 0 36 14" fill="none" aria-hidden="true">
+              <path d="M35 7H2M2 7l6-6M2 7l6 6" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+          </button>
+          <span className="min-w-[64px] text-center font-sans text-[10px] font-medium tracking-[0.18em]" aria-live="polite">
+            {String(activeSlideIndex + 1).padStart(2, '0')} / {String(HERO_PHOTOS.length).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={handleNextSlide}
+            aria-label="Next hero slide"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/70 transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <svg className="h-4 w-6" viewBox="0 0 36 14" fill="none" aria-hidden="true">
+              <path d="M1 7h33M34 7l-6-6m6 6-6 6" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 lg:hidden"
         role="group"
         aria-label="Hero slide progress"
       >
