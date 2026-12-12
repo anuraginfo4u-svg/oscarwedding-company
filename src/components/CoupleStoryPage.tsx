@@ -49,7 +49,7 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
             event.preventDefault();
             onBack();
           }}
-          className="inline-flex min-h-11 items-center gap-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#77736D] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+          className="inline-flex min-h-11 items-center gap-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
         >
           <ArrowLeft className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
           <span>Back to stories</span>

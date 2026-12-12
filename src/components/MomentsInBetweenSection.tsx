@@ -72,11 +72,11 @@ export function MomentsInBetweenSection({
   return (
     <section
       id="blog"
-      className="relative bg-[#FAF9F6] text-[#2B2A28] pt-0 pb-10 sm:pt-14 md:pt-20 md:pb-14 lg:pt-6 overflow-hidden"
+      className="relative mt-10 bg-[#F1ECE7] text-[#2B2A28] pt-12 pb-10 sm:mt-0 sm:pt-14 md:pt-20 md:pb-14 lg:pt-6 overflow-hidden"
     >
       {/* Lower ivory band slicing behind the lower third of the centered video */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[#E8E2DA]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[#FAF9F6]"
         aria-hidden="true"
       />
 

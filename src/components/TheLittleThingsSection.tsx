@@ -13,7 +13,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
     <section
       id="little-things"
       aria-labelledby="little-things-heading"
-      className="bg-white text-[#2B2A28] py-12 sm:pb-28 sm:pt-16 md:pb-32 md:pt-20 lg:pb-12"
+      className="bg-[#FFFFFF] text-[#2B2A28] py-12 sm:pb-28 sm:pt-16 md:pb-32 md:pt-20 lg:pb-12"
     >
       <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         <Reveal>
@@ -24,7 +24,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                 type="button"
                 onClick={() => onSelectPhoto(leftOuter)}
                 aria-label={`View photograph: ${leftOuter.title}`}
-                className="group block w-full overflow-hidden bg-white aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="group block w-full overflow-hidden bg-[#FFFFFF] aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 <ResponsiveImage
                   src={leftOuter.src}
@@ -44,7 +44,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                 type="button"
                 onClick={() => onSelectPhoto(leftInner)}
                 aria-label={`View photograph: ${leftInner.title}`}
-                className="group block w-full overflow-hidden bg-white aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="group block w-full overflow-hidden bg-[#FFFFFF] aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 <ResponsiveImage
                   src={leftInner.src}
@@ -104,7 +104,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                 type="button"
                 onClick={() => onSelectPhoto(rightInner)}
                 aria-label={`View photograph: ${rightInner.title}`}
-                className="group block w-full overflow-hidden bg-white aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="group block w-full overflow-hidden bg-[#FFFFFF] aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 <ResponsiveImage
                   src={rightInner.src}
@@ -124,7 +124,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
                 type="button"
                 onClick={() => onSelectPhoto(rightOuter)}
                 aria-label={`View photograph: ${rightOuter.title}`}
-                className="group block w-full overflow-hidden bg-white aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                className="group block w-full overflow-hidden bg-[#FFFFFF] aspect-[10/15] lg:aspect-[10/15.2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
               >
                 <ResponsiveImage
                   src={rightOuter.src}

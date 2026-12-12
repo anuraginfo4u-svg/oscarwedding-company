@@ -548,6 +548,10 @@ export const MEDIA_DIMENSIONS: Record<string, MediaDimensions> = {
     "width": 1435,
     "height": 1800
   },
+  "/Couplesimg/kiss.png": {
+    "width": 720,
+    "height": 900
+  },
   "/Couplesimg/Nithin & Aleena/WED/01.jpg": {
     "width": 1200,
     "height": 1800

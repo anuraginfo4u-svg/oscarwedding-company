@@ -54,7 +54,7 @@ export function FeaturedWeddingFilmSection() {
               type="button"
               onClick={openFilm}
               aria-label="Play the featured Oscar Wedding Company film"
-              className="featured-wedding-film-frame group relative block w-full overflow-hidden bg-[#F1ECE7] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              className="featured-wedding-film-frame group relative block w-full overflow-hidden bg-[#FAF9F6] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
               <ResponsiveImage
                 src={FEATURED_FILM_POSTER}
@@ -79,7 +79,7 @@ export function FeaturedWeddingFilmSection() {
               </p>
               <h2
                 id="featured-wedding-film-title"
-                className="mt-3 font-silk font-extralight uppercase not-italic text-[24px] sm:text-[26px] lg:text-[25px] leading-[1.25] tracking-[0.12em] text-[#2B2A28]"
+                className="mt-3 font-silk font-extralight uppercase not-italic text-[30px] sm:text-[34px] lg:text-[36px] leading-[1.18] tracking-[0.1em] text-[#2B2A28]"
               >
                 A PROMISE TOLD IN
                 <span className="block">EVERY GLANCE</span>

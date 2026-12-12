@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
-import { GATHERED_IN_LOVE_PHOTOS, HERO_SLIDES, LITTLE_THINGS_PHOTOS, stepIndex, type PhotoItem } from '../utils/gallery';
-import { getResponsiveImageSrcSet } from '../utils/responsiveImages';
+import { HERO_SLIDES, stepIndex, type PhotoItem } from '../utils/gallery';
 import { ResponsiveImage } from './ResponsiveImage';
 
 const LEFT_NAV = [
@@ -13,29 +12,123 @@ const FILMS_NAV = { label: 'FILMS', href: '#films' };
 const CONTACT_NAV = { label: 'CONTACT', href: '#contact' };
 const RIGHT_NAV = [FILMS_NAV, CONTACT_NAV];
 
-const HERO_PHOTOS = [
-  { ...LITTLE_THINGS_PHOTOS[2], objectPosition: 'center 22%' },
-  { ...LITTLE_THINGS_PHOTOS[0], objectPosition: 'center 18%' },
-  GATHERED_IN_LOVE_PHOTOS[4],
-  { ...LITTLE_THINGS_PHOTOS[1], objectPosition: 'center 12%' },
+interface HeroSlide {
+  id: string;
+  fallbackSrc: string;
+  srcSet: string;
+  width: number;
+  height: number;
+  objectPosition: string;
+  heading: string;
+  subtitle: string;
+}
+
+const createHeroSrcSet = (name: string, widths: number[]) =>
+  widths.map((width) => `/Heroimages/${name}-${width}.webp ${width}w`).join(', ');
+
+const DESKTOP_HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'desktop-1',
+    fallbackSrc: '/Heroimages/desktop1.png',
+    srcSet: createHeroSrcSet('desktop1', [480, 960, 1600]),
+    width: 1672,
+    height: 941,
+    objectPosition: 'center center',
+    heading: '“Moments That Matter,,',
+    subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
+  },
+  {
+    id: 'desktop-2',
+    fallbackSrc: '/Heroimages/desktop2.png',
+    srcSet: createHeroSrcSet('desktop2', [480, 960, 1600]),
+    width: 1920,
+    height: 1080,
+    objectPosition: 'center center',
+    heading: 'Timeless Love',
+    subtitle: 'Two hearts. One promise.',
+  },
+  {
+    id: 'desktop-3',
+    fallbackSrc: '/Heroimages/desktop3.png',
+    srcSet: createHeroSrcSet('desktop3', [480, 960, 1600]),
+    width: 1671,
+    height: 941,
+    objectPosition: 'center center',
+    heading: 'Sacred Blessing',
+    subtitle: 'Family blesses their beginning.',
+  },
+  {
+    id: 'desktop-4',
+    fallbackSrc: '/Heroimages/desktop4.png',
+    srcSet: createHeroSrcSet('desktop4', [480, 960, 1600]),
+    width: 1672,
+    height: 941,
+    objectPosition: 'center center',
+    heading: 'Bridal Bloom',
+    subtitle: 'Quiet joy in bloom.',
+  },
+  {
+    id: 'desktop-5',
+    fallbackSrc: '/Heroimages/desktop5.png',
+    srcSet: createHeroSrcSet('desktop5', [480, 960, 1600]),
+    width: 1672,
+    height: 941,
+    objectPosition: 'center center',
+    heading: "' Her Smile '",
+    subtitle: 'Joy, beautifully unposed.',
+  },
 ];
 
-const HERO_CAPTIONS = [
+const MOBILE_HERO_SLIDES: HeroSlide[] = [
   {
-    heading: 'Stories of Love',
-    subtitle: 'WEDDINGS | PEOPLE | EMOTIONS',
+    id: 'mobile-1',
+    fallbackSrc: '/Heroimages/mobile1.png',
+    srcSet: createHeroSrcSet('mobile1', [480, 960, 1021]),
+    width: 1021,
+    height: 1280,
+    objectPosition: 'center 44%',
+    heading: '“ Moments That Matter ,,',
+    subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
   },
   {
-    heading: 'Garden, Together',
-    subtitle: 'A pause for two.',
+    id: 'mobile-2',
+    fallbackSrc: '/Heroimages/mobile2.png',
+    srcSet: createHeroSrcSet('mobile2', [480, 960, 1021]),
+    width: 1021,
+    height: 1280,
+    objectPosition: 'center 42%',
+    heading: 'Timeless Love',
+    subtitle: 'Two hearts. One promise.',
   },
   {
-    heading: 'By the Tide',
-    subtitle: 'A moment with the tide.',
+    id: 'mobile-3',
+    fallbackSrc: '/Heroimages/mobile3.png',
+    srcSet: createHeroSrcSet('mobile3', [480, 720]),
+    width: 720,
+    height: 903,
+    objectPosition: 'center 48%',
+    heading: 'Sacred Blessing',
+    subtitle: 'Family blesses their beginning.',
   },
   {
-    heading: 'Laughter, Unposed',
-    subtitle: 'Caught in a grin.',
+    id: 'mobile-4',
+    fallbackSrc: '/Heroimages/mobile4.png',
+    srcSet: createHeroSrcSet('mobile4', [480, 960, 1200]),
+    width: 1200,
+    height: 1800,
+    objectPosition: 'center 38%',
+    heading: 'Bridal Bloom',
+    subtitle: 'Quiet joy in bloom.',
+  },
+  {
+    id: 'mobile-5',
+    fallbackSrc: '/Heroimages/desktop5.png',
+    srcSet: createHeroSrcSet('desktop5', [480, 960, 1600]),
+    width: 1672,
+    height: 941,
+    objectPosition: 'center center',
+    heading: "' Her Smile '",
+    subtitle: 'Joy, beautifully unposed.',
   },
 ];
 
@@ -45,20 +138,34 @@ const HERO_AUTOPLAY_INTERVAL_MS = 7000;
 export function HeroSection() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [displayedSlideIndex, setDisplayedSlideIndex] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    window.matchMedia('(min-width: 1024px)').matches,
+  );
   const touchStartX = useRef<number | null>(null);
   const heroFrameRef = useRef<HTMLDivElement>(null);
-  const activePhoto = HERO_PHOTOS[activeSlideIndex] ?? HERO_PHOTOS[0];
-  const activeCaption = HERO_CAPTIONS[activeSlideIndex] ?? HERO_CAPTIONS[0];
+  const heroSlides = isDesktop ? DESKTOP_HERO_SLIDES : MOBILE_HERO_SLIDES;
+  const activeSlide = heroSlides[activeSlideIndex] ?? heroSlides[0];
+  const displayedSlide = heroSlides[displayedSlideIndex] ?? heroSlides[0];
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+    const handleDesktopChange = () => setIsDesktop(desktopMedia.matches);
+    desktopMedia.addEventListener('change', handleDesktopChange);
+    return () => desktopMedia.removeEventListener('change', handleDesktopChange);
+  }, []);
+
+  useEffect(() => {
+    setActiveSlideIndex((prev) => Math.min(prev, heroSlides.length - 1));
+    setDisplayedSlideIndex((prev) => Math.min(prev, heroSlides.length - 1));
+  }, [heroSlides.length]);
 
   useEffect(() => {
     let cancelled = false;
     const image = new Image();
-    const photo = HERO_PHOTOS[activeSlideIndex] ?? HERO_PHOTOS[0];
     image.decoding = 'async';
     image.sizes = '100vw';
-    const srcSet = getResponsiveImageSrcSet(photo.src);
-    if (srcSet) image.srcset = srcSet;
-    image.src = photo.src;
+    image.srcset = activeSlide.srcSet;
+    image.src = activeSlide.fallbackSrc;
 
     void image.decode().then(
       () => {
@@ -72,17 +179,17 @@ export function HeroSection() {
     return () => {
       cancelled = true;
     };
-  }, [activeSlideIndex]);
+  }, [activeSlide, activeSlideIndex]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const intervalId = window.setInterval(() => {
-      setActiveSlideIndex((prev) => stepIndex(prev, 1, HERO_PHOTOS.length));
+      setActiveSlideIndex((prev) => stepIndex(prev, 1, heroSlides.length));
     }, HERO_AUTOPLAY_INTERVAL_MS);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [heroSlides.length]);
 
   useEffect(() => {
     const frame = heroFrameRef.current;
@@ -134,11 +241,11 @@ export function HeroSection() {
   }, []);
 
   const handlePrevSlide = () => {
-    setActiveSlideIndex((prev) => stepIndex(prev, -1, HERO_PHOTOS.length));
+    setActiveSlideIndex((prev) => stepIndex(prev, -1, heroSlides.length));
   };
 
   const handleNextSlide = () => {
-    setActiveSlideIndex((prev) => stepIndex(prev, 1, HERO_PHOTOS.length));
+    setActiveSlideIndex((prev) => stepIndex(prev, 1, heroSlides.length));
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
@@ -155,8 +262,6 @@ export function HeroSection() {
     }
     touchStartX.current = null;
   };
-  const displayedPhoto = HERO_PHOTOS[displayedSlideIndex] ?? HERO_PHOTOS[0];
-
   return (
     <section
       id="home"
@@ -165,18 +270,33 @@ export function HeroSection() {
       onTouchEnd={handleTouchEnd}
     >
       <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 origin-center will-change-transform">
-        <ResponsiveImage
-          key={displayedPhoto.id}
-          src={displayedPhoto.src}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          fetchPriority={displayedSlideIndex === 0 ? 'high' : 'auto'}
-          decoding="async"
-          sizes="100vw"
-          style={{ objectPosition: displayedPhoto.objectPosition ?? 'center center' }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover animate-hero-fade"
-        />
+        <picture key={displayedSlide.id} className="contents">
+          <source
+            media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
+            type="image/webp"
+            srcSet={displayedSlide.srcSet}
+            sizes="100vw"
+          />
+          <img
+            src={displayedSlide.fallbackSrc}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            fetchPriority={displayedSlideIndex === 0 ? 'high' : 'auto'}
+            decoding="async"
+            sizes="100vw"
+            width={displayedSlide.width}
+            height={displayedSlide.height}
+            style={{
+              objectPosition: displayedSlide.objectPosition,
+              filter:
+                displayedSlide.id === 'desktop-5' || displayedSlide.id === 'mobile-5'
+                  ? 'grayscale(1)'
+                  : undefined,
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover animate-hero-fade"
+          />
+        </picture>
       </div>
       <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" aria-hidden="true" />
 
@@ -272,38 +392,22 @@ export function HeroSection() {
         </div>
       </header>
 
-      <div className="pointer-events-none absolute inset-x-5 top-[68%] z-10 text-center sm:inset-x-16 md:top-1/2">
+      <div className="pointer-events-none absolute inset-x-5 top-[68%] z-10 text-center max-h-[700px]:top-[60%] sm:inset-x-16 sm:top-[68%] md:top-1/2">
         <div className="pointer-events-auto mx-auto flex max-w-5xl flex-col items-center">
           <h1
-            key={activePhoto.id}
+            key={activeSlide.id}
             className="relative -translate-y-1/2 animate-hero-fade font-silk text-[clamp(2.6rem,11vw,3.1rem)] font-extralight leading-[0.98] tracking-[-0.025em] text-white md:text-[63px]"
           >
-            {activeCaption.heading}
-            {activeSlideIndex === 2 && (
-              <>
-                <span
-                  className="absolute -left-[0.7em] top-1/2 -translate-y-1/2 font-serif text-[0.7em] leading-none"
-                  aria-hidden="true"
-                >
-                  ‘
-                </span>
-                <span
-                  className="absolute -right-[0.7em] top-1/2 -translate-y-1/2 font-serif text-[0.7em] leading-none"
-                  aria-hidden="true"
-                >
-                  ’
-                </span>
-              </>
-            )}
+            {activeSlide.heading}
           </h1>
           <p className={`mt-6 hidden max-w-2xl font-sans text-[9px] font-medium tracking-[0.12em] text-white sm:mt-7 sm:block sm:text-[11px] sm:tracking-[0.18em] lg:-mt-6 ${
             activeSlideIndex === 0 ? 'uppercase tracking-[0.2em] sm:tracking-[0.28em]' : 'leading-relaxed'
           }`}>
-            {activeCaption.subtitle}
+            {activeSlide.subtitle}
           </p>
           <a
             href="#stories"
-            className="mt-8 hidden min-h-12 items-center justify-center border border-white/80 px-6 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:px-9 sm:text-[11px] sm:tracking-[0.24em] lg:hidden"
+            className="mt-8 hidden h-12 w-[200px] max-w-[calc(100vw-2rem)] shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:text-[10px] sm:tracking-[0.2em] lg:hidden"
           >
             Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
           </a>
@@ -314,12 +418,12 @@ export function HeroSection() {
         <p className={`font-sans text-[11px] font-medium tracking-[0.12em] text-white ${
           activeSlideIndex === 0 ? 'uppercase tracking-[0.2em]' : 'leading-relaxed'
         }`}>
-          {activeCaption.subtitle}
+          {activeSlide.subtitle}
         </p>
       </div>
       <a
         href="#stories"
-        className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)_+_5rem)] left-1/2 z-10 inline-flex min-h-12 -translate-x-1/2 items-center justify-center border border-white/80 px-6 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
+        className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)_+_5rem)] left-1/2 z-10 inline-flex h-12 w-[200px] max-w-[calc(100vw-2rem)] -translate-x-1/2 shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
       >
         Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
       </a>
@@ -350,7 +454,7 @@ export function HeroSection() {
       >
         <a
           href="#stories"
-          className="pointer-events-auto mb-4 inline-flex min-h-10 w-[200px] items-center justify-center whitespace-nowrap border border-white/80 px-6 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="pointer-events-auto mb-4 inline-flex h-12 w-[200px] shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
         </a>
@@ -371,7 +475,7 @@ export function HeroSection() {
             </svg>
           </button>
           <span className="min-w-[64px] text-center font-sans text-[10px] font-medium tracking-[0.18em]" aria-live="polite">
-            {String(activeSlideIndex + 1).padStart(2, '0')} / {String(HERO_PHOTOS.length).padStart(2, '0')}
+            {String(activeSlideIndex + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
           </span>
           <button
             type="button"
@@ -391,12 +495,12 @@ export function HeroSection() {
         role="group"
         aria-label="Hero slide progress"
       >
-        {HERO_PHOTOS.map((photo, index) => (
+        {heroSlides.map((slide, index) => (
           <button
-            key={photo.id}
+            key={slide.id}
             type="button"
             onClick={() => setActiveSlideIndex(index)}
-            aria-label={`Show slide ${index + 1} of ${HERO_PHOTOS.length}`}
+            aria-label={`Show slide ${index + 1} of ${heroSlides.length}`}
             aria-current={index === activeSlideIndex ? 'true' : undefined}
             className="group flex h-5 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >

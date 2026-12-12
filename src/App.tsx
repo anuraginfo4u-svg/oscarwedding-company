@@ -243,13 +243,8 @@ export default function App() {
         <PinnedInterludeSection />
         <PhotographyFilmsSection
           spreadIndex={spreadIndex}
-          onPrevSpread={() =>
-            setSpreadIndex((prev) => stepIndex(prev, -1, COLLAGE_SPREADS.length))
-          }
-          onNextSpread={() =>
-            setSpreadIndex((prev) => stepIndex(prev, 1, COLLAGE_SPREADS.length))
-          }
           onSelectPhoto={handleSelectPhoto}
+          onOpenInquiry={() => setInquiryOpen(true)}
         />
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />

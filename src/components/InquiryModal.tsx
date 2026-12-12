@@ -110,14 +110,14 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
       onKeyDown={handleDialogKeyDown}
     >
       <div
-        className={`relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto border border-[#E8E2DA] bg-[#FFFFFF] p-6 font-sans text-[#2B2A28] transition-transform duration-200 sm:max-h-[90vh] sm:p-10 ${
+        className={`relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto border border-[#E8E2DA] bg-[#FAF9F6] p-6 font-sans text-[#2B2A28] transition-transform duration-200 sm:max-h-[90vh] sm:p-10 ${
           isClosing ? 'translate-y-2' : 'translate-y-0'
         }`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-sans font-medium uppercase tracking-[0.24em] text-[#77736D]">
+            <p className="text-[10px] font-sans font-medium uppercase tracking-[0.24em] text-[#2B2A28]">
               OSCAR WEDDING COMPANY
             </p>
             <h2
@@ -149,7 +149,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             className={`border-b-2 px-3 py-3 text-[12px] font-sans font-medium tracking-[0.04em] transition-colors ${
               activeTab === 'contact'
                 ? 'border-[#A8927B] text-[#2B2A28]'
-                : 'border-transparent text-[#77736D] hover:text-[#2B2A28]'
+                : 'border-transparent text-[#2B2A28] hover:text-[#2B2A28]'
             }`}
           >
             Contact us
@@ -164,7 +164,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             className={`border-b-2 px-3 py-3 text-[12px] font-sans font-medium tracking-[0.04em] transition-colors ${
               activeTab === 'enquire'
                 ? 'border-[#A8927B] text-[#2B2A28]'
-                : 'border-transparent text-[#77736D] hover:text-[#2B2A28]'
+                : 'border-transparent text-[#2B2A28] hover:text-[#2B2A28]'
             }`}
           >
             Enquire
@@ -180,12 +180,12 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                 aria-label={`Call Oscar Wedding Company at ${phone.display}`}
                 className="group flex items-center gap-4 py-4 first:pt-1"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#E8E2DA]">
                   <Phone className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Call Us</span>
-                  <span className="mt-0.5 block font-sans text-[13px] text-[#77736D]">{phone.display}</span>
+                  <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">{phone.display}</span>
                 </span>
               </a>
             ))}
@@ -195,7 +195,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               rel="noopener noreferrer"
               className="group flex items-center gap-4 py-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#E8E2DA]">
                 <span
                   aria-hidden="true"
                   className="h-4 w-4 bg-current"
@@ -211,7 +211,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               </span>
               <span>
                 <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">WhatsApp</span>
-                <span className="mt-0.5 block font-sans text-[13px] text-[#77736D]">Chat about your wedding</span>
+                <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">Chat about your wedding</span>
               </span>
             </a>
             <a
@@ -220,12 +220,12 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               rel="noopener noreferrer"
               className="group flex items-center gap-4 py-4 last:pb-1"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#F1ECE7]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8E2DA] text-[#A8927B] transition-colors group-hover:bg-[#E8E2DA]">
                 <Instagram className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
               </span>
               <span>
                 <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Instagram</span>
-                <span className="mt-0.5 block font-sans text-[13px] text-[#77736D]">Visit our studio profile</span>
+                <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">Visit our studio profile</span>
               </span>
             </a>
           </div>
@@ -235,7 +235,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               <div>
                 <label
                   htmlFor="inquiry-date"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#77736D]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
                 >
                   Wedding / event date
                 </label>
@@ -251,7 +251,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               <div>
                 <label
                   htmlFor="inquiry-budget"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#77736D]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
                 >
                   Budget
                 </label>
@@ -268,7 +268,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               <div>
                 <label
                   htmlFor="inquiry-celebration"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#77736D]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
                 >
                   About your celebration
                 </label>

@@ -57,7 +57,7 @@ export function PinnedInterludeSection() {
       <div
         ref={bannerRef}
         data-testid="interlude-sticky-frame"
-        className="relative w-full h-full overflow-hidden bg-[#FAF9F6]"
+        className="relative w-full h-full overflow-hidden bg-[#F1ECE7]"
       >
         <ResponsiveImage
           ref={imgRef}

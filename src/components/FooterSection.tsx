@@ -72,7 +72,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
           {/* Column 2: Vertical Divider + Brand Message */}
           <div className="lg:col-span-4 lg:border-l lg:border-[#FAF9F6]/20 lg:pl-10">
-            <h2 className="whitespace-normal text-center font-tenor font-normal not-italic text-[20px] leading-[1.08] text-[#FAF9F6] md:text-[20px] lg:text-[clamp(18px,1.5vw,24px)]">
+            <h2 className="footer-story-heading whitespace-normal text-center font-tenor font-normal not-italic text-[20px] leading-[1.08] text-white md:text-[20px] lg:text-[clamp(18px,1.5vw,24px)]">
               <span className="block whitespace-nowrap">LET OSCAR BE PART</span>
               <span className="block whitespace-nowrap">OF YOUR STORY.</span>
             </h2>
