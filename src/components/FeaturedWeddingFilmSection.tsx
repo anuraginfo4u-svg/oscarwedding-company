@@ -75,22 +75,23 @@ export function FeaturedWeddingFilmSection() {
 
             <div className="lg:pl-2">
               <p className="font-subheading text-[10px] md:text-[11px] font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
-                FEATURED WEDDING FILM
+                FEATURED WEDDING FILM · OSCAR STORIES
               </p>
               <h2
                 id="featured-wedding-film-title"
-                className="mt-3 font-silk font-extralight uppercase not-italic text-[30px] sm:text-[34px] lg:text-[36px] leading-[1.18] tracking-[0.1em] text-[#2B2A28]"
+                className="featured-wedding-film-heading mt-3 font-silk uppercase not-italic text-[24px] sm:text-[34px] lg:text-[36px] leading-[1.18] tracking-[0.08em] text-[#2B2A28]"
               >
-                A PROMISE TOLD IN
-                <span className="block">EVERY GLANCE</span>
+                <span className="block whitespace-nowrap">TWO SOULS, ONE JOURNEY,</span>
+                <span className="block whitespace-nowrap">A BEAUTIFUL BEGINNING</span>
               </h2>
               <p className="mt-6 max-w-[550px] font-sans text-[14px] sm:text-[15px] leading-[1.72] text-[#77736D] text-justify [text-align-last:left] [hyphens:auto]">
-                A celebration of two lives finding rhythm together, held in the laughter of
-                family, the quiet anticipation and the moments that become memories. From the
-                first shared glance to the warmth of loved ones gathered close.
+                A wedding unfolds through the smallest, most honest moments: a knowing look,
+                a room alive with laughter and the quiet certainty of two people stepping
+                into a shared future.
               </p>
               <p className="mt-5 max-w-[550px] font-sans text-[14px] sm:text-[15px] leading-[1.72] text-[#77736D] text-justify [text-align-last:left] [hyphens:auto]">
-                Every frame keeps their day honest, joyful and unmistakably theirs.
+                From the earliest preparations to the final celebration, each scene carries
+                the warmth of family and the beauty of a love that feels entirely its own.
               </p>
             </div>
           </div>

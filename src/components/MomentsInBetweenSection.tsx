@@ -80,7 +80,7 @@ export function MomentsInBetweenSection({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div className="relative z-10 w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Centered Header */}
         <Reveal className="text-center max-w-[780px] mx-auto mb-5 sm:mb-6 md:mb-7">
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
@@ -93,7 +93,7 @@ export function MomentsInBetweenSection({
 
         {/* Symmetric 3-Zone Editorial Layout — Media Perfectly Centered */}
         <Reveal delayMs={80}>
-          <div className="grid grid-cols-1 xl:grid-cols-[1fr_minmax(0,740px)_1fr] items-center gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-[1fr_minmax(0,900px)_1fr] items-center gap-6">
             {/* Left Short Paragraph + Thin Line */}
             <div className="flex flex-col justify-center items-center xl:items-start text-center xl:text-left xl:pb-24 xl:translate-y-6">
               <p className="font-sans font-normal text-[13px] leading-[1.72] text-[#2B2A28]/90 max-w-[340px] xl:max-w-[186px]">
@@ -104,7 +104,7 @@ export function MomentsInBetweenSection({
             </div>
 
             {/* Perfectly Centered Responsive Cinematic YouTube Video */}
-            <div className="w-full max-w-[740px] mx-auto">
+            <div className="w-full max-w-[900px] mx-auto">
               <div className="relative w-full aspect-video overflow-hidden bg-[#F1ECE7]">
                 <iframe
                   ref={videoRef}

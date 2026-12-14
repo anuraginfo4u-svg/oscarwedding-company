@@ -10,8 +10,12 @@ import { GatheredSection } from './components/GatheredSection';
 import { HERO_PHOTO, HeroSection } from './components/HeroSection';
 import { IntroLoader } from './components/IntroLoader';
 import { InstagramSection } from './components/InstagramSection';
+import { LocationsPage } from './components/LocationsPage';
 import { MOMENTS_BRIDE_PHOTO, MomentsInBetweenSection } from './components/MomentsInBetweenSection';
-import { PhotographyFilmsSection } from './components/PhotographyFilmsSection';
+import {
+  BEAUTY_IN_BETWEEN_PHOTOS,
+  PhotographyFilmsSection,
+} from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
 import { COUPLE_STORIES, getCoupleStoryFromPath } from './utils/coupleStories';
@@ -34,14 +38,24 @@ const InquiryModal = lazy(() =>
 const LightboxModal = lazy(() =>
   import('./components/LightboxModal').then((module) => ({ default: module.LightboxModal })),
 );
+const BeautyStoriesPage = lazy(() =>
+  import('./components/BeautyStoriesPage').then((module) => ({ default: module.BeautyStoriesPage })),
+);
 
 export default function App() {
-  const [spreadIndex, setSpreadIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeStory, setActiveStory] = useState(() =>
     getCoupleStoryFromPath(window.location.pathname),
   );
+  const [isBeautyStoriesPage, setIsBeautyStoriesPage] = useState(
+    () => window.location.pathname === '/beauty-stories',
+  );
+  const [isLocationsPage, setIsLocationsPage] = useState(
+    () => window.location.pathname === '/locations',
+  );
   const storyScrollPosition = useRef<{ x: number; y: number } | null>(null);
+  const beautyScrollPosition = useRef<{ x: number; y: number } | null>(null);
+  const shouldRestoreBeautyPosition = useRef(false);
   const shouldScrollToStories = useRef(false);
   const shouldPlayIntro = useRef(!activeStory);
   const [inquiryOpen, setInquiryOpen] = useState(false);
@@ -67,6 +81,27 @@ export default function App() {
     setActiveStory(story);
   }, []);
 
+  const openBeautyStories = useCallback(() => {
+    shouldPlayIntro.current = false;
+    beautyScrollPosition.current = { x: window.scrollX, y: window.scrollY };
+    window.history.pushState(
+      { beautyScrollPosition: beautyScrollPosition.current },
+      '',
+      '/beauty-stories',
+    );
+    setIsBeautyStoriesPage(true);
+  }, []);
+
+  const backFromBeautyStories = useCallback(() => {
+    shouldRestoreBeautyPosition.current = true;
+    window.history.replaceState(
+      { beautyScrollPosition: beautyScrollPosition.current },
+      '',
+      '/',
+    );
+    setIsBeautyStoriesPage(false);
+  }, []);
+
   const backToStories = useCallback(() => {
     window.history.replaceState(
       { storyScrollPosition: storyScrollPosition.current },
@@ -80,6 +115,11 @@ export default function App() {
   useEffect(() => {
     const handlePopState = () => {
       const story = getCoupleStoryFromPath(window.location.pathname);
+      setIsLocationsPage(window.location.pathname === '/locations');
+      setIsBeautyStoriesPage(window.location.pathname === '/beauty-stories');
+      if (window.location.pathname !== '/beauty-stories' && beautyScrollPosition.current) {
+        shouldRestoreBeautyPosition.current = true;
+      }
       const savedPosition = window.history.state?.storyScrollPosition as
         | { x: number; y: number }
         | null
@@ -98,6 +138,33 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
+    if (isBeautyStoriesPage) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    if (shouldRestoreBeautyPosition.current && beautyScrollPosition.current) {
+      const scrollPosition = beautyScrollPosition.current;
+      shouldRestoreBeautyPosition.current = false;
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ left: scrollPosition.x, top: scrollPosition.y, behavior: 'auto' });
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ left: scrollPosition.x, top: scrollPosition.y, behavior: 'auto' });
+        });
+      });
+      return;
+    }
+
+    if (isLocationsPage) {
+      const hashTarget = window.location.hash.slice(1);
+      if (hashTarget) {
+        document.getElementById(hashTarget)?.scrollIntoView({ behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      return;
+    }
+
     if (activeStory) {
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
@@ -117,16 +184,32 @@ export default function App() {
       shouldScrollToStories.current = false;
       document.getElementById('stories')?.scrollIntoView({ behavior: 'auto' });
     }
-  }, [activeStory]);
+  }, [activeStory, isBeautyStoriesPage, isLocationsPage]);
 
   useEffect(() => {
+    if (isBeautyStoriesPage) {
+      const previousTitle = document.title;
+      document.title = 'Beauty in Between | Oscar Wedding Company';
+      return () => {
+        document.title = previousTitle;
+      };
+    }
+
+    if (isLocationsPage) {
+      const previousTitle = document.title;
+      document.title = 'Locations | Oscar Wedding Company';
+      return () => {
+        document.title = previousTitle;
+      };
+    }
+
     if (!activeStory) return;
     const previousTitle = document.title;
     document.title = `${activeStory.name} | Oscar Wedding Company`;
     return () => {
       document.title = previousTitle;
     };
-  }, [activeStory]);
+  }, [activeStory, isBeautyStoriesPage, isLocationsPage]);
 
   useEffect(() => {
     const footer = document.getElementById('contact');
@@ -172,6 +255,7 @@ export default function App() {
       ]),
       MOMENTS_BRIDE_PHOTO,
       ...INSTAGRAM_FEED_PHOTOS,
+      ...BEAUTY_IN_BETWEEN_PHOTOS,
     ];
     return combined.filter((item) => {
       if (seen.has(item.src)) return false;
@@ -188,6 +272,40 @@ export default function App() {
   const handleExploreMore = () => {
     openCoupleStory(COUPLE_STORIES[0]);
   };
+
+  if (isBeautyStoriesPage) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+        <CursorFollower />
+        <Suspense fallback={null}>
+          <BeautyStoriesPage
+            onSelectPhoto={handleSelectPhoto}
+            onOpenInquiry={() => setInquiryOpen(true)}
+            onBack={backFromBeautyStories}
+          />
+        </Suspense>
+        {inquiryOpen && (
+          <Suspense fallback={null}>
+            <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+
+  if (isLocationsPage) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+        <CursorFollower />
+        <LocationsPage onOpenInquiry={() => setInquiryOpen(true)} />
+        {inquiryOpen && (
+          <Suspense fallback={null}>
+            <InquiryModal isOpen={inquiryOpen} onClose={closeInquiry} />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
 
   if (activeStory) {
     return (
@@ -242,9 +360,8 @@ export default function App() {
         </section>
         <PinnedInterludeSection />
         <PhotographyFilmsSection
-          spreadIndex={spreadIndex}
           onSelectPhoto={handleSelectPhoto}
-          onOpenInquiry={() => setInquiryOpen(true)}
+          onExploreStories={openBeautyStories}
         />
         <MomentsInBetweenSection onSelectPhoto={handleSelectPhoto} />
         <TheLittleThingsSection onSelectPhoto={handleSelectPhoto} />

@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { HERO_SLIDES, stepIndex, type PhotoItem } from '../utils/gallery';
 import { ResponsiveImage } from './ResponsiveImage';
@@ -7,15 +8,22 @@ const LEFT_NAV = [
   { label: 'ABOUT US', href: '#about' },
 ];
 
+const LOCATIONS_NAV = { label: 'LOCATIONS', href: '/locations' };
 const PHOTOS_NAV = { label: 'PHOTOS', href: '#stories' };
 const FILMS_NAV = { label: 'FILMS', href: '#films' };
 const CONTACT_NAV = { label: 'CONTACT', href: '#contact' };
-const RIGHT_NAV = [FILMS_NAV, CONTACT_NAV];
+const RIGHT_NAV = [PHOTOS_NAV, FILMS_NAV, CONTACT_NAV];
+const LOCATION_CITIES = [
+  { label: 'Kerala', href: '/locations#kerala' },
+  { label: 'Bengaluru', href: '/locations#bengaluru' },
+  { label: 'Tamil Nadu', href: '/locations#tamil-nadu' },
+];
 
 interface HeroSlide {
   id: string;
   fallbackSrc: string;
   srcSet: string;
+  sourceType?: 'image/png' | 'image/webp';
   width: number;
   height: number;
   objectPosition: string;
@@ -34,13 +42,14 @@ const DESKTOP_HERO_SLIDES: HeroSlide[] = [
     width: 1672,
     height: 941,
     objectPosition: 'center center',
-    heading: '“Moments That Matter,,',
+    heading: "' Forever Framed ,",
     subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
   },
   {
     id: 'desktop-2',
-    fallbackSrc: '/Heroimages/desktop2.png',
-    srcSet: createHeroSrcSet('desktop2', [480, 960, 1600]),
+    fallbackSrc: '/Heroimages/desktop2updated.png',
+    srcSet: '/Heroimages/desktop2updated.png 1920w',
+    sourceType: 'image/png',
     width: 1920,
     height: 1080,
     objectPosition: 'center center',
@@ -87,7 +96,7 @@ const MOBILE_HERO_SLIDES: HeroSlide[] = [
     width: 1021,
     height: 1280,
     objectPosition: 'center 44%',
-    heading: '“ Moments That Matter ,,',
+    heading: "' Forever Framed '",
     subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
   },
   {
@@ -141,8 +150,10 @@ export function HeroSection() {
   const [isDesktop, setIsDesktop] = useState(() =>
     window.matchMedia('(min-width: 1024px)').matches,
   );
+  const [locationsOpen, setLocationsOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const heroFrameRef = useRef<HTMLDivElement>(null);
+  const locationsMenuRef = useRef<HTMLDivElement>(null);
   const heroSlides = isDesktop ? DESKTOP_HERO_SLIDES : MOBILE_HERO_SLIDES;
   const activeSlide = heroSlides[activeSlideIndex] ?? heroSlides[0];
   const displayedSlide = heroSlides[displayedSlideIndex] ?? heroSlides[0];
@@ -152,6 +163,24 @@ export function HeroSection() {
     const handleDesktopChange = () => setIsDesktop(desktopMedia.matches);
     desktopMedia.addEventListener('change', handleDesktopChange);
     return () => desktopMedia.removeEventListener('change', handleDesktopChange);
+  }, []);
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!locationsMenuRef.current?.contains(event.target as Node)) {
+        setLocationsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLocationsOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -273,7 +302,7 @@ export function HeroSection() {
         <picture key={displayedSlide.id} className="contents">
           <source
             media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
-            type="image/webp"
+            type={displayedSlide.sourceType ?? 'image/webp'}
             srcSet={displayedSlide.srcSet}
             sizes="100vw"
           />
@@ -315,12 +344,39 @@ export function HeroSection() {
                 {item.label}
               </a>
             ))}
-            <span
-              aria-hidden="true"
-              className="invisible whitespace-nowrap py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] lg:text-xs"
-            >
-              {PHOTOS_NAV.label}
-            </span>
+            <div ref={locationsMenuRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={locationsOpen}
+                aria-haspopup="menu"
+                onClick={() => setLocationsOpen((open) => !open)}
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-xs"
+              >
+                {LOCATIONS_NAV.label}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 stroke-[1.5] transition-transform ${locationsOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {locationsOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-1/2 top-full mt-1 min-w-[150px] -translate-x-1/2 border border-white/20 bg-[#2B2A28]/95 px-2 py-2 shadow-lg backdrop-blur-sm"
+                >
+                  {LOCATION_CITIES.map((item) => (
+                    <a
+                      key={item.label}
+                      role="menuitem"
+                      href={item.href}
+                      onClick={() => setLocationsOpen(false)}
+                      className="block whitespace-nowrap px-3 py-2 text-left font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="relative flex justify-center">
@@ -338,29 +394,19 @@ export function HeroSection() {
                 className="h-auto w-[190px] object-contain brightness-0 invert lg:w-[220px]"
               />
             </a>
-            <a
-              href={PHOTOS_NAV.href}
-              className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap py-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-xs"
-            >
-              {PHOTOS_NAV.label}
-            </a>
           </div>
 
-          <div className="flex items-center justify-end pr-16">
-            <a
-              href={CONTACT_NAV.href}
-              className="whitespace-nowrap py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-xs"
-            >
-              {CONTACT_NAV.label}
-            </a>
+          <div className="flex items-center justify-between gap-5">
+            {RIGHT_NAV.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="whitespace-nowrap py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-xs"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
-
-          <a
-            href={FILMS_NAV.href}
-            className="absolute left-[73%] top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-xs"
-          >
-            {FILMS_NAV.label}
-          </a>
         </nav>
 
         <div className="flex flex-col items-center md:hidden">
@@ -378,16 +424,55 @@ export function HeroSection() {
               className="h-auto w-[150px] object-contain brightness-0 invert"
             />
           </a>
-          <nav aria-label="Primary navigation" className="mt-4 flex w-full items-center justify-center gap-x-4">
-            {[...LEFT_NAV, PHOTOS_NAV, ...RIGHT_NAV].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="whitespace-nowrap py-2 font-sans text-[8px] font-medium uppercase tracking-[0.12em] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[380px]:text-[9px] min-[380px]:tracking-[0.15em]"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav
+            aria-label="Primary navigation"
+            className="mt-4 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-4"
+          >
+            {[...LEFT_NAV, LOCATIONS_NAV, ...RIGHT_NAV].map((item) =>
+              item.label === LOCATIONS_NAV.label ? (
+                <div key={item.label} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={locationsOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setLocationsOpen((open) => !open)}
+                    className="inline-flex min-h-8 items-center gap-1 whitespace-nowrap py-2 font-sans text-[8px] font-medium uppercase tracking-[0.12em] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[380px]:text-[9px] min-[380px]:tracking-[0.15em]"
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`h-3 w-3 stroke-[1.5] transition-transform ${locationsOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {locationsOpen && (
+                    <div
+                      role="menu"
+                      className="absolute left-1/2 top-full z-30 mt-1 min-w-[140px] -translate-x-1/2 border border-white/20 bg-[#2B2A28]/95 px-2 py-2"
+                    >
+                      {LOCATION_CITIES.map((city) => (
+                        <a
+                          key={city.label}
+                          role="menuitem"
+                          href={city.href}
+                          onClick={() => setLocationsOpen(false)}
+                          className="block px-3 py-2 text-left font-sans text-[9px] font-medium uppercase tracking-[0.14em] text-white hover:bg-white/10"
+                        >
+                          {city.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="whitespace-nowrap py-2 font-sans text-[8px] font-medium uppercase tracking-[0.12em] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[380px]:text-[9px] min-[380px]:tracking-[0.15em]"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
           </nav>
         </div>
       </header>
@@ -434,7 +519,7 @@ export function HeroSection() {
         aria-label="Previous hero slide"
         className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] left-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:hidden"
       >
-        <svg className="h-[12px] w-12 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <svg className="h-[12px] w-9 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d="M35 7H2M2 7l6-6M2 7l6 6" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </button>
@@ -444,7 +529,7 @@ export function HeroSection() {
         aria-label="Next hero slide"
         className="absolute bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] right-3 z-20 inline-flex h-12 w-12 items-center justify-center text-white transition-opacity hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-7 md:bottom-auto md:top-1/2 md:-translate-y-1/2 lg:hidden"
       >
-        <svg className="h-[12px] w-12 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <svg className="h-[12px] w-9 sm:h-[14px] sm:w-9" viewBox="0 0 36 14" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d="M1 7h33M34 7l-6-6m6 6-6 6" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </button>

@@ -28,7 +28,7 @@ export const ABOUT_ARCH_PHOTO: PhotoItem = {
 export function AboutSection({ onSelectPhoto }: AboutSectionProps) {
   return (
     <section id="about" className="bg-[#F7F5F2] text-[#2B2A28] py-14 sm:py-20 md:py-24 lg:py-28">
-      <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:max-w-[1440px] lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           {/* Left 7 Columns: Headline + Asymmetric Bottom Couple & Copy */}
           <div className="lg:col-span-7">

@@ -147,13 +147,18 @@ test('The Little Things defines exactly 4 distinct local wedding photographs', (
   assert.equal(LITTLE_THINGS_PHOTOS.length, 4);
   assert.deepEqual(
     LITTLE_THINGS_PHOTOS.map((item) => item.src),
-    ['/images/M1.png', '/images/M2.png', '/images/M3.png', '/images/M4.png']
+    [
+      '/morethanimages/image.png',
+      '/morethanimages/image copy.png',
+      '/morethanimages/image copy 2.png',
+      '/morethanimages/image copy 3.png',
+    ]
   );
   assert.equal(LITTLE_THINGS_CENTER_PHOTO.src, '/images/kissend.png');
   const uniqueIds = new Set(LITTLE_THINGS_PHOTOS.map((item) => item.id));
   assert.equal(uniqueIds.size, 4);
   for (const item of LITTLE_THINGS_PHOTOS) {
-    assert.ok(item.src.startsWith('/images/'));
+    assert.ok(item.src.startsWith('/morethanimages/'));
     assert.ok(item.alt.trim().length > 0);
   }
   assert.equal(new Set(LITTLE_THINGS_PHOTOS.map((item) => item.src)).size, LITTLE_THINGS_PHOTOS.length);

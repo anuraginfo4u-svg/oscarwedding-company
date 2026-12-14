@@ -563,3 +563,17 @@ MIT License, Copyright (c) Jhey - https://twitter.com/jh3yy/status/1639001228985
   color: #322424 !important;
   font-weight: 560 !important;
 }
+
+.featured-wedding-film-heading {
+  font-weight: 560 !important;
+}
+
+.beauty-in-between-heading {
+  font-weight: 400 !important;
+}
+
+@media (min-width: 1024px) {
+  .beauty-in-between-heading {
+    font-weight: 200 !important;
+  }
+}

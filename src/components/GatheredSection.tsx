@@ -68,7 +68,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
       id="stories"
       className="bg-[#FFFFFF] text-[#2B2A28] py-10 sm:py-14 md:py-16 lg:py-20"
     >
-      <div className="w-full max-w-[1320px] mx-auto px-0 sm:px-5 md:px-6 lg:px-8">
+      <div className="w-full max-w-[1320px] mx-auto px-0 sm:px-5 md:px-6 lg:max-w-none lg:px-10 xl:px-12">
         {/* Centered Header */}
         <Reveal className="text-center max-w-[660px] mx-auto px-6 sm:px-0 mb-8 sm:mb-8 lg:mb-10">
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
