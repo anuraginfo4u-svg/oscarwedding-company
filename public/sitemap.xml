@@ -2,8 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://oscarweddingcompany.com/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/locations</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/beauty-stories</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/albin-thara</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/delvin-denina</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/dev-harani</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/jibin-lizabeth</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/nithin-aleena</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/piyush-akshara</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/rengith-meghna</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/suresh-samurthi</loc>
+  </url>
+  <url>
+    <loc>https://oscarweddingcompany.com/stories/vivek-sreelakshmi</loc>
   </url>
 </urlset>

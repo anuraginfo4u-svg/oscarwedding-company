@@ -28,6 +28,52 @@ import {
   stepIndex,
   type PhotoItem,
 } from './utils/gallery';
+import {
+  BEAUTY_STORIES_PAGE_SEO,
+  createWebPageStructuredData,
+  getCoupleStoryPageSeo,
+  HOME_PAGE_SEO,
+  LOCATIONS_PAGE_SEO,
+  SITE_ORIGIN,
+  type PageSeo,
+} from './utils/pageSeo';
+
+function updatePageSeo(page: PageSeo) {
+  const canonicalUrl = new URL(page.path, SITE_ORIGIN).href;
+  const imageUrl = new URL(page.image, SITE_ORIGIN).href;
+  document.title = page.title;
+
+  const setMetaContent = (selector: string, content: string) => {
+    const meta = document.head.querySelector<HTMLMetaElement>(selector);
+    if (!meta) throw new Error(`Missing SEO metadata element: ${selector}`);
+    meta.content = content;
+  };
+
+  setMetaContent('meta[name="description"]', page.description);
+  setMetaContent('meta[property="og:title"]', page.title);
+  setMetaContent('meta[property="og:description"]', page.description);
+  setMetaContent('meta[property="og:url"]', canonicalUrl);
+  setMetaContent('meta[property="og:image"]', imageUrl);
+  setMetaContent('meta[property="og:image:alt"]', page.imageAlt);
+  setMetaContent('meta[name="twitter:title"]', page.title);
+  setMetaContent('meta[name="twitter:description"]', page.description);
+  setMetaContent('meta[name="twitter:image"]', imageUrl);
+  setMetaContent('meta[name="twitter:image:alt"]', page.imageAlt);
+  setMetaContent('meta[name="twitter:url"]', canonicalUrl);
+
+  const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) throw new Error('Missing canonical link element.');
+  canonical.href = canonicalUrl;
+
+  let structuredData = document.head.querySelector<HTMLScriptElement>('#page-structured-data');
+  if (!structuredData) {
+    structuredData = document.createElement('script');
+    structuredData.id = 'page-structured-data';
+    structuredData.type = 'application/ld+json';
+    document.head.append(structuredData);
+  }
+  structuredData.textContent = JSON.stringify(createWebPageStructuredData(page));
+}
 
 const CoupleStoryPage = lazy(() =>
   import('./components/CoupleStoryPage').then((module) => ({ default: module.CoupleStoryPage })),
@@ -186,30 +232,25 @@ export default function App() {
     }
   }, [activeStory, isBeautyStoriesPage, isLocationsPage]);
 
-  useEffect(() => {
+  const pageSeo = useMemo<PageSeo>(() => {
     if (isBeautyStoriesPage) {
-      const previousTitle = document.title;
-      document.title = 'Beauty in Between | Oscar Wedding Company';
-      return () => {
-        document.title = previousTitle;
-      };
+      return BEAUTY_STORIES_PAGE_SEO;
     }
 
     if (isLocationsPage) {
-      const previousTitle = document.title;
-      document.title = 'Locations | Oscar Wedding Company';
-      return () => {
-        document.title = previousTitle;
-      };
+      return LOCATIONS_PAGE_SEO;
     }
 
-    if (!activeStory) return;
-    const previousTitle = document.title;
-    document.title = `${activeStory.name} | Oscar Wedding Company`;
-    return () => {
-      document.title = previousTitle;
-    };
+    if (activeStory) {
+      return getCoupleStoryPageSeo(activeStory);
+    }
+
+    return HOME_PAGE_SEO;
   }, [activeStory, isBeautyStoriesPage, isLocationsPage]);
+
+  useEffect(() => {
+    updatePageSeo(pageSeo);
+  }, [pageSeo]);
 
   useEffect(() => {
     const footer = document.getElementById('contact');

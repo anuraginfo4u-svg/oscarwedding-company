@@ -4,9 +4,19 @@ import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
 import {defineConfig, type Plugin} from 'vite';
+import {COUPLE_STORIES} from './src/utils/coupleStories.ts';
+import {
+  BEAUTY_STORIES_PAGE_SEO,
+  createWebPageStructuredData,
+  getCoupleStoryPageSeo,
+  HOME_PAGE_SEO,
+  LOCATIONS_PAGE_SEO,
+  SITE_ORIGIN,
+  type PageSeo,
+} from './src/utils/pageSeo.ts';
 
-const COUPLE_IMAGE_ROOT = path.resolve(__dirname, 'public', 'Couplesimg');
-const PUBLIC_IMAGE_ROOT = path.resolve(__dirname, 'public', 'images');
+const COUPLE_IMAGE_ROOT = path.resolve(import.meta.dirname, 'public', 'Couplesimg');
+const PUBLIC_IMAGE_ROOT = path.resolve(import.meta.dirname, 'public', 'images');
 const MAX_COUPLE_IMAGE_DIMENSION = 1800;
 const COUPLE_IMAGE_PREFIX = '/Couplesimg/';
 const RESPONSIVE_IMAGE_WIDTHS = [480, 960, 1600, 2400];
@@ -36,13 +46,6 @@ function collectResponsiveImages(directory: string): string[] {
     if (entry.isDirectory()) return collectResponsiveImages(entryPath);
     return /\.(?:jpe?g|png)$/i.test(entry.name) ? [entryPath] : [];
   });
-}
-
-function collectCoupleImages(directory: string): string[] {
-  if (!fs.existsSync(directory)) return [];
-  return fs.readdirSync(directory, {withFileTypes: true})
-    .filter((entry) => entry.isDirectory())
-    .flatMap((entry) => collectImages(path.join(directory, entry.name)));
 }
 
 function getCoupleImagePath(url: string | undefined, root: string): string | undefined {
@@ -204,7 +207,7 @@ async function writeResponsiveImageVariants(outputDirectory: string): Promise<{c
           metadata.orientation && metadata.orientation >= 5 && metadata.orientation <= 8
             ? metadata.height ?? metadata.width
             : metadata.width;
-        const relativePath = path.relative(path.resolve(__dirname, 'public'), sourcePath);
+        const relativePath = path.relative(path.resolve(import.meta.dirname, 'public'), sourcePath);
         const targetDirectory = path.dirname(path.resolve(outputDirectory, relativePath));
         const extension = path.extname(sourcePath);
         const outputs: Array<{width: number; targetPath: string}> = [];
@@ -318,37 +321,109 @@ function optimizeCouplePhotoDelivery(): Plugin {
       });
     },
     async writeBundle() {
-      const outputDirectory = path.resolve(__dirname, 'dist', 'Couplesimg');
-      const files = collectCoupleImages(outputDirectory);
-      let optimizedCount = 0;
-      let bytesSaved = 0;
-
-      for (let index = 0; index < files.length; index += 2) {
-        const batch = await Promise.all(
-          files.slice(index, index + 2).map(async (filePath) => {
-            const sourcePath = path.resolve(COUPLE_IMAGE_ROOT, path.relative(outputDirectory, filePath));
-            const originalSize = fs.statSync(sourcePath).size;
-            const optimized = await optimizeCouplePhoto(sourcePath);
-            return {filePath, originalSize, optimized};
-          }),
-        );
-
-        for (const {filePath, originalSize, optimized} of batch) {
-          if (optimized.length >= originalSize) continue;
-          await fs.promises.writeFile(filePath, optimized);
-          optimizedCount += 1;
-          bytesSaved += originalSize - optimized.length;
-        }
-      }
-
-      console.info(
-        `[couple-photo-optimizer] Optimized ${optimizedCount}/${files.length} images; saved ${(bytesSaved / 1024 / 1024).toFixed(1)} MiB.`,
-      );
-
-      const responsive = await writeResponsiveImageVariants(path.resolve(__dirname, 'dist'));
+      const responsive = await writeResponsiveImageVariants(path.resolve(import.meta.dirname, 'dist'));
       console.info(
         `[responsive-image-optimizer] Generated ${responsive.count} WebP variants (${(responsive.bytes / 1024 / 1024).toFixed(1)} MiB).`,
       );
+    },
+  };
+}
+
+function escapeHtmlAttribute(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function replaceMetaContent(html: string, attribute: 'name' | 'property', name: string, content: string) {
+  const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tagPattern = new RegExp(
+    `<meta\\b(?=[^>]*\\b${attribute}="${escapedName}")[^>]*>`,
+    's',
+  );
+  let replaced = false;
+  const updatedHtml = html.replace(tagPattern, (tag) => {
+    if (!/\bcontent="[^"]*"/.test(tag)) {
+      throw new Error(`Missing content attribute for ${attribute}="${name}".`);
+    }
+    replaced = true;
+    return tag.replace(
+      /\bcontent="[^"]*"/,
+      `content="${escapeHtmlAttribute(content)}"`,
+    );
+  });
+  if (!replaced) throw new Error(`Missing metadata element for ${attribute}="${name}".`);
+  return updatedHtml;
+}
+
+function renderPageSeo(html: string, page: PageSeo): string {
+  const canonicalUrl = new URL(page.path, SITE_ORIGIN).href;
+  const imageUrl = new URL(page.image, SITE_ORIGIN).href;
+  let updatedHtml = html.replace(
+    /<title>[\s\S]*?<\/title>/,
+    `<title>${escapeHtmlAttribute(page.title)}</title>`,
+  );
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'description', page.description);
+  updatedHtml = replaceMetaContent(updatedHtml, 'property', 'og:title', page.title);
+  updatedHtml = replaceMetaContent(updatedHtml, 'property', 'og:description', page.description);
+  updatedHtml = replaceMetaContent(updatedHtml, 'property', 'og:url', canonicalUrl);
+  updatedHtml = replaceMetaContent(updatedHtml, 'property', 'og:image', imageUrl);
+  updatedHtml = replaceMetaContent(updatedHtml, 'property', 'og:image:alt', page.imageAlt);
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'twitter:url', canonicalUrl);
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'twitter:title', page.title);
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'twitter:description', page.description);
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'twitter:image', imageUrl);
+  updatedHtml = replaceMetaContent(updatedHtml, 'name', 'twitter:image:alt', page.imageAlt);
+
+  const canonicalPattern = /<link\b(?=[^>]*\brel="canonical")[^>]*>/;
+  const canonicalTag = updatedHtml.match(canonicalPattern)?.[0];
+  if (!canonicalTag) throw new Error('Missing canonical link element in built HTML.');
+  const updatedCanonicalTag = canonicalTag.replace(
+    /\bhref="[^"]*"/,
+    `href="${escapeHtmlAttribute(canonicalUrl)}"`,
+  );
+  updatedHtml = updatedHtml.replace(canonicalTag, updatedCanonicalTag);
+
+  const structuredData = JSON.stringify(createWebPageStructuredData(page)).replace(/</g, '\\u003c');
+  const structuredDataTag =
+    `<script id="page-structured-data" type="application/ld+json">${structuredData}</script>`;
+  const existingStructuredData = /<script id="page-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/;
+  if (existingStructuredData.test(updatedHtml)) {
+    return updatedHtml.replace(existingStructuredData, structuredDataTag);
+  }
+  if (!updatedHtml.includes('</head>')) throw new Error('Missing closing head tag in built HTML.');
+  return updatedHtml.replace('</head>', `  ${structuredDataTag}\n  </head>`);
+}
+
+function generateStaticSeoDocuments(): Plugin {
+  return {
+    name: 'generate-static-seo-documents',
+    apply: 'build',
+    async closeBundle() {
+      const outputDirectory = path.resolve(import.meta.dirname, 'dist');
+      const indexPath = path.join(outputDirectory, 'index.html');
+      const baseHtml = await fs.promises.readFile(indexPath, 'utf8');
+      const pages = [
+        HOME_PAGE_SEO,
+        BEAUTY_STORIES_PAGE_SEO,
+        LOCATIONS_PAGE_SEO,
+        ...COUPLE_STORIES.map(getCoupleStoryPageSeo),
+      ];
+
+      for (const page of pages) {
+        const pageDirectory =
+          page.path === '/'
+            ? outputDirectory
+            : path.join(outputDirectory, ...page.path.split('/').filter(Boolean));
+        await fs.promises.mkdir(pageDirectory, {recursive: true});
+        await fs.promises.writeFile(
+          path.join(pageDirectory, 'index.html'),
+          renderPageSeo(baseHtml, page),
+          'utf8',
+        );
+      }
     },
   };
 }
@@ -369,8 +444,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -378,10 +453,11 @@ export default defineConfig(() => {
         },
       },
       optimizeCouplePhotoDelivery(),
+      generateStaticSeoDocuments(),
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

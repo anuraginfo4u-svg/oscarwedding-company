@@ -180,12 +180,12 @@ export function BeautyStoriesGallery({ onSelectPhoto }: BeautyStoriesGalleryProp
             <p className="font-subheading text-[10px] font-medium uppercase tracking-[0.28em] text-[#77736D]">
               A story in photographs
             </p>
-            <h2
+            <h1
               id="beauty-stories-gallery-title"
               className="beauty-in-between-heading mt-4 max-w-[780px] font-silk text-[clamp(2.4rem,4.5vw,4.5rem)] leading-[1] tracking-[-0.02em]"
             >
               The moments that made it theirs.
-            </h2>
+            </h1>
           </div>
           <p className="max-w-[390px] font-serif text-[14px] leading-[1.7] text-[#77736D]">
             An honest collection of movement, closeness and the quiet details that remain
