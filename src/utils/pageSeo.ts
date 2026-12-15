@@ -13,9 +13,9 @@ export interface PageSeo {
 }
 
 export const HOME_PAGE_SEO: PageSeo = {
-  title: 'Wedding Photography & Films in Kerala | Oscar Wedding Company',
+  title: 'Oscar Wedding Company | Wedding Photography & Films in Kerala',
   description:
-    'Wedding photography and cinematic films in Kerala, Kochi, Coimbatore and Bengaluru. Oscar Wedding Company preserves heartfelt celebrations through timeless storytelling.',
+    'Wedding photography and films in Kerala, Kochi, Coimbatore and Bengaluru. Oscar Wedding Company preserves heartfelt celebrations through honest, cinematic storytelling.',
   path: '/',
   image: HOME_IMAGE,
   imageAlt: HOME_IMAGE_ALT,
