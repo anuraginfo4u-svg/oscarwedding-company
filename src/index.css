@@ -105,6 +105,29 @@
   }
 }
 
+.hero-image-layer {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-image-layer--outgoing {
+  opacity: 0;
+  transform: scale(1.025);
+}
+
+.hero-image-layer--incoming {
+  opacity: 0;
+  transform: scale(1.055);
+}
+
+.hero-image-layer--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .couple-story-enter {
   animation: coupleStoryEnter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }

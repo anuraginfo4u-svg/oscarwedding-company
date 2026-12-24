@@ -9,7 +9,7 @@ interface AboutSectionProps {
 
 export const ABOUT_COUPLE_PHOTO: PhotoItem = {
   id: 'about-couple',
-  src: '/images/newabout1.png',
+  src: '/newsampleimgs/Aboutimg2.png',
   alt: 'Bride holding a pink and white rose bouquet close to her face',
   title: 'A Bridal Portrait',
   location: 'Kerala, India',
@@ -18,7 +18,7 @@ export const ABOUT_COUPLE_PHOTO: PhotoItem = {
 
 export const ABOUT_ARCH_PHOTO: PhotoItem = {
   id: 'about-ritual',
-  src: '/images/about1.png',
+  src: '/newsampleimgs/Aboutimg.png',
   alt: 'Bride and groom standing together beneath a pink floral wedding arch',
   title: 'Beneath the Flower Arch',
   location: 'Kerala, India',

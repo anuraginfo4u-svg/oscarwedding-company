@@ -147,6 +147,8 @@ const HERO_AUTOPLAY_INTERVAL_MS = 7000;
 export function HeroSection() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [displayedSlideIndex, setDisplayedSlideIndex] = useState(0);
+  const [incomingSlideIndex, setIncomingSlideIndex] = useState<number | null>(null);
+  const [isIncomingVisible, setIsIncomingVisible] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     window.matchMedia('(min-width: 1024px)').matches,
   );
@@ -157,6 +159,7 @@ export function HeroSection() {
   const heroSlides = isDesktop ? DESKTOP_HERO_SLIDES : MOBILE_HERO_SLIDES;
   const activeSlide = heroSlides[activeSlideIndex] ?? heroSlides[0];
   const displayedSlide = heroSlides[displayedSlideIndex] ?? heroSlides[0];
+  const incomingSlide = incomingSlideIndex === null ? null : heroSlides[incomingSlideIndex] ?? null;
 
   useEffect(() => {
     const desktopMedia = window.matchMedia('(min-width: 1024px)');
@@ -189,6 +192,12 @@ export function HeroSection() {
   }, [heroSlides.length]);
 
   useEffect(() => {
+    if (activeSlideIndex === displayedSlideIndex) {
+      setIncomingSlideIndex(null);
+      setIsIncomingVisible(false);
+      return;
+    }
+
     let cancelled = false;
     const image = new Image();
     image.decoding = 'async';
@@ -198,17 +207,30 @@ export function HeroSection() {
 
     void image.decode().then(
       () => {
-        if (!cancelled) setDisplayedSlideIndex(activeSlideIndex);
+        if (!cancelled) {
+          setIsIncomingVisible(false);
+          setIncomingSlideIndex(activeSlideIndex);
+        }
       },
       () => {
-        if (!cancelled) setDisplayedSlideIndex(activeSlideIndex);
+        if (!cancelled) {
+          setIsIncomingVisible(false);
+          setIncomingSlideIndex(activeSlideIndex);
+        }
       },
     );
 
     return () => {
       cancelled = true;
     };
-  }, [activeSlide, activeSlideIndex]);
+  }, [activeSlide, activeSlideIndex, displayedSlideIndex]);
+
+  useEffect(() => {
+    if (incomingSlideIndex === null) return;
+
+    const frameId = window.requestAnimationFrame(() => setIsIncomingVisible(true));
+    return () => window.cancelAnimationFrame(frameId);
+  }, [incomingSlideIndex]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -299,33 +321,75 @@ export function HeroSection() {
       onTouchEnd={handleTouchEnd}
     >
       <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 origin-center will-change-transform">
-        <picture key={displayedSlide.id} className="contents">
-          <source
-            media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
-            type={displayedSlide.sourceType ?? 'image/webp'}
-            srcSet={displayedSlide.srcSet}
-            sizes="100vw"
-          />
-          <img
-            src={displayedSlide.fallbackSrc}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            fetchPriority={displayedSlideIndex === 0 ? 'high' : 'auto'}
-            decoding="async"
-            sizes="100vw"
-            width={displayedSlide.width}
-            height={displayedSlide.height}
-            style={{
-              objectPosition: displayedSlide.objectPosition,
-              filter:
-                displayedSlide.id === 'desktop-5' || displayedSlide.id === 'mobile-5'
-                  ? 'grayscale(1)'
-                  : undefined,
-            }}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover animate-hero-fade"
-          />
-        </picture>
+        <div className={`hero-image-layer${incomingSlideIndex === null ? '' : ' hero-image-layer--outgoing'}`}>
+          <picture className="contents">
+            <source
+              media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
+              type={displayedSlide.sourceType ?? 'image/webp'}
+              srcSet={displayedSlide.srcSet}
+              sizes="100vw"
+            />
+            <img
+              src={displayedSlide.fallbackSrc}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              fetchPriority={displayedSlideIndex === 0 ? 'high' : 'auto'}
+              decoding="async"
+              sizes="100vw"
+              width={displayedSlide.width}
+              height={displayedSlide.height}
+              style={{
+                objectPosition: displayedSlide.objectPosition,
+                filter:
+                  displayedSlide.id === 'desktop-5' || displayedSlide.id === 'mobile-5'
+                    ? 'grayscale(1)'
+                    : undefined,
+              }}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
+        </div>
+        {incomingSlide && incomingSlideIndex !== displayedSlideIndex && (
+          <div
+            key={incomingSlide.id}
+            className={`hero-image-layer hero-image-layer--incoming${isIncomingVisible ? ' hero-image-layer--visible' : ''}`}
+          >
+            <picture className="contents">
+              <source
+                media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
+                type={incomingSlide.sourceType ?? 'image/webp'}
+                srcSet={incomingSlide.srcSet}
+                sizes="100vw"
+              />
+              <img
+                src={incomingSlide.fallbackSrc}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                sizes="100vw"
+                width={incomingSlide.width}
+                height={incomingSlide.height}
+                style={{
+                  objectPosition: incomingSlide.objectPosition,
+                  filter:
+                    incomingSlide.id === 'desktop-5' || incomingSlide.id === 'mobile-5'
+                      ? 'grayscale(1)'
+                      : undefined,
+                }}
+                onTransitionEnd={(event) => {
+                  if (event.propertyName !== 'opacity' || incomingSlideIndex === null) return;
+                  setDisplayedSlideIndex(incomingSlideIndex);
+                  setIncomingSlideIndex((current) =>
+                    current === incomingSlideIndex ? null : current,
+                  );
+                }}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+              />
+            </picture>
+          </div>
+        )}
       </div>
       <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" aria-hidden="true" />
 
