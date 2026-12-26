@@ -10,9 +10,9 @@ export function FinalEnquirySection({ onOpenInquiry }: FinalEnquirySectionProps)
   return (
     <section
       aria-labelledby="final-enquiry-heading"
-      className="bg-[#FAF9F6] pt-6 pb-4 text-[#2B2A28] sm:pb-6 sm:pt-20 md:pb-8 md:pt-22"
+      className="section-spacing bg-[#FAF9F6] text-[#4B4640]"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:max-w-none lg:px-[4vw]">
+      <div className="page-gutter mx-auto w-full max-w-[1320px] lg:max-w-none">
         <Reveal>
           <div className="grid grid-cols-1 items-center gap-8 -translate-y-3 sm:gap-10 sm:-translate-y-4 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,380px)_minmax(0,1fr)] min-[900px]:gap-10">
             <ResponsiveImage
@@ -30,7 +30,7 @@ export function FinalEnquirySection({ onOpenInquiry }: FinalEnquirySectionProps)
               </p>
               <h2
                 id="final-enquiry-heading"
-                className="mt-4 font-silk text-[22px] font-extralight leading-[1.12] tracking-[0.02em] text-[#2B2A28] sm:text-[28px] lg:text-[30px]"
+                className="mt-4 font-silk text-[22px] font-extralight leading-[1.12] tracking-[0.02em] text-[#4B4640] sm:text-[28px] lg:text-[30px]"
               >
                 <span className="block whitespace-nowrap">YOUR WEDDING STORY,</span>
                 <span className="block whitespace-nowrap">THROUGH OSCAR&rsquo;S LENS</span>

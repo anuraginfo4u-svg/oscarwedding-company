@@ -17,6 +17,7 @@ import {
   PhotographyFilmsSection,
 } from './components/PhotographyFilmsSection';
 import { PinnedInterludeSection } from './components/PinnedInterludeSection';
+import { StoryInEveryFrameSection } from './components/StoryInEveryFrameSection';
 import { TheLittleThingsSection } from './components/TheLittleThingsSection';
 import { COUPLE_STORIES, getCoupleStoryFromPath } from './utils/coupleStories';
 import { SOCIAL_LINKS, WHATSAPP_LINK } from './utils/contact';
@@ -261,7 +262,7 @@ export default function App() {
     });
     observer.observe(footer);
     return () => observer.disconnect();
-  }, []);
+  }, [activeStory, isBeautyStoriesPage, isLocationsPage]);
 
   useEffect(() => {
     if (
@@ -316,7 +317,7 @@ export default function App() {
 
   if (isBeautyStoriesPage) {
     return (
-      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+      <div className="min-h-screen bg-[#FAF9F6] text-[#4B4640]">
         <CursorFollower />
         <Suspense fallback={null}>
           <BeautyStoriesPage
@@ -336,7 +337,7 @@ export default function App() {
 
   if (isLocationsPage) {
     return (
-      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+      <div className="min-h-screen bg-[#FAF9F6] text-[#4B4640]">
         <CursorFollower />
         <LocationsPage onOpenInquiry={() => setInquiryOpen(true)} />
         {inquiryOpen && (
@@ -350,7 +351,7 @@ export default function App() {
 
   if (activeStory) {
     return (
-      <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
+      <div className="min-h-screen bg-[#FAF9F6] text-[#4B4640]">
         <CursorFollower />
         <Suspense fallback={null}>
           <CoupleStoryPage story={activeStory} onBack={backToStories} />
@@ -360,7 +361,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#2B2A28] flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#4B4640] flex flex-col">
       <CursorFollower />
       {shouldPlayIntro.current && <IntroLoader />}
       <a
@@ -372,6 +373,7 @@ export default function App() {
       <main id="main-content" className="flex-1">
         <HeroSection />
         <AboutSection onSelectPhoto={handleSelectPhoto} />
+        <StoryInEveryFrameSection onSelectCouple={openCoupleStory} />
         <GatheredSection
           onSelectCouple={openCoupleStory}
           onExploreMore={handleExploreMore}
@@ -379,25 +381,29 @@ export default function App() {
         <FeaturedWeddingFilmSection />
         <section
           aria-labelledby="wedding-stories-intro-title"
-          className="bg-[#FAF9F6] px-6 py-9 text-center sm:py-11"
+          className="page-gutter bg-[#FAF9F6] py-5 text-center sm:py-8 lg:pb-10 lg:pt-6"
         >
-          <h2
-            id="wedding-stories-intro-title"
-            className="font-silk text-[24px] leading-tight text-[#2B2A28] sm:text-[27px]"
-          >
-            Stories shaped by the moments between
-          </h2>
-          <p className="mx-auto mt-3 max-w-[760px] font-sans text-[13px] leading-relaxed text-[#77736D] sm:text-[14px]">
-            From heartfelt traditions to unguarded laughter, discover celebrations remembered
-            with honesty and care.
-          </p>
-          <a
-            href="#stories"
-            className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#A8927B]/50 px-5 py-3 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
-          >
-            Explore wedding stories
-            <ArrowRight className="h-4 w-4 stroke-[1.25]" aria-hidden="true" />
-          </a>
+          <div>
+            <h2
+              id="wedding-stories-intro-title"
+              className="font-silk text-[24px] leading-tight text-[#4B4640] sm:text-[27px]"
+            >
+              Stories shaped by the moments between
+            </h2>
+            <p className="mx-auto mt-3 max-w-[760px] text-center font-sans text-[13px] leading-relaxed text-[#77736D] sm:max-w-[960px] sm:text-justify sm:text-[15px] sm:[text-align-last:justify] lg:max-w-[1240px] lg:text-[16px]">
+              From heartfelt traditions to unguarded laughter, discover celebrations remembered
+              with honesty and care, alongside the small, personal moments that make every story
+              their own. From the quiet anticipation before a ceremony to joyful gatherings with
+              family and friends, each frame preserves the feeling of a day uniquely theirs.
+            </p>
+            <a
+              href="#stories"
+              className="mt-5 inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#A8927B]/50 px-5 py-3 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#4B4640] transition-colors hover:border-[#A8927B] hover:bg-[#F1ECE7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+            >
+              Explore wedding stories
+              <ArrowRight className="h-4 w-4 stroke-[1.25]" aria-hidden="true" />
+            </a>
+          </div>
         </section>
         <PinnedInterludeSection />
         <PhotographyFilmsSection
@@ -422,7 +428,7 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Oscar Wedding Company on WhatsApp"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#4B4640] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
           >
             <img
               src="/icons/whatsapp.png"
@@ -437,7 +443,7 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Oscar Wedding Company on Instagram"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#A8927B]/50 bg-[#FAF9F6] text-[#4B4640] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8927B]"
           >
             <Instagram className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
           </a>

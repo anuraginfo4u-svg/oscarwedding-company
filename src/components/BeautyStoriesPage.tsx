@@ -17,8 +17,8 @@ export function BeautyStoriesPage({
 }: BeautyStoriesPageProps) {
   return (
     <>
-      <main className="min-h-screen bg-[#FAF9F6] text-[#2B2A28]">
-        <header className="border-b border-[#2B2A28]/10 px-5 py-5 sm:px-8 sm:py-7 lg:px-[6.5vw]">
+      <main className="min-h-screen bg-[#FAF9F6] text-[#4B4640]">
+        <header className="page-gutter border-b border-[#2B2A28]/10 py-5 sm:py-7">
           <div className="mx-auto flex max-w-[1500px] items-center justify-between">
             <a
               href="/"
@@ -50,7 +50,7 @@ export function BeautyStoriesPage({
                 event.preventDefault();
                 onBack();
               }}
-              className="inline-flex min-h-11 items-center gap-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              className="inline-flex min-h-11 items-center gap-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#4B4640] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
             >
               <ArrowLeft className="h-4 w-4 stroke-[1.25]" aria-hidden="true" />
               Back to home

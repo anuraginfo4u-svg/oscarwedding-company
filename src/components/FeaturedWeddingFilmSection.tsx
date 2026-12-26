@@ -45,16 +45,16 @@ export function FeaturedWeddingFilmSection() {
     <>
       <section
         id="featured-wedding-film"
-        className="bg-[#FAF9F6] text-[#2B2A28] pt-10 pb-0 sm:pt-11 sm:pb-0 md:pt-12 md:pb-0 lg:pt-13 lg:pb-0"
+        className="section-spacing featured-wedding-film-section bg-[#FAF9F6] text-[#4B4640]"
         aria-labelledby="featured-wedding-film-title"
       >
-        <div className="w-full max-w-[1800px] mx-auto px-6 sm:px-10 lg:px-[4vw]">
-          <div className="grid grid-cols-1 lg:grid-cols-[53%_42%] justify-between items-center gap-9 sm:gap-11 lg:gap-0">
+        <div className="page-gutter mx-auto w-full max-w-[1320px]">
+          <div className="mx-auto flex w-full max-w-[1068px] flex-col">
             <button
               type="button"
               onClick={openFilm}
               aria-label="Play the featured Oscar Wedding Company film"
-              className="featured-wedding-film-frame group relative block w-full overflow-hidden bg-[#FAF9F6] aspect-[10/7] lg:aspect-[3/2] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+              className="featured-wedding-film-frame group order-2 relative block aspect-video w-full overflow-hidden bg-[#FAF9F6] text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B] lg:aspect-[2/1]"
             >
               <ResponsiveImage
                 src={FEATURED_FILM_POSTER}
@@ -64,7 +64,7 @@ export function FeaturedWeddingFilmSection() {
                 decoding="async"
                 width="960"
                 height="540"
-                sizes="(max-width: 1023px) 100vw, 43vw"
+                sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 4rem), 1068px"
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <span className="pointer-events-none absolute inset-0 bg-[#2B2A28]/10 transition-colors duration-500 [@media(hover:hover)]:group-hover:bg-[#2B2A28]/20" />
@@ -73,25 +73,19 @@ export function FeaturedWeddingFilmSection() {
               </span>
             </button>
 
-            <div className="lg:pl-2">
-              <p className="font-subheading text-[10px] md:text-[11px] font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
-                FEATURED WEDDING FILM · OSCAR STORIES
+            <div className="order-1 mx-auto mb-6 max-w-[900px] text-center sm:mb-8">
+              <p className="font-subheading text-[10px] font-medium uppercase tracking-[0.26em] text-[#4B4640] md:text-[11px]">
+                AN OSCAR WEDDING FILM · A STORY TO REMEMBER
               </p>
               <h2
                 id="featured-wedding-film-title"
-                className="featured-wedding-film-heading mt-3 font-silk uppercase not-italic text-[24px] sm:text-[34px] lg:text-[36px] leading-[1.18] tracking-[0.08em] text-[#2B2A28]"
+                className="featured-wedding-film-heading mt-3 whitespace-nowrap font-silk text-[clamp(0.65rem,3.2vw,1.25rem)] uppercase leading-[1.18] tracking-[0.01em] text-[#4B4640] sm:text-[clamp(1rem,2.4vw,1.5rem)] sm:tracking-[0.04em] lg:text-[28px] lg:tracking-[0.08em]"
               >
-                <span className="block whitespace-nowrap">TWO SOULS, ONE JOURNEY,</span>
-                <span className="block whitespace-nowrap">A BEAUTIFUL BEGINNING</span>
+                TWO SOULS, ONE JOURNEY, A BEAUTIFUL BEGINNING
               </h2>
-              <p className="mt-6 max-w-[550px] font-sans text-[14px] sm:text-[15px] leading-[1.72] text-[#77736D] text-justify [text-align-last:left] [hyphens:auto]">
-                A wedding unfolds through the smallest, most honest moments: a knowing look,
-                a room alive with laughter and the quiet certainty of two people stepping
-                into a shared future.
-              </p>
-              <p className="mt-5 max-w-[550px] font-sans text-[14px] sm:text-[15px] leading-[1.72] text-[#77736D] text-justify [text-align-last:left] [hyphens:auto]">
-                From the earliest preparations to the final celebration, each scene carries
-                the warmth of family and the beauty of a love that feels entirely its own.
+              <p className="mx-auto mt-5 max-w-[760px] font-sans text-[14px] leading-[1.72] text-[#77736D] sm:text-[15px]">
+                A knowing look, a room alive with laughter, the warmth of family: each scene
+                holds a small, honest part of a love entirely its own.
               </p>
             </div>
           </div>

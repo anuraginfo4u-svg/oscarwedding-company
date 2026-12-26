@@ -86,7 +86,7 @@ export function PhotographyFilmsSection({
     <section
       id="films"
       aria-labelledby="photography-films-title"
-      className="bg-[#F1ECE7] px-5 py-16 text-[#2B2A28] sm:px-8 sm:py-20 lg:px-[5vw] lg:py-24"
+      className="section-spacing page-gutter bg-[#F1ECE7] text-[#4B4640]"
     >
       <div className="mx-auto max-w-[1500px]">
         <Reveal>
@@ -134,11 +134,11 @@ export function PhotographyFilmsSection({
               <div className="mt-5 h-px w-12 bg-[#A8927B]/70" aria-hidden="true" />
               <h2
                 id="photography-films-title"
-                className="beauty-in-between-heading mt-6 font-silk font-extralight text-[clamp(2.25rem,5vw,5.1rem)] leading-[0.98] tracking-[-0.025em] text-[#2B2A28]"
+                className="beauty-in-between-heading mt-6 font-silk font-extralight text-[clamp(2.25rem,5vw,5.1rem)] leading-[0.98] tracking-[-0.025em] text-[#4B4640]"
               >
-                Love lives in the pauses.
+                Love stories by the sea.
               </h2>
-              <p className="mt-7 max-w-[540px] font-serif text-[15px] leading-[1.75] text-[#4D4841] sm:text-[16px]">
+              <p className="mt-7 max-w-[540px] font-sans text-[15px] leading-[1.75] text-[#4D4841] sm:text-[16px]">
                 Before the vows, after the laughter and in the glances no one else notices—
                 this is where a wedding becomes deeply personal. We stay close to the rhythm
                 of the day, preserving the tenderness, movement and honest connection that
@@ -149,7 +149,7 @@ export function PhotographyFilmsSection({
                 <button
                   type="button"
                   onClick={onExploreStories}
-                  className="inline-flex min-h-11 items-center gap-3 border-b border-[#2B2A28]/55 pb-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                  className="inline-flex min-h-11 items-center gap-3 border-b border-[#2B2A28]/55 pb-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#4B4640] transition-colors hover:border-[#A8927B] hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
                 >
                   Explore stories
                   <ArrowRight className="h-4 w-4 stroke-[1.25]" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function BeautyStoriesGallery({ onSelectPhoto }: BeautyStoriesGalleryProp
     <section
       id="beauty-stories-gallery"
       aria-labelledby="beauty-stories-gallery-title"
-      className="bg-[#FAF9F6] px-5 py-16 text-[#2B2A28] sm:px-8 sm:py-20 lg:px-[5vw] lg:py-24"
+      className="section-spacing page-gutter bg-[#FAF9F6] text-[#4B4640]"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="mb-10 flex flex-col items-start justify-between gap-6 sm:mb-12 sm:flex-row sm:items-end">

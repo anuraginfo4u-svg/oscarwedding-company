@@ -66,16 +66,16 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
   return (
     <section
       id="stories"
-      className="bg-[#FFFFFF] text-[#2B2A28] py-10 sm:py-14 md:py-16 lg:py-20"
+      className="section-spacing bg-[#FFFFFF] text-[#4B4640]"
     >
-      <div className="w-full max-w-[1320px] mx-auto px-0 sm:px-5 md:px-6 lg:max-w-none lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1320px] mx-auto px-0 sm:px-5 md:px-6 lg:max-w-[1400px] lg:px-10 xl:px-12">
         {/* Centered Header */}
         <Reveal className="text-center max-w-[660px] mx-auto px-6 sm:px-0 mb-8 sm:mb-8 lg:mb-10">
-          <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
+          <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#4B4640]">
             OSCAR WEDDING COMPANY
           </p>
           <div className="w-8 h-px bg-[#E8E2DA] mx-auto mt-4 mb-1" aria-hidden="true" />
-          <h2 className="font-silk font-extralight not-italic text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-[#2B2A28]">
+          <h2 className="font-silk font-extralight not-italic text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] text-[#4B4640]">
             Gathered in Love
           </h2>
           <p className="mt-3.5 font-sans font-normal text-[13px] md:text-[14px] text-[#77736D] leading-relaxed">
@@ -86,7 +86,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
         {/* Portrait-Oriented Couple Gallery Grid (2-up mobile, 3x3 tablet/desktop) */}
         <div
           ref={galleryRef}
-          className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-6 md:gap-y-9"
+          className="grid grid-cols-2 md:grid-cols-3 gap-x-3 gap-y-0 sm:gap-x-4 sm:gap-y-6 md:gap-x-5 md:gap-y-8"
         >
           {mainPageStories.map((story, index) => (
             <a
@@ -130,7 +130,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
                   {story.name}
                 </span>
               </div>
-              <span className="block sm:hidden min-h-[44px] pt-3 px-2 text-[12px] font-tenor font-normal uppercase tracking-[0.08em] text-[#2B2A28]">
+              <span className="block sm:hidden min-h-[44px] pt-3 px-2 text-[12px] font-tenor font-normal uppercase tracking-[0.08em] text-[#4B4640]">
                 {story.name}
               </span>
             </a>
@@ -142,7 +142,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
           <button
             type="button"
             onClick={onExploreMore}
-            className="inline-flex items-center gap-5 min-h-[44px] text-[10.5px] font-sans font-medium uppercase tracking-[0.22em] text-[#2B2A28] border-b border-[#2B2A28]/60 pb-2 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors"
+            className="inline-flex items-center gap-5 min-h-[44px] text-[10.5px] font-sans font-medium uppercase tracking-[0.22em] text-[#4B4640] border-b border-[#2B2A28]/60 pb-2 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors"
           >
             <span>EXPLORE MORE STORIES</span>
             <ArrowRight className="w-4 h-4 stroke-[1.25]" />

@@ -72,7 +72,7 @@ export function MomentsInBetweenSection({
   return (
     <section
       id="blog"
-      className="relative mt-10 bg-[#F1ECE7] text-[#2B2A28] pt-12 pb-10 sm:mt-0 sm:pt-14 md:pt-20 md:pb-14 lg:pt-6 overflow-hidden"
+      className="section-spacing relative overflow-hidden bg-[#F1ECE7] text-[#4B4640]"
     >
       {/* Lower ivory band slicing behind the lower third of the centered video */}
       <div
@@ -80,13 +80,13 @@ export function MomentsInBetweenSection({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div className="page-gutter relative z-10 mx-auto w-full max-w-[1500px]">
         {/* Centered Header */}
         <Reveal className="text-center max-w-[780px] mx-auto mb-5 sm:mb-6 md:mb-7">
-          <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#2B2A28]">
+          <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#4B4640]">
             OSCAR WEDDING COMPANY
           </p>
-          <h2 className="mt-2 font-silk font-extralight uppercase not-italic text-[28px] leading-[1.05] tracking-[0.02em] text-[#2B2A28] sm:mt-0 sm:text-[38px] lg:text-[44px]">
+          <h2 className="mt-2 font-silk font-extralight uppercase not-italic text-[28px] leading-[1.05] tracking-[0.02em] text-[#4B4640] sm:mt-0 sm:text-[38px] lg:text-[44px]">
             THE MOMENTS IN BETWEEN.
           </h2>
         </Reveal>
@@ -96,7 +96,7 @@ export function MomentsInBetweenSection({
           <div className="grid grid-cols-1 xl:grid-cols-[1fr_minmax(0,900px)_1fr] items-center gap-6">
             {/* Left Short Paragraph + Thin Line */}
             <div className="flex flex-col justify-center items-center xl:items-start text-center xl:text-left xl:pb-24 xl:translate-y-6">
-              <p className="font-sans font-normal text-[13px] leading-[1.72] text-[#2B2A28]/90 max-w-[340px] xl:max-w-[186px]">
+              <p className="font-sans font-normal text-[13px] leading-[1.72] text-[#4B4640]/90 max-w-[340px] xl:max-w-[186px]">
                 Beyond the ceremonies and grand celebrations, it&rsquo;s the quieter moments that often
                 stay with you forever.
               </p>
@@ -120,7 +120,7 @@ export function MomentsInBetweenSection({
                 <button
                   type="button"
                   onClick={handleOpenYouTube}
-                  className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#FAF9F6]/95 px-3 py-2 text-xs text-[#2B2A28] shadow-sm backdrop-blur-sm"
+                  className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-2 rounded-full bg-[#FAF9F6]/95 px-3 py-2 text-xs text-[#4B4640] shadow-sm backdrop-blur-sm"
                 >
                   <ExternalLink size={14} aria-hidden="true" />
                   Watch on YouTube
@@ -131,7 +131,7 @@ export function MomentsInBetweenSection({
                   disabled={!isPlayerReady}
                   aria-label={isMuted ? 'Turn video sound on' : 'Mute video'}
                   aria-pressed={!isMuted}
-                  className="pointer-events-auto absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF9F6]/95 text-[#2B2A28] shadow-sm backdrop-blur-sm disabled:cursor-not-allowed disabled:opacity-50"
+                  className="pointer-events-auto absolute bottom-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF9F6]/95 text-[#4B4640] shadow-sm backdrop-blur-sm disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isMuted ? (
                     <VolumeX size={17} aria-hidden="true" />
@@ -144,7 +144,7 @@ export function MomentsInBetweenSection({
 
             {/* Right Vertical Label */}
             <div className="flex justify-center xl:justify-end items-center xl:pr-3 xl:pb-24">
-              <span className="xl:vertical-label text-[10px] md:text-[10.5px] font-subheading font-medium uppercase tracking-[0.28em] text-[#2B2A28] whitespace-nowrap select-none">
+              <span className="xl:vertical-label text-[10px] md:text-[10.5px] font-subheading font-medium uppercase tracking-[0.28em] text-[#4B4640] whitespace-nowrap select-none">
                 THE UNSEEN MOMENTS
               </span>
             </div>

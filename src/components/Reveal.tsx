@@ -41,6 +41,8 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
+      aria-hidden={!visible}
+      inert={!visible}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={`transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'

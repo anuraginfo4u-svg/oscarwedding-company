@@ -156,6 +156,7 @@ export function HeroSection() {
   const touchStartX = useRef<number | null>(null);
   const heroFrameRef = useRef<HTMLDivElement>(null);
   const locationsMenuRef = useRef<HTMLDivElement>(null);
+  const mobileLocationsMenuRef = useRef<HTMLDivElement>(null);
   const heroSlides = isDesktop ? DESKTOP_HERO_SLIDES : MOBILE_HERO_SLIDES;
   const activeSlide = heroSlides[activeSlideIndex] ?? heroSlides[0];
   const displayedSlide = heroSlides[displayedSlideIndex] ?? heroSlides[0];
@@ -170,7 +171,11 @@ export function HeroSection() {
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
-      if (!locationsMenuRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        !locationsMenuRef.current?.contains(target) &&
+        !mobileLocationsMenuRef.current?.contains(target)
+      ) {
         setLocationsOpen(false);
       }
     };
@@ -393,7 +398,7 @@ export function HeroSection() {
       </div>
       <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" aria-hidden="true" />
 
-      <header className="absolute inset-x-0 top-0 z-20 px-5 pt-5 sm:px-8 sm:pt-7 lg:px-[6.5vw] lg:pt-8">
+      <header className="page-gutter absolute inset-x-0 top-0 z-20 pt-5 sm:pt-7 lg:pt-8">
         <nav
           aria-label="Primary navigation"
           className="relative hidden grid-cols-[1fr_auto_1fr] items-center gap-8 md:grid"
@@ -494,7 +499,7 @@ export function HeroSection() {
           >
             {[...LEFT_NAV, LOCATIONS_NAV, ...RIGHT_NAV].map((item) =>
               item.label === LOCATIONS_NAV.label ? (
-                <div key={item.label} className="relative">
+                <div key={item.label} ref={mobileLocationsMenuRef} className="relative">
                   <button
                     type="button"
                     aria-expanded={locationsOpen}

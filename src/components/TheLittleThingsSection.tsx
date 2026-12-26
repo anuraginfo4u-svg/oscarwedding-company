@@ -13,9 +13,9 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
     <section
       id="little-things"
       aria-labelledby="little-things-heading"
-      className="bg-[#FFFFFF] text-[#2B2A28] py-12 sm:pb-28 sm:pt-16 md:pb-32 md:pt-20 lg:pb-12"
+      className="section-spacing bg-[#FFFFFF] text-[#4B4640]"
     >
-      <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div className="page-gutter mx-auto w-full max-w-[1280px]">
         <Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1.5fr_1fr_1fr] gap-x-3.5 gap-y-5 sm:gap-x-5 lg:gap-x-3.5 lg:gap-y-0 items-start">
             {/* Far Left Tall Portrait */}
@@ -62,7 +62,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
             <div className="order-first lg:order-none col-span-2 lg:col-span-1 lg:self-center text-center px-2 sm:px-8 lg:px-6 xl:px-8 mb-3 sm:mb-5 lg:mb-0">
               <h2
                 id="little-things-heading"
-                className="text-[10px] md:text-[10.5px] font-sans font-semibold uppercase tracking-[0.22em] text-[#2B2A28]/85"
+                className="text-[10px] md:text-[10.5px] font-sans font-semibold uppercase tracking-[0.22em] text-[#4B4640]/85"
               >
                 MORE THAN A MEMORY
               </h2>
@@ -74,7 +74,7 @@ export function TheLittleThingsSection({ onSelectPhoto }: TheLittleThingsSection
               <div className="mt-5 sm:mt-6 lg:mt-5">
                 <a
                   href="#stories"
-                  className="group inline-flex items-center gap-3.5 min-h-[44px] text-[11.5px] font-sans font-normal text-[#2B2A28] border-b border-[#A8927B]/70 pb-1.5 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+                  className="group inline-flex items-center gap-3.5 min-h-[44px] text-[11.5px] font-sans font-normal text-[#4B4640] border-b border-[#A8927B]/70 pb-1.5 hover:text-[#A8927B] hover:border-[#A8927B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
                 >
                   <span>Meet Oscar Team</span>
                   <svg

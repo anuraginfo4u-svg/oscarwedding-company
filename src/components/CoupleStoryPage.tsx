@@ -38,7 +38,7 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
   );
 
   return (
-    <main className="couple-story-enter min-h-screen bg-[#FAF9F6] px-5 pb-16 pt-5 text-[#2B2A28] sm:px-8 sm:pt-6 lg:px-12 lg:pb-20">
+    <main className="section-spacing-bottom page-gutter couple-story-enter min-h-screen bg-[#FAF9F6] pt-5 text-[#4B4640] sm:pt-6 lg:pt-8">
       <div className="mx-auto max-w-[1320px]">
         <a
           href="/#stories"
@@ -49,7 +49,7 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
             event.preventDefault();
             onBack();
           }}
-          className="inline-flex min-h-11 items-center gap-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
+          className="inline-flex min-h-11 items-center gap-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#4B4640] transition-colors hover:text-[#A8927B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8927B]"
         >
           <ArrowLeft className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
           <span>Back to stories</span>
@@ -140,7 +140,7 @@ export function CoupleStoryPage({ story, onBack }: CoupleStoryPageProps) {
               event.preventDefault();
               onBack();
             }}
-            className="inline-flex min-h-11 items-center gap-2 border-b border-[#2B2A28]/50 pb-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#2B2A28] transition-colors hover:border-[#A8927B] hover:text-[#A8927B]"
+            className="inline-flex min-h-11 items-center gap-2 border-b border-[#2B2A28]/50 pb-2 text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#4B4640] transition-colors hover:border-[#A8927B] hover:text-[#A8927B]"
           >
             <ArrowLeft className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
             <span>Back to stories</span>

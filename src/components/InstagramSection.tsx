@@ -95,10 +95,10 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
     <section
       id="instagram"
       aria-labelledby="instagram-heading"
-      className="bg-[#FFFFFF] text-[#2B2A28] py-10 sm:py-12 md:py-14"
+      className="section-spacing bg-[#FFFFFF] text-[#4B4640]"
     >
       {/* Minimal Editorial Heading Above Strip */}
-      <Reveal className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 text-center mb-8 sm:mb-10 md:mb-12">
+      <Reveal className="page-gutter mx-auto mb-8 w-full max-w-[1280px] text-center sm:mb-10 md:mb-12">
         <div className="flex items-center justify-center gap-4 mb-4">
           <span className="w-8 h-px bg-[#E8E2DA]" aria-hidden="true" />
           <p className="text-[10px] md:text-[11px] font-subheading font-medium uppercase tracking-[0.26em] text-[#77736D]">
@@ -109,7 +109,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
 
         <h2
           id="instagram-heading"
-          className="font-silk font-extralight not-italic text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] tracking-[-0.01em] text-[#2B2A28]"
+          className="font-silk font-extralight not-italic text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.1] tracking-[-0.01em] text-[#4B4640]"
         >
           Follow Our Journey on Instagram
         </h2>
@@ -168,13 +168,13 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
       </Reveal>
 
       {/* Carousel controls below the photo strip */}
-      <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 mt-3 sm:mt-4">
+      <div className="page-gutter mx-auto mt-3 w-full max-w-[1280px] sm:mt-4">
         <div className="mx-auto flex w-full max-w-[420px] items-center justify-between gap-2">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous Instagram photograph"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[#A8927B] transition-colors hover:text-[#2B2A28] focus-visible:outline-2 focus-visible:outline-[#A8927B]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[#A8927B] transition-colors hover:text-[#4B4640] focus-visible:outline-2 focus-visible:outline-[#A8927B]"
           >
             <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
               <path
@@ -219,7 +219,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
             type="button"
             onClick={handleNext}
             aria-label="Next Instagram photograph"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[#A8927B] transition-colors hover:text-[#2B2A28] focus-visible:outline-2 focus-visible:outline-[#A8927B]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-[#A8927B] transition-colors hover:text-[#4B4640] focus-visible:outline-2 focus-visible:outline-[#A8927B]"
           >
             <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
               <path
@@ -237,7 +237,7 @@ export function InstagramSection({ onSelectPhoto }: InstagramSectionProps) {
           href={SOCIAL_LINKS.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mx-auto mt-5 flex w-full max-w-[420px] flex-col items-center gap-3.5 text-[#2B2A28] transition-colors hover:text-[#A8927B] sm:mt-6"
+          className="group mx-auto mt-5 flex w-full max-w-[420px] flex-col items-center gap-3.5 text-[#4B4640] transition-colors hover:text-[#A8927B] sm:mt-6"
         >
           <svg
             className="w-5 h-5"

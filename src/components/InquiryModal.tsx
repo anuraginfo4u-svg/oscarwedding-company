@@ -110,19 +110,19 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
       onKeyDown={handleDialogKeyDown}
     >
       <div
-        className={`relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto border border-[#E8E2DA] bg-[#FAF9F6] p-6 font-sans text-[#2B2A28] transition-transform duration-200 sm:max-h-[90vh] sm:p-10 ${
+        className={`relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto border border-[#E8E2DA] bg-[#FAF9F6] p-6 font-sans text-[#4B4640] transition-transform duration-200 sm:max-h-[90vh] sm:p-10 ${
           isClosing ? 'translate-y-2' : 'translate-y-0'
         }`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-sans font-medium uppercase tracking-[0.24em] text-[#2B2A28]">
+            <p className="text-[10px] font-sans font-medium uppercase tracking-[0.24em] text-[#4B4640]">
               OSCAR WEDDING COMPANY
             </p>
             <h2
               id="inquiry-modal-title"
-              className="mt-2 font-serif text-[30px] font-light leading-[1.1] text-[#2B2A28] sm:text-[32px]"
+              className="mt-2 font-serif text-[30px] font-light leading-[1.1] text-[#4B4640] sm:text-[32px]"
             >
               Let&rsquo;s Tell Your Story.
             </h2>
@@ -132,7 +132,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             type="button"
             onClick={handleClose}
             aria-label="Close contact dialog"
-            className="inline-flex min-h-11 min-w-11 items-center justify-end text-[#2B2A28] transition-colors hover:text-[#A8927B]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-end text-[#4B4640] transition-colors hover:text-[#A8927B]"
           >
             <X className="h-5 w-5 stroke-[1.5]" />
           </button>
@@ -148,8 +148,8 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             onClick={() => setActiveTab('contact')}
             className={`border-b-2 px-3 py-3 text-[12px] font-sans font-medium tracking-[0.04em] transition-colors ${
               activeTab === 'contact'
-                ? 'border-[#A8927B] text-[#2B2A28]'
-                : 'border-transparent text-[#2B2A28] hover:text-[#2B2A28]'
+                ? 'border-[#A8927B] text-[#4B4640]'
+                : 'border-transparent text-[#4B4640] hover:text-[#4B4640]'
             }`}
           >
             Contact us
@@ -163,8 +163,8 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
             onClick={() => setActiveTab('enquire')}
             className={`border-b-2 px-3 py-3 text-[12px] font-sans font-medium tracking-[0.04em] transition-colors ${
               activeTab === 'enquire'
-                ? 'border-[#A8927B] text-[#2B2A28]'
-                : 'border-transparent text-[#2B2A28] hover:text-[#2B2A28]'
+                ? 'border-[#A8927B] text-[#4B4640]'
+                : 'border-transparent text-[#4B4640] hover:text-[#4B4640]'
             }`}
           >
             Enquire
@@ -184,8 +184,8 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                   <Phone className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Call Us</span>
-                  <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">{phone.display}</span>
+                  <span className="block font-sans font-medium text-[18px] text-[#4B4640]">Call Us</span>
+                  <span className="mt-0.5 block font-sans text-[13px] text-[#4B4640]">{phone.display}</span>
                 </span>
               </a>
             ))}
@@ -210,8 +210,8 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                 />
               </span>
               <span>
-                <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">WhatsApp</span>
-                <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">Chat about your wedding</span>
+                <span className="block font-sans font-medium text-[18px] text-[#4B4640]">WhatsApp</span>
+                <span className="mt-0.5 block font-sans text-[13px] text-[#4B4640]">Chat about your wedding</span>
               </span>
             </a>
             <a
@@ -224,8 +224,8 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                 <Instagram className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
               </span>
               <span>
-                <span className="block font-sans font-medium text-[18px] text-[#2B2A28]">Instagram</span>
-                <span className="mt-0.5 block font-sans text-[13px] text-[#2B2A28]">Visit our studio profile</span>
+                <span className="block font-sans font-medium text-[18px] text-[#4B4640]">Instagram</span>
+                <span className="mt-0.5 block font-sans text-[13px] text-[#4B4640]">Visit our studio profile</span>
               </span>
             </a>
           </div>
@@ -235,7 +235,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
               <div>
                 <label
                   htmlFor="inquiry-date"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#4B4640]"
                 >
                   Wedding / event date
                 </label>
@@ -245,13 +245,13 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                   required
                   value={eventDate}
                   onChange={(event) => setEventDate(event.target.value)}
-                  className="w-full border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#2B2A28] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
+                  className="w-full border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#4B4640] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="inquiry-budget"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#4B4640]"
                 >
                   Budget
                 </label>
@@ -262,13 +262,13 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                   value={budget}
                   onChange={(event) => setBudget(event.target.value)}
                   placeholder="Your approximate budget"
-                  className="w-full border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#2B2A28] placeholder:text-[#77736D] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
+                  className="w-full border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#4B4640] placeholder:text-[#77736D] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
                 />
               </div>
               <div>
                 <label
                   htmlFor="inquiry-celebration"
-                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#2B2A28]"
+                  className="mb-1.5 block text-[10px] font-sans uppercase tracking-[0.2em] text-[#4B4640]"
                 >
                   About your celebration
                 </label>
@@ -279,7 +279,7 @@ export function InquiryModal({ isOpen, onClose }: InquiryModalProps) {
                   value={celebration}
                   onChange={(event) => setCelebration(event.target.value)}
                   placeholder="Tell us a little about your plans."
-                  className="w-full resize-none border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#2B2A28] placeholder:text-[#77736D] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
+                  className="w-full resize-none border border-[#E8E2DA] bg-white px-3.5 py-2.5 text-[16px] text-[#4B4640] placeholder:text-[#77736D] focus:border-[#A8927B] focus:outline-none sm:text-[13.5px]"
                 />
               </div>
               <button

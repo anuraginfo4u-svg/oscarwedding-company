@@ -27,7 +27,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
   return (
     <footer
       id="contact"
-      className="bg-[#2B2A28] text-[#FAF9F6] pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 relative overflow-hidden"
+      className="section-spacing relative overflow-hidden bg-[#2B2A28] text-[#FAF9F6]"
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <picture className="block h-full w-full">
@@ -56,7 +56,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
         <div className="absolute inset-0 bg-[#2B2A28]/25 sm:hidden" aria-hidden="true" />
       </div>
 
-      <Reveal className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <Reveal className="page-gutter relative z-10 mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-14">
           {/* Column 1: Oscar Wedding Company Brand */}
           <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left lg:-translate-y-6">

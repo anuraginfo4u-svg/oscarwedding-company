@@ -52,7 +52,7 @@ export function PinnedInterludeSection() {
       ref={sectionRef}
       id="interlude"
       aria-label="Cinematic wedding moment"
-      className="relative w-full h-[200px] sm:h-[230px] md:h-[270px] lg:h-[310px]"
+      className="relative w-full h-[220px] sm:h-[260px] md:h-[300px] lg:h-[340px]"
     >
       <div
         ref={bannerRef}
@@ -67,7 +67,7 @@ export function PinnedInterludeSection() {
           fetchPriority="low"
           decoding="async"
           sizes="100vw"
-          className="relative -top-[24%] block w-full h-[148%] object-cover object-[center_41%] will-change-transform"
+          className="relative -top-[24%] block w-full h-[148%] object-cover object-[center_41%] grayscale brightness-[0.82] will-change-transform"
         />
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center">
           <p className="font-serif font-light text-[20px] sm:text-[26px] lg:text-[36px] uppercase tracking-[0.16em] sm:tracking-[0.22em] lg:tracking-[0.3em] text-[#FAF9F6]">
