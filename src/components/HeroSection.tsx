@@ -42,7 +42,7 @@ const DESKTOP_HERO_SLIDES: HeroSlide[] = [
     width: 1672,
     height: 941,
     objectPosition: 'center center',
-    heading: "' Forever Framed ,",
+    heading: 'Love, Through Oscar',
     subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
   },
   {
@@ -96,7 +96,7 @@ const MOBILE_HERO_SLIDES: HeroSlide[] = [
     width: 1021,
     height: 1280,
     objectPosition: 'center 44%',
-    heading: "' Forever Framed '",
+    heading: 'Love, Through Oscar',
     subtitle: 'MADE OF LOVE, CAPTURED BY OSCAR.',
   },
   {
