@@ -12,6 +12,7 @@
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-subheading: "Bodoni Moda", Georgia, "Times New Roman", serif;
   --font-sans: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  --font-poppins: "Poppins", sans-serif;
   --font-silk: "Silk Serif ExtraLight", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-tenor: "Tenor Sans", "Helvetica Neue", Arial, sans-serif;
 
@@ -146,27 +147,57 @@ section.featured-wedding-film-section {
   }
 }
 
-.hero-image-layer {
+@keyframes heroSlideProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-slide-progress-fill {
+  animation: heroSlideProgressFill 7000ms linear both;
+}
+
+.hero-slide-text {
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.85);
+}
+
+.hero-slide-heading {
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+.hero-image-layer,
+.hero-slide-caption {
   position: absolute;
   inset: 0;
-  transition:
-    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-image-layer--outgoing {
-  opacity: 0;
-  transform: scale(1.025);
+.hero-image-layer--outgoing-next,
+.hero-slide-caption--outgoing-next {
+  transform: translateX(-100%);
 }
 
-.hero-image-layer--incoming {
-  opacity: 0;
-  transform: scale(1.055);
+.hero-image-layer--incoming-next,
+.hero-slide-caption--incoming-next {
+  transform: translateX(100%);
 }
 
-.hero-image-layer--visible {
-  opacity: 1;
-  transform: scale(1);
+.hero-image-layer--outgoing-previous,
+.hero-slide-caption--outgoing-previous {
+  transform: translateX(100%);
+}
+
+.hero-image-layer--incoming-previous,
+.hero-slide-caption--incoming-previous {
+  transform: translateX(-100%);
+}
+
+.hero-image-layer--visible,
+.hero-slide-caption--visible {
+  transform: translateX(0);
 }
 
 .couple-story-enter {

@@ -66,7 +66,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
   return (
     <section
       id="stories"
-      className="section-spacing bg-[#FFFFFF] text-[#4B4640]"
+      className="bg-[#FFFFFF] pb-12 pt-8 text-[#4B4640] sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-16"
     >
       <div className="w-full max-w-[1320px] mx-auto px-0 sm:px-5 md:px-6 lg:max-w-[1400px] lg:px-10 xl:px-12">
         {/* Centered Header */}
@@ -111,7 +111,7 @@ export function GatheredSection({ onSelectCouple, onExploreMore }: GatheredSecti
                 index >= 6 ? 'mt-6 sm:mt-0' : '',
               ].join(' ')}
             >
-              <div className="relative w-full overflow-hidden bg-[#F1ECE7] aspect-[2/3] sm:rounded-none">
+              <div className="relative w-full overflow-hidden bg-[#F1ECE7] aspect-[3/4] sm:aspect-[2/3] sm:rounded-none">
                 <div
                   data-parallax-frame
                   className="absolute inset-x-0 -inset-y-[16%] will-change-transform"

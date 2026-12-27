@@ -31,6 +31,56 @@ interface HeroSlide {
   subtitle: string;
 }
 
+function HeroSlideCaption({
+  slide,
+  index,
+  className,
+  isHidden,
+}: {
+  slide: HeroSlide;
+  index: number;
+  className: string;
+  isHidden: boolean;
+}) {
+  return (
+    <div className={`hero-slide-caption pointer-events-none ${className}`} aria-hidden={isHidden}>
+      <div className="pointer-events-none absolute inset-x-5 top-[68%] z-10 text-center max-h-[700px]:top-[60%] sm:inset-x-16 sm:top-[68%] md:top-1/2">
+        <div className="pointer-events-auto mx-auto flex max-w-5xl flex-col items-center">
+          <h1 className="hero-slide-heading hero-slide-text relative -translate-y-1/2 font-silk text-[clamp(2.6rem,11vw,3.1rem)] font-extralight leading-[0.98] tracking-[-0.025em] text-white md:text-[63px]">
+            {slide.heading}
+          </h1>
+          <p className={`hero-slide-text mt-6 hidden max-w-2xl font-sans text-[9px] font-medium tracking-[0.12em] text-white sm:mt-7 sm:block sm:text-[11px] sm:tracking-[0.18em] lg:-mt-6 ${
+            index === 0 ? 'uppercase tracking-[0.2em] sm:tracking-[0.28em]' : 'leading-relaxed'
+          }`}>
+            {slide.subtitle}
+          </p>
+          <a
+            href="#stories"
+            tabIndex={isHidden ? -1 : undefined}
+            className="pointer-events-auto mt-8 hidden h-12 w-[200px] max-w-[calc(100vw-2rem)] shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:text-[10px] sm:tracking-[0.2em] lg:hidden"
+          >
+            Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute inset-x-5 bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] z-10 flex h-12 items-center justify-center text-center sm:hidden">
+        <p className={`hero-slide-text font-sans text-[11px] font-medium tracking-[0.12em] text-white ${
+          index === 0 ? 'uppercase tracking-[0.2em]' : 'leading-relaxed'
+        }`}>
+          {slide.subtitle}
+        </p>
+      </div>
+      <a
+        href="#stories"
+        tabIndex={isHidden ? -1 : undefined}
+        className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)_+_5rem)] left-1/2 z-10 inline-flex h-10 w-[170px] max-w-[calc(100vw-2rem)] -translate-x-1/2 shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
+      >
+        Explore our work <span className="ml-2 text-sm leading-none" aria-hidden="true">→</span>
+      </a>
+    </div>
+  );
+}
+
 const createHeroSrcSet = (name: string, widths: number[]) =>
   widths.map((width) => `/Heroimages/${name}-${width}.webp ${width}w`).join(', ');
 
@@ -149,6 +199,7 @@ export function HeroSection() {
   const [displayedSlideIndex, setDisplayedSlideIndex] = useState(0);
   const [incomingSlideIndex, setIncomingSlideIndex] = useState<number | null>(null);
   const [isIncomingVisible, setIsIncomingVisible] = useState(false);
+  const [slideDirection, setSlideDirection] = useState<'next' | 'previous'>('next');
   const [isDesktop, setIsDesktop] = useState(() =>
     window.matchMedia('(min-width: 1024px)').matches,
   );
@@ -240,12 +291,13 @@ export function HeroSection() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const intervalId = window.setInterval(() => {
+    const timeoutId = window.setTimeout(() => {
+      setSlideDirection('next');
       setActiveSlideIndex((prev) => stepIndex(prev, 1, heroSlides.length));
     }, HERO_AUTOPLAY_INTERVAL_MS);
 
-    return () => window.clearInterval(intervalId);
-  }, [heroSlides.length]);
+    return () => window.clearTimeout(timeoutId);
+  }, [activeSlideIndex, heroSlides.length]);
 
   useEffect(() => {
     const frame = heroFrameRef.current;
@@ -297,10 +349,12 @@ export function HeroSection() {
   }, []);
 
   const handlePrevSlide = () => {
+    setSlideDirection('previous');
     setActiveSlideIndex((prev) => stepIndex(prev, -1, heroSlides.length));
   };
 
   const handleNextSlide = () => {
+    setSlideDirection('next');
     setActiveSlideIndex((prev) => stepIndex(prev, 1, heroSlides.length));
   };
 
@@ -326,7 +380,10 @@ export function HeroSection() {
       onTouchEnd={handleTouchEnd}
     >
       <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 origin-center will-change-transform">
-        <div className={`hero-image-layer${incomingSlideIndex === null ? '' : ' hero-image-layer--outgoing'}`}>
+        <div
+          key={`displayed-${displayedSlide.id}`}
+          className={`hero-image-layer${incomingSlideIndex === null ? '' : ` hero-image-layer--outgoing-${slideDirection}`}`}
+        >
           <picture className="contents">
             <source
               media={isDesktop ? '(min-width: 1024px)' : '(max-width: 1023px)'}
@@ -357,8 +414,15 @@ export function HeroSection() {
         </div>
         {incomingSlide && incomingSlideIndex !== displayedSlideIndex && (
           <div
-            key={incomingSlide.id}
-            className={`hero-image-layer hero-image-layer--incoming${isIncomingVisible ? ' hero-image-layer--visible' : ''}`}
+            key={`incoming-${incomingSlide.id}`}
+            className={`hero-image-layer hero-image-layer--incoming-${slideDirection}${isIncomingVisible ? ' hero-image-layer--visible' : ''}`}
+            onTransitionEnd={(event) => {
+              if (event.propertyName !== 'transform' || incomingSlideIndex === null) return;
+              setDisplayedSlideIndex(incomingSlideIndex);
+              setIncomingSlideIndex((current) =>
+                current === incomingSlideIndex ? null : current,
+              );
+            }}
           >
             <picture className="contents">
               <source
@@ -383,20 +447,13 @@ export function HeroSection() {
                       ? 'grayscale(1)'
                       : undefined,
                 }}
-                onTransitionEnd={(event) => {
-                  if (event.propertyName !== 'opacity' || incomingSlideIndex === null) return;
-                  setDisplayedSlideIndex(incomingSlideIndex);
-                  setIncomingSlideIndex((current) =>
-                    current === incomingSlideIndex ? null : current,
-                  );
-                }}
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
             </picture>
           </div>
         )}
       </div>
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-black/35" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-black/45" aria-hidden="true" />
 
       <header className="page-gutter absolute inset-x-0 top-0 z-20 pt-5 sm:pt-7 lg:pt-8">
         <nav
@@ -546,41 +603,22 @@ export function HeroSection() {
         </div>
       </header>
 
-      <div className="pointer-events-none absolute inset-x-5 top-[68%] z-10 text-center max-h-[700px]:top-[60%] sm:inset-x-16 sm:top-[68%] md:top-1/2">
-        <div className="pointer-events-auto mx-auto flex max-w-5xl flex-col items-center">
-          <h1
-            key={activeSlide.id}
-            className="relative -translate-y-1/2 animate-hero-fade font-silk text-[clamp(2.6rem,11vw,3.1rem)] font-extralight leading-[0.98] tracking-[-0.025em] text-white md:text-[63px]"
-          >
-            {activeSlide.heading}
-          </h1>
-          <p className={`mt-6 hidden max-w-2xl font-sans text-[9px] font-medium tracking-[0.12em] text-white sm:mt-7 sm:block sm:text-[11px] sm:tracking-[0.18em] lg:-mt-6 ${
-            activeSlideIndex === 0 ? 'uppercase tracking-[0.2em] sm:tracking-[0.28em]' : 'leading-relaxed'
-          }`}>
-            {activeSlide.subtitle}
-          </p>
-          <a
-            href="#stories"
-            className="mt-8 hidden h-12 w-[200px] max-w-[calc(100vw-2rem)] shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:inline-flex sm:text-[10px] sm:tracking-[0.2em] lg:hidden"
-          >
-            Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-5 bottom-[calc(env(safe-area-inset-bottom)_+_8rem)] z-10 flex h-12 items-center justify-center text-center sm:hidden">
-        <p className={`font-sans text-[11px] font-medium tracking-[0.12em] text-white ${
-          activeSlideIndex === 0 ? 'uppercase tracking-[0.2em]' : 'leading-relaxed'
-        }`}>
-          {activeSlide.subtitle}
-        </p>
-      </div>
-      <a
-        href="#stories"
-        className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom)_+_5rem)] left-1/2 z-10 inline-flex h-12 w-[200px] max-w-[calc(100vw-2rem)] -translate-x-1/2 shrink-0 items-center justify-center whitespace-nowrap border border-white/80 px-0 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-[#24221f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:hidden"
-      >
-        Explore our work <span className="ml-3 text-base leading-none" aria-hidden="true">→</span>
-      </a>
+      <HeroSlideCaption
+        key={`displayed-caption-${displayedSlide.id}`}
+        slide={displayedSlide}
+        index={displayedSlideIndex}
+        className={incomingSlide ? `hero-slide-caption--outgoing-${slideDirection}` : 'hero-slide-caption--visible'}
+        isHidden={incomingSlide !== null}
+      />
+      {incomingSlide && incomingSlideIndex !== null && incomingSlideIndex !== displayedSlideIndex && (
+        <HeroSlideCaption
+          key={`incoming-caption-${incomingSlide.id}`}
+          slide={incomingSlide}
+          index={incomingSlideIndex}
+          className={`hero-slide-caption--incoming-${slideDirection}${isIncomingVisible ? ' hero-slide-caption--visible' : ''}`}
+          isHidden={!isIncomingVisible}
+        />
+      )}
 
       <button
         type="button"
@@ -653,16 +691,29 @@ export function HeroSection() {
           <button
             key={slide.id}
             type="button"
-            onClick={() => setActiveSlideIndex(index)}
+            onClick={() => {
+              const forwardDistance = (index - activeSlideIndex + heroSlides.length) % heroSlides.length;
+              const backwardDistance = (activeSlideIndex - index + heroSlides.length) % heroSlides.length;
+              setSlideDirection(forwardDistance <= backwardDistance ? 'next' : 'previous');
+              setActiveSlideIndex(index);
+            }}
             aria-label={`Show slide ${index + 1} of ${heroSlides.length}`}
             aria-current={index === activeSlideIndex ? 'true' : undefined}
             className="group flex h-5 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span
-              className={`h-[2px] w-7 transition-colors duration-300 sm:w-9 ${
-                index === activeSlideIndex ? 'bg-white' : 'bg-white/45 group-hover:bg-white/75'
-              }`}
-            />
+              className="relative h-[2px] w-7 overflow-hidden bg-white/45 transition-colors duration-300 group-hover:bg-white/75 sm:w-9"
+            >
+              <span
+                className={`absolute inset-y-0 left-0 w-full origin-left bg-white ${
+                  index < activeSlideIndex
+                    ? 'scale-x-100'
+                    : index === activeSlideIndex
+                      ? 'hero-slide-progress-fill'
+                      : 'scale-x-0'
+                }`}
+              />
+            </span>
           </button>
         ))}
       </div>

@@ -27,7 +27,7 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
   return (
     <footer
       id="contact"
-      className="section-spacing relative overflow-hidden bg-[#2B2A28] text-[#FAF9F6]"
+      className="relative overflow-hidden bg-[#2B2A28] pt-8 pb-12 text-[#FAF9F6] md:pt-16 md:pb-16 lg:py-20"
     >
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <picture className="block h-full w-full">
@@ -57,9 +57,9 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
       </div>
 
       <Reveal className="page-gutter relative z-10 mx-auto w-full max-w-[1280px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-8 items-start pb-14">
           {/* Column 1: Oscar Wedding Company Brand */}
-          <div className="lg:col-span-3 flex flex-col items-center justify-center pt-2 text-center sm:items-start sm:text-left lg:-translate-y-6">
+          <div className="lg:col-span-3 flex flex-col items-center justify-center pt-0 text-center sm:items-start sm:pt-2 sm:text-left lg:-translate-y-6">
             <a href="#home" className="inline-block group">
               <ResponsiveImage
                 src="/images/oscar-logo.png"
@@ -72,11 +72,11 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
           {/* Column 2: Vertical Divider + Brand Message */}
           <div className="lg:col-span-4 lg:border-l lg:border-[#FAF9F6]/20 lg:pl-10">
-            <h2 className="footer-story-heading whitespace-normal text-center font-tenor font-normal not-italic text-[20px] leading-[1.08] text-white md:text-[20px] lg:text-[clamp(18px,1.5vw,24px)]">
+            <h2 className="footer-story-heading whitespace-normal text-center font-poppins font-extralight not-italic text-[20px] leading-[1.08] text-white md:text-[20px] lg:text-[clamp(18px,1.5vw,24px)]">
               <span className="block whitespace-nowrap">LET OSCAR BE PART</span>
               <span className="block whitespace-nowrap">OF YOUR STORY.</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-[290px] text-center font-sans font-normal text-[12.5px] leading-[1.7] text-[#FAF9F6]">
+            <p className="mx-auto mt-3 max-w-[290px] text-center font-sans font-normal text-[12.5px] leading-[1.55] text-[#FAF9F6] md:mt-4 md:leading-[1.7]">
               The days may pass, but some moments stay with us forever. We capture them in
               photographs, so you can return to how it felt, whenever you wish.{' '}
               <button
@@ -92,24 +92,24 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
           {/* Column 3: Navigation */}
           <div className="lg:col-span-2 lg:pl-4">
-            <ul className="grid grid-cols-3 justify-items-center gap-x-0 gap-y-1 text-center font-sans font-medium text-[12.5px] text-[#FAF9F6] sm:flex sm:flex-col sm:items-start sm:gap-x-0 sm:gap-y-0 sm:space-y-1.5 sm:text-left">
+            <ul className="grid grid-cols-3 justify-items-center gap-x-0 gap-y-0 text-center font-sans font-medium text-[12.5px] text-[#FAF9F6] sm:flex sm:flex-col sm:items-start sm:gap-x-0 sm:gap-y-0 sm:space-y-1.5 sm:text-left">
               {FOOTER_LINKS.map((item, index) => (
                 <li
                   key={item.label}
                   className={`w-full text-center sm:w-auto sm:text-left ${
-                    index >= 3 ? 'border-t border-[#FAF9F6]/35 pt-2 sm:border-t-0 sm:pt-0' : ''
+                    index >= 3 ? 'border-t border-[#FAF9F6]/35 pt-1 sm:border-t-0 sm:pt-0' : ''
                   }`}
                 >
                   {item.label === 'Contact' ? (
                     <button
                       type="button"
                       onClick={onOpenInquiry}
-                      className="py-1 inline-block whitespace-nowrap hover:text-[#FAF9F6] transition-colors"
+                      className="inline-block whitespace-nowrap py-0.5 hover:text-[#FAF9F6] transition-colors sm:py-1"
                     >
                       {item.label}
                     </button>
                   ) : (
-                    <a href={item.href} className="py-1 inline-block whitespace-nowrap hover:text-[#FAF9F6] transition-colors">
+                    <a href={item.href} className="inline-block whitespace-nowrap py-0.5 hover:text-[#FAF9F6] transition-colors sm:py-1">
                       {item.label}
                     </a>
                   )}
@@ -120,10 +120,10 @@ export function FooterSection({ onOpenInquiry }: FooterSectionProps) {
 
           {/* Column 4: Get In Touch */}
           <div className="lg:col-span-3">
-            <p className="text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] mb-4">
+            <p className="mb-3 text-[10px] font-subheading font-medium uppercase tracking-[0.22em] text-[#FAF9F6] sm:mb-4">
               GET IN TOUCH
             </p>
-            <div className="space-y-3 font-sans font-normal text-[12.5px] text-[#FAF9F6]">
+            <div className="space-y-2 font-sans font-normal text-[12.5px] text-[#FAF9F6]">
               {PHONE_CONTACTS.map((phone) => (
                 <a
                   key={phone.href}

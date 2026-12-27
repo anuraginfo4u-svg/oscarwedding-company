@@ -72,7 +72,7 @@ export function MomentsInBetweenSection({
   return (
     <section
       id="blog"
-      className="section-spacing relative overflow-hidden bg-[#F1ECE7] text-[#4B4640]"
+      className="section-spacing relative overflow-hidden bg-[#c8c2bb] text-[#4B4640]"
     >
       {/* Lower ivory band slicing behind the lower third of the centered video */}
       <div
@@ -105,7 +105,7 @@ export function MomentsInBetweenSection({
 
             {/* Perfectly Centered Responsive Cinematic YouTube Video */}
             <div className="w-full max-w-[900px] mx-auto">
-              <div className="relative w-full aspect-video overflow-hidden bg-[#F1ECE7]">
+              <div className="relative w-full aspect-video overflow-hidden bg-[#c8c2bb]">
                 <iframe
                   ref={videoRef}
                   src={embedSrc}
