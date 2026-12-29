@@ -147,23 +147,6 @@ section.featured-wedding-film-section {
   }
 }
 
-@keyframes heroSlideProgressFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-slide-progress-fill {
-  animation: heroSlideProgressFill 7000ms linear both;
-}
-
-.hero-slide-text {
-  text-shadow: 0 2px 8px rgb(0 0 0 / 0.85);
-}
-
 .hero-slide-heading {
   -webkit-text-stroke: 0.25px currentColor;
 }
