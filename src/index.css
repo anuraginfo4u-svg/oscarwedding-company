@@ -149,38 +149,54 @@ section.featured-wedding-film-section {
 
 .hero-slide-heading {
   -webkit-text-stroke: 0.25px currentColor;
+  color: #f7f1e8;
+}
+
+.hero-slide-caption p {
+  color: #fff8ef;
 }
 
 .hero-image-layer,
 .hero-slide-caption {
   position: absolute;
   inset: 0;
-  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slide-caption {
+  z-index: 30;
 }
 
 .hero-image-layer--outgoing-next,
 .hero-slide-caption--outgoing-next {
-  transform: translateX(-100%);
+  opacity: 0;
+  transform: scale(1.015);
 }
 
 .hero-image-layer--incoming-next,
 .hero-slide-caption--incoming-next {
-  transform: translateX(100%);
+  opacity: 0;
+  transform: scale(1.03);
 }
 
 .hero-image-layer--outgoing-previous,
 .hero-slide-caption--outgoing-previous {
-  transform: translateX(100%);
+  opacity: 0;
+  transform: scale(1.015);
 }
 
 .hero-image-layer--incoming-previous,
 .hero-slide-caption--incoming-previous {
-  transform: translateX(-100%);
+  opacity: 0;
+  transform: scale(1.03);
 }
 
 .hero-image-layer--visible,
 .hero-slide-caption--visible {
-  transform: translateX(0);
+  opacity: 1;
+  transform: scale(1);
 }
 
 .couple-story-enter {

@@ -43,7 +43,7 @@ function HeroSlideCaption({
   isHidden: boolean;
 }) {
   return (
-    <div className={`hero-slide-caption pointer-events-none ${className}`} aria-hidden={isHidden}>
+    <div className={`hero-slide-caption pointer-events-none z-30 ${className}`} aria-hidden={isHidden}>
       <div className="pointer-events-none absolute inset-x-5 bottom-[calc(env(safe-area-inset-bottom)_+_10.5rem)] z-10 text-center sm:inset-x-16 sm:top-[68%] sm:bottom-auto md:top-1/2">
         <div className="pointer-events-auto mx-auto flex max-w-5xl flex-col items-center">
           <h1 className="hero-slide-heading relative -translate-y-1/2 font-silk text-[clamp(2.6rem,11vw,3.1rem)] font-light leading-[0.98] tracking-[-0.025em] text-white md:text-[63px]">
@@ -365,7 +365,7 @@ export function HeroSection() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 origin-center will-change-transform">
+      <div ref={heroFrameRef} className="absolute -inset-y-[10%] inset-x-0 z-0 origin-center will-change-transform">
         <div
           key={`displayed-${displayedSlide.id}`}
           className={`hero-image-layer${incomingSlideIndex === null ? '' : ` hero-image-layer--outgoing-${slideDirection}`}`}
@@ -403,7 +403,7 @@ export function HeroSection() {
             key={`incoming-${incomingSlide.id}`}
             className={`hero-image-layer hero-image-layer--incoming-${slideDirection}${isIncomingVisible ? ' hero-image-layer--visible' : ''}`}
             onTransitionEnd={(event) => {
-              if (event.propertyName !== 'transform' || incomingSlideIndex === null) return;
+              if (event.propertyName !== 'opacity' || incomingSlideIndex === null) return;
               setDisplayedSlideIndex(incomingSlideIndex);
               setIncomingSlideIndex((current) =>
                 current === incomingSlideIndex ? null : current,
@@ -440,10 +440,10 @@ export function HeroSection() {
         )}
       </div>
       <div
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-0 z-[10]"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.48) 100%)',
+            'linear-gradient(to bottom, rgba(30, 24, 20, 0.06) 0%, rgba(30, 24, 20, 0.04) 42%, rgba(30, 24, 20, 0.24) 72%, rgba(30, 24, 20, 0.30) 100%)',
         }}
         aria-hidden="true"
       />
